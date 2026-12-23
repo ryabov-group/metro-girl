@@ -5238,7 +5238,7 @@ html.dark #equipmentSectionSelectView > button {
         const hasEqGuide = isEquipmentSection(pteSection) && Boolean(getEquipmentGuideForQuestion(q));
         eqGuideBtn.classList.toggle('hidden', !hasEqGuide);
       }
-      renderQuestionImage(isEquipmentSection(pteSection) ? '' : (q.image || ''));
+      renderQuestionImage(q.image || '');
 
       const refWrap = document.getElementById('pteEquipmentRefWrap');
       if (refWrap) {
