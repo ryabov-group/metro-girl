@@ -1,0 +1,19 @@
+{
+  "name": "Тренажёр ТЧ-21 (Москва-2020)",
+  "short_name": "ТЧ-21 БКЛ",
+  "description": "Тесты ПТЭ, аварийные ситуации и регламенты 81-775/776/777",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

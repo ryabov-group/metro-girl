@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f172a" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#82C0C0" stroke-width="28" />
+  <text x="256" y="278" font-family="Arial, sans-serif" font-weight="900" font-size="148" fill="#ffffff" text-anchor="middle">775</text>
+  <text x="256" y="362" font-family="Arial, sans-serif" font-weight="700" font-size="52" fill="#82C0C0" text-anchor="middle">ТЧ-21</text>
+</svg>
