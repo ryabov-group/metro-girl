@@ -700,6 +700,177 @@
     margin-top: 2px;
   }
 }
+    /* ===== METRO GIRL NEW SPLASH CARD ===== */
+
+#appSplashContent {
+  width: min(94%, 460px);
+  max-width: 460px;
+  padding: 24px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 248, 255, .91),
+    rgba(242, 218, 255, .84)
+  );
+
+  border: 1.5px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+  box-shadow:
+    0 12px 45px rgba(67, 25, 100, .22),
+    0 0 22px rgba(242, 100, 220, .22),
+    inset 0 1px 0 rgba(255,255,255,.9);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.splash-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  color: white;
+  background: linear-gradient(110deg, #f52aab, #bd42e9);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  box-shadow: 0 4px 16px rgba(221, 52, 181, .28);
+}
+
+.splash-heart {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.splash-title {
+  color: #29204f;
+  font-size: clamp(23px, 5vw, 34px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  text-shadow: none;
+}
+
+.splash-depot {
+  color: #49336f;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.splash-train-info {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 8px;
+  border-radius: 18px;
+  color: #30245c;
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.9);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.splash-train-icon {
+  font-size: 22px;
+}
+
+.splash-loader-track {
+  width: 88%;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(190, 145, 220, .25);
+}
+
+.splash-loader-bar {
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff32b5, #a832f5);
+  box-shadow: 0 0 12px rgba(220, 55, 220, .5);
+}
+
+.splash-skip-hint {
+  color: #735b89;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.splash-metro-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, #fa2aa9, #a93be9);
+  border: 2px solid rgba(255,255,255,.9);
+  font-size: 24px;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(204, 50, 190, .3);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #appSplashContent {
+    width: calc(100% - 12px);
+    max-width: 390px;
+    padding: 17px 14px 13px;
+    gap: 9px;
+    border-radius: 25px;
+  }
+
+  .splash-brand {
+    padding: 6px 17px;
+    font-size: 12px;
+  }
+
+  .splash-title {
+    font-size: clamp(21px, 5.8vw, 26px);
+  }
+
+  .splash-depot {
+    font-size: 11px;
+  }
+
+  .splash-train-info {
+    padding: 10px 5px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .splash-train-icon {
+    font-size: 19px;
+  }
+
+  .splash-loader-track {
+    height: 6px;
+    margin-top: 3px;
+  }
+
+  .splash-skip-hint {
+    font-size: 10px;
+  }
+
+  .splash-metro-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
+}
   </style>
 
 </head>
