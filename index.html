@@ -2104,6 +2104,17 @@ html.dark #equipmentSectionSelectView > button {
         </button>
       </div>
     </div>
+    <div class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 pb-3 grid grid-cols-3 gap-2.5">
+      <button type="button" onclick="mtV4OpenSearch()" aria-label="Поиск по базе" title="Поиск" class="h-[52px] rounded-2xl surface-card border border-fuchsia-300/30 flex items-center justify-center gap-2 text-fuchsia-300 shadow-sm active:scale-[.98]">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="text-xs font-semibold">Поиск</span>
+      </button>
+      <button type="button" onclick="mtV4OpenShift()" aria-label="Подготовка к смене" title="Подготовка к смене" class="h-[52px] rounded-2xl bg-emerald-600 text-white border border-emerald-500 flex items-center justify-center gap-2 shadow-sm active:scale-[.98]">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 11h6M9 15h4"/></svg><span class="text-[11px] leading-tight font-bold">Подготовка<br>к смене</span>
+      </button>
+      <button type="button" onclick="document.getElementById('mgV2AnalyticsModal').classList.remove('hidden');window.mtV5RenderAnalytics?.()" aria-label="Моя статистика" title="Моя статистика" class="h-[52px] rounded-2xl surface-card border border-fuchsia-300/30 flex items-center justify-center gap-2 text-fuchsia-300 shadow-sm active:scale-[.98]">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="5" rx=".5"/><rect x="13" y="7" width="3" height="9" rx=".5"/><rect x="19" y="3" width="2" height="13" rx=".5"/></svg><span class="text-xs font-semibold">Статистика</span>
+      </button>
+    </div>
   </header>
 
   <!-- ОСНОВНОЙ КОНТЕНТ -->
@@ -7517,8 +7528,6 @@ html.dark #equipmentSectionSelectView > button {
     }
   </script>
   <!-- Metro Girl V2: единый поиск + подготовка к смене -->
-  <button id="mtV4SearchFab" type="button" onclick="mtV4OpenSearch()" aria-label="Открыть единый поиск" title="Поиск по всей базе (/)" class="fixed z-[80] right-3 bottom-[5.5rem] sm:right-5 sm:bottom-6 w-12 h-12 rounded-2xl bg-neutral-900 text-white dark:bg-fuchsia-300 dark:text-neutral-950 shadow-xl border border-white/10 flex items-center justify-center font-bold text-xl">⌕</button>
-  <button id="mtV4ShiftFab" type="button" onclick="mtV4OpenShift()" aria-label="Подготовка к смене" title="Подготовка к смене" class="fixed z-[80] right-3 bottom-[9.2rem] sm:right-5 sm:bottom-[5.4rem] px-4 h-11 rounded-xl bg-emerald-600 text-white shadow-xl border border-white/10 text-xs font-bold">Подготовка к смене</button>
   <div id="mtV4SearchModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="mtV4SearchTitle" onclick="if(event.target===this)mtV4CloseSearch()">
     <div class="surface-card max-w-3xl mx-auto mt-[4vh] rounded-2xl border border-[var(--border-main)] shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-[var(--border-main)] flex items-center gap-3"><div class="min-w-0 flex-1"><div id="mtV4SearchTitle" class="font-bold">Единый поиск по Metro Girl</div><div class="text-xs text-neutral-500">Поиск по вопросам и категориям учебной базы</div></div><button type="button" onclick="mtV4CloseSearch()" class="px-3 py-2 rounded-lg surface-inset" aria-label="Закрыть поиск">✕</button></div>
@@ -7563,7 +7572,6 @@ html.dark #equipmentSectionSelectView > button {
 
 
   <!-- Metro Girl V2: расширенная статистика -->
-  <button type="button" onclick="document.getElementById('mgV2AnalyticsModal').classList.remove('hidden');window.mtV5RenderAnalytics?.()" class="fixed z-[80] left-3 bottom-[5.5rem] sm:left-5 sm:bottom-6 px-4 h-11 rounded-xl bg-fuchsia-300 text-fuchsia-950 shadow-xl text-xs font-bold">Моя статистика</button>
   <div id="mgV2AnalyticsModal" class="hidden fixed inset-0 z-[110] bg-black/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true">
     <div class="surface-card max-w-3xl mx-auto mt-[4vh] rounded-2xl border border-[var(--border-main)] shadow-2xl p-4">
       <div class="flex justify-between items-center gap-3"><h2 class="font-bold text-lg">Твоя статистика ♡</h2><button type="button" onclick="document.getElementById('mgV2AnalyticsModal').classList.add('hidden')" class="px-3 py-2 rounded-lg surface-inset">✕</button></div>
