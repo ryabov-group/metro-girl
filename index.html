@@ -971,76 +971,82 @@ html.dark #pteSectionSelectView > .surface-card p {
     padding: 13px !important;
   }
 }
-    /* ===== METRO GIRL HERO — IMAGE FIRST ===== */
+/* ===== METRO GIRL HERO — FULL IMAGE ===== */
 
 .metro-hero {
-  background: linear-gradient(
-    110deg,
-    rgba(248, 221, 235, .18),
-    rgba(220, 204, 245, .08)
-  ) !important;
   position: relative;
+  overflow: hidden;
   isolation: isolate;
-}
-
-.metro-hero-copy {
-  max-width: 55% !important;
-  position: relative;
-  z-index: 3;
+  background: #392344 !important;
 }
 
 .metro-hero-art {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  width: 62%;
-  height: 100%;
-  object-fit: contain;
-  object-position: right bottom;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 35% !important;
   mix-blend-mode: normal !important;
   mask-image: none !important;
   opacity: 1 !important;
+  z-index: 0 !important;
 }
 
-html.dark .metro-hero {
+.metro-hero-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 58% !important;
+  padding: 25px 18px !important;
   background: linear-gradient(
-    110deg,
-    rgba(48, 28, 57, .25),
-    rgba(48, 28, 57, .04)
-  ) !important;
+    90deg,
+    rgba(255, 248, 252, .88),
+    rgba(255, 248, 252, .68)
+  );
+  border-radius: 20px;
+  margin: 14px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
-html.dark .metro-hero-art {
-  opacity: 1 !important;
+.metro-hero h2 {
+  color: #392044 !important;
+}
+
+.metro-hero-copy p {
+  color: #51365e !important;
+}
+
+.metro-hero-tag {
+  background: rgba(255,255,255,.82) !important;
+  color: #74436f !important;
 }
 
 @media (max-width: 600px) {
   .metro-hero {
-    min-height: 270px !important;
-  }
-
-  .metro-hero-copy {
-    max-width: 58% !important;
-    padding: 20px 14px !important;
+    min-height: 340px !important;
   }
 
   .metro-hero-art {
-    width: 64%;
-    object-fit: contain;
-    object-position: right bottom;
+    object-position: 58% center !important;
+  }
+
+  .metro-hero-copy {
+    max-width: 62% !important;
+    padding: 15px 11px !important;
+    margin: 10px;
   }
 
   .metro-hero h2 {
-    font-size: clamp(25px, 7vw, 32px);
+    font-size: clamp(24px, 7vw, 32px) !important;
   }
 
   .metro-hero-copy p {
-    font-size: 13px;
+    font-size: 13px !important;
   }
 
   .metro-hero-tag {
-    font-size: 8px;
+    font-size: 8px !important;
   }
 }
   </style>
