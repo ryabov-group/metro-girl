@@ -971,6 +971,78 @@ html.dark #pteSectionSelectView > .surface-card p {
     padding: 13px !important;
   }
 }
+    /* ===== METRO GIRL HERO — IMAGE FIRST ===== */
+
+.metro-hero {
+  background: linear-gradient(
+    110deg,
+    rgba(248, 221, 235, .18),
+    rgba(220, 204, 245, .08)
+  ) !important;
+  position: relative;
+  isolation: isolate;
+}
+
+.metro-hero-copy {
+  max-width: 55% !important;
+  position: relative;
+  z-index: 3;
+}
+
+.metro-hero-art {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  mix-blend-mode: normal !important;
+  mask-image: none !important;
+  opacity: 1 !important;
+}
+
+html.dark .metro-hero {
+  background: linear-gradient(
+    110deg,
+    rgba(48, 28, 57, .25),
+    rgba(48, 28, 57, .04)
+  ) !important;
+}
+
+html.dark .metro-hero-art {
+  opacity: 1 !important;
+}
+
+@media (max-width: 600px) {
+  .metro-hero {
+    min-height: 270px !important;
+  }
+
+  .metro-hero-copy {
+    max-width: 58% !important;
+    padding: 20px 14px !important;
+  }
+
+  .metro-hero-art {
+    width: 64%;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+
+  .metro-hero h2 {
+    font-size: clamp(25px, 7vw, 32px);
+  }
+
+  .metro-hero-copy p {
+    font-size: 13px;
+  }
+
+  .metro-hero-tag {
+    font-size: 8px;
+  }
+}
   </style>
 
 </head>
