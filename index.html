@@ -1345,6 +1345,311 @@ html.dark #equipmentSectionSelectView > button {
     }
   </style>
 
+
+  <style id="metro-girl-scenario-polish">
+    /* ===== METRO GIRL — EMERGENCY SCENARIO SCREEN ===== */
+    #scenarioRunnerView > .surface-card {
+      border-radius: 23px !important;
+      border-color: rgba(224, 166, 207, .68) !important;
+      box-shadow: 0 10px 28px rgba(130, 66, 135, .08);
+    }
+
+    #scenarioRunnerView #scenarioProgress {
+      background: linear-gradient(90deg, #ed6bb7, #a879e8) !important;
+    }
+
+    #scenarioRunnerView #scenarioTag {
+      border-radius: 10px !important;
+      padding: 6px 11px !important;
+      font-size: 11px !important;
+      letter-spacing: .035em !important;
+      background: #fff0e7 !important;
+      color: #b94d20 !important;
+      border: 1px solid #f4c9ad !important;
+    }
+
+    #scenarioRunnerView #scenarioStepCounter {
+      color: #bd642e !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+    }
+
+    #scenarioRunnerView #scenarioTitle {
+      color: #382044 !important;
+      font-size: clamp(18px, 2.4vw, 22px) !important;
+      line-height: 1.42 !important;
+      font-weight: 850 !important;
+      letter-spacing: -.25px;
+    }
+
+    #scenarioRunnerView #scenarioPrompt {
+      color: #806b89 !important;
+      font-size: 15px !important;
+      line-height: 1.5 !important;
+      font-weight: 650 !important;
+      margin-top: 8px !important;
+    }
+
+    #scenarioRunnerView #scenarioConditionBanner {
+      border-radius: 14px !important;
+      background: #fff4e8 !important;
+      border: 1px solid #efc18d !important;
+      color: #8e4a1f !important;
+      font-size: 14px !important;
+      line-height: 1.55 !important;
+      padding: 12px 14px !important;
+    }
+
+    #scenarioRunnerView #scenarioReadInstructionBtn {
+      min-height: 52px;
+      border-radius: 15px !important;
+      background: #fff8f1 !important;
+      border: 1.5px solid #efc7a8 !important;
+      color: #a64e25 !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+    }
+
+    #scenarioRunnerView #scenarioTechNoteWrap {
+      border-radius: 16px !important;
+      background: #f9effa !important;
+      border: 1px solid #e3c9e8 !important;
+      overflow: hidden;
+    }
+
+    #scenarioRunnerView #scenarioTechNoteToggle {
+      min-height: 50px;
+      color: #684273 !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+    }
+
+    #scenarioRunnerView #scenarioTechNoteBody {
+      font-size: 14px !important;
+      line-height: 1.65 !important;
+      color: #55415f !important;
+    }
+
+    #scenarioRunnerView #scenarioAnswers {
+      gap: 11px !important;
+    }
+
+    #scenarioRunnerView #scenarioAnswers > button {
+      min-height: 70px;
+      padding: 16px !important;
+      border-radius: 17px !important;
+      border: 1.5px solid #edcfe2 !important;
+      background: #fff8fc !important;
+      color: #493451 !important;
+      font-size: 15px !important;
+      line-height: 1.55 !important;
+      font-weight: 650 !important;
+      box-shadow: 0 3px 11px rgba(135, 75, 132, .045);
+      transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+
+    #scenarioRunnerView #scenarioAnswers > button:active {
+      transform: scale(.99);
+    }
+
+    #scenarioRunnerView #scenarioAnswers > button > span:first-child {
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 10px !important;
+      background: #f7dfed !important;
+      color: #a43e80 !important;
+      font-size: 13px !important;
+      font-weight: 900 !important;
+    }
+
+    #scenarioRunnerView #scenarioBranchBox {
+      border-radius: 17px !important;
+      background: #fff5e9 !important;
+      border: 1.5px solid #edc18e !important;
+      padding: 14px !important;
+    }
+
+    #scenarioRunnerView #scenarioBranchBox > div:first-child > span {
+      color: #99511f !important;
+      font-size: 12px !important;
+      letter-spacing: .035em !important;
+    }
+
+    #scenarioRunnerView #scenarioBranchButtons > button {
+      min-height: 54px;
+      padding: 13px 14px !important;
+      border-radius: 14px !important;
+      border-color: #edc18e !important;
+      background: #fffaf3 !important;
+      color: #573b2b !important;
+      font-size: 14px !important;
+      line-height: 1.45 !important;
+    }
+
+    #scenarioRunnerView #scenarioCompletedSteps > div {
+      border-radius: 14px !important;
+      padding: 12px 13px !important;
+      font-size: 13px !important;
+      line-height: 1.55 !important;
+    }
+
+    #scenarioRunnerView #scenarioExplanationBox {
+      border-radius: 16px !important;
+      padding: 15px !important;
+      font-size: 14px !important;
+      line-height: 1.65 !important;
+    }
+
+    #scenarioRunnerView #scenarioEquipmentBox {
+      padding-top: 15px !important;
+    }
+
+    #scenarioRunnerView #scenarioEquipmentBox > div:first-child {
+      color: #806b89 !important;
+      font-size: 11px !important;
+      line-height: 1.5 !important;
+      letter-spacing: .055em !important;
+    }
+
+    #scenarioRunnerView #scenarioEquipmentChips > button,
+    #scenarioRunnerView #scenarioEquipmentChips > span {
+      min-height: 37px;
+      padding: 8px 12px !important;
+      border-radius: 12px !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+    }
+
+    #scenarioRunnerView #scenarioFinishBox {
+      border-radius: 18px !important;
+      padding: 16px !important;
+    }
+
+    html.dark #scenarioRunnerView > .surface-card {
+      border-color: #674a70 !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .16);
+    }
+
+    html.dark #scenarioRunnerView #scenarioTitle {
+      color: #fff2fb !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioPrompt,
+    html.dark #scenarioRunnerView #scenarioEquipmentBox > div:first-child {
+      color: #cbb6d2 !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioTag {
+      background: #51352f !important;
+      border-color: #89563e !important;
+      color: #ffc19c !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioStepCounter {
+      color: #ffbd91 !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioConditionBanner {
+      background: #493329 !important;
+      border-color: #895b3e !important;
+      color: #ffd1a8 !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioReadInstructionBtn {
+      background: #3b2b35 !important;
+      border-color: #80566b !important;
+      color: #ffc2a3 !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioTechNoteWrap {
+      background: #382941 !important;
+      border-color: #65496c !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioTechNoteToggle,
+    html.dark #scenarioRunnerView #scenarioTechNoteBody {
+      color: #ead9ef !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioAnswers > button {
+      background: #3b2b43 !important;
+      border-color: #684b70 !important;
+      color: #f8eafa !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioAnswers > button > span:first-child {
+      background: #563653 !important;
+      color: #ffc0e4 !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioBranchBox {
+      background: #3e302c !important;
+      border-color: #805b3d !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioBranchBox > div:first-child > span {
+      color: #ffd1a8 !important;
+    }
+
+    html.dark #scenarioRunnerView #scenarioBranchButtons > button {
+      background: #49372f !important;
+      border-color: #805b3d !important;
+      color: #fff0df !important;
+    }
+
+    @media (max-width: 600px) {
+      #scenarioRunnerView {
+        gap: 12px !important;
+      }
+
+      #scenarioRunnerView > .surface-card > .p-4 {
+        padding: 15px !important;
+      }
+
+      #scenarioRunnerView #scenarioTitle {
+        font-size: 18px !important;
+        line-height: 1.45 !important;
+      }
+
+      #scenarioRunnerView #scenarioPrompt {
+        font-size: 14px !important;
+      }
+
+      #scenarioRunnerView #scenarioAnswers {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      #scenarioRunnerView #scenarioAnswers > button {
+        min-height: 68px;
+        padding: 14px !important;
+        font-size: 14px !important;
+      }
+
+      #scenarioRunnerView #scenarioReadInstructionBtn,
+      #scenarioRunnerView #scenarioTechNoteToggle {
+        min-height: 50px;
+        font-size: 13px !important;
+      }
+
+      #scenarioRunnerView #scenarioBranchButtons > button {
+        min-height: 56px;
+        font-size: 14px !important;
+      }
+
+      #scenarioRunnerView #scenarioExplanationBox {
+        font-size: 14px !important;
+      }
+    }
+
+    @media (min-width: 768px) {
+      #scenarioRunnerView #scenarioAnswers > button {
+        min-height: 82px;
+        font-size: 15px !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
