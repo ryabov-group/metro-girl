@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-23-v6.12-kawaii-redesign -->
-<html lang="ru">
+<!-- build: 2026-12-23-v7.0-metro-girl-kawaii -->
+<html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Тренажёр машиниста — ТЧ-21 БКЛ</title>
+  <title>Metro Girl — тренажёр машиниста ТЧ-21</title>
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <meta name="theme-color" content="#000000" id="themeColorMeta">
+  <meta name="theme-color" content="#fff5fb" id="themeColorMeta">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -20,7 +20,7 @@
       const isDark = saved ? saved === 'dark' : false;
       document.documentElement.classList.toggle('dark', isDark);
       const meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', isDark ? '#000000' : '#FFFFFF');
+      if (meta) meta.setAttribute('content', isDark ? '#24172d' : '#fff5fb');
     })();
   </script>
 
@@ -394,7 +394,7 @@
     }
   </style>
 
-  <!-- KAWAII THEME: пастельное оформление Metro Girl -->
+  <!-- KAWAII THEME: пастельное оформление для отдельной копии проекта -->
   <style id="kawaii-theme">
     :root {
       color-scheme: light;
@@ -488,23 +488,6 @@
       background: rgba(232, 121, 173, .28);
     }
 
-    /* Дополнительная мягкая глубина для интерактивных элементов. */
-    .surface-card {
-      border: 1px solid var(--border-main);
-    }
-    button.pressable:not(:disabled) {
-      transition: transform .16s ease, box-shadow .18s ease, filter .18s ease;
-    }
-    button.pressable:not(:disabled):hover {
-      filter: saturate(1.06);
-    }
-    input, select, textarea {
-      border-radius: .85rem;
-    }
-    .surface-bar {
-      border-color: var(--border-main);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -513,6 +496,74 @@
         transition-duration: .01ms !important;
       }
     }
+  </style>
+
+
+  <style id="metro-girl-design">
+    :root {
+      --bg-page:#fff0f8; --bg-card:rgba(255,251,254,.96); --bg-surface:#fff2f8; --bg-elevated:#fce1f0;
+      --bg-header:rgba(255,247,252,.94); --border-main:#f4c8df; --border-hover:#ed91c2;
+      --text-primary:#32154f; --text-secondary:#75518d; --text-muted:#a27ba9;
+      --shadow-card:0 8px 24px rgba(181,83,151,.13); --kawaii-pink:#ed4da4; --kawaii-pink-deep:#d72f91; --kawaii-lilac:#a879d8;
+    }
+    html.dark { --bg-page:#211329; --bg-card:#30203a; --bg-surface:#291a34; --bg-elevated:#432b4c; --bg-header:rgba(37,22,47,.95); --border-main:#593c64; --border-hover:#9b639b; --text-primary:#fff0fb; --text-secondary:#e0c3e6; --text-muted:#bd9bc4; --shadow-card:0 8px 26px rgba(0,0,0,.24); --kawaii-pink:#f18ac5; --kawaii-pink-deep:#f05baa; --kawaii-lilac:#c19be9; }
+    body { background-image:radial-gradient(ellipse at 12% 0%,rgba(255,178,220,.34),transparent 30rem),radial-gradient(ellipse at 92% 38%,rgba(198,166,255,.2),transparent 28rem); }
+    html.dark body { background-image:radial-gradient(ellipse at 10% 0%,rgba(123,63,125,.18),transparent 30rem),radial-gradient(ellipse at 95% 35%,rgba(94,68,146,.15),transparent 28rem); }
+    header.surface-bar { box-shadow:0 3px 18px rgba(184,91,150,.08); }
+    .metro-brand-mark { width:42px;height:42px;border:3px solid #ec5ba9;border-radius:50%;display:grid;place-items:center;color:#e83f9b;font-size:27px;font-weight:900;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7); }
+    .metro-brand-name { color:#3d185e;font-size:24px;line-height:1;font-weight:900;letter-spacing:-1.3px;font-family:system-ui,sans-serif;white-space:nowrap; }
+    .metro-brand-name span { color:#ed4b9d;font-style:italic; }
+    .metro-brand-name b { color:#ed4b9d;margin-left:3px;font-size:25px; }
+    .metro-brand-sub { margin-top:4px;color:var(--text-muted);font-size:10px;font-weight:650;letter-spacing:.1px; }
+    html.dark .metro-brand-name { color:#f4dff8; } html.dark .metro-brand-name span,html.dark .metro-brand-name b { color:#ff83c5; }
+    #themeToggleBtn { width:42px!important;height:38px!important;border-radius:15px!important;border:1px solid var(--border-main)!important;background:linear-gradient(135deg,#fff,#ffe6f3)!important; }
+    html.dark #themeToggleBtn { background:linear-gradient(135deg,#46304e,#30213b)!important; }
+    #headerAccuracy { font-weight:800; }
+    .metro-home-grid { gap:13px!important; }
+    .metro-hero { position:relative;min-height:265px;overflow:hidden;border:1px solid #f4c4e0;border-radius:27px;background:linear-gradient(115deg,#ffe6f5 0%,#fbe9ff 53%,#e8e4ff 100%);box-shadow:0 12px 30px rgba(192,91,157,.15);isolation:isolate; }
+    .metro-hero:before { content:"";position:absolute;inset:auto -12% -42% -10%;height:72%;background:linear-gradient(120deg,rgba(244,145,204,.18),rgba(174,151,240,.25));border-radius:50%;z-index:-1; }
+    .metro-hero-copy { position:relative;z-index:2;padding:25px 18px 22px;max-width:60%; }
+    .metro-eyebrow { color:#c34b99;font-size:9px;font-weight:900;letter-spacing:1.2px;margin-bottom:12px; }
+    .metro-hero h2 { color:#3c1762;font-size:36px;line-height:1.08;font-weight:900;letter-spacing:-1.2px;margin:0 0 8px; }
+    .metro-hero h2 span { color:#ec59a9; }
+    .metro-hero-copy p { color:#60317e;font-size:17px;font-weight:800;line-height:1.25;margin:0; }
+    .metro-hero-tag { display:inline-block;margin-top:14px;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(232,123,185,.35);color:#98618e;font-size:9px;font-weight:750; }
+    .metro-hero-art { position:absolute;z-index:1;right:-8px;bottom:-2px;width:57%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:multiply;mask-image:linear-gradient(to left,black 82%,transparent 100%); }
+    html.dark .metro-hero { background:linear-gradient(115deg,#422342,#382449 55%,#292c53);border-color:#694363; }
+    html.dark .metro-hero h2,html.dark .metro-hero-copy p { color:#ffe8fa; } html.dark .metro-hero-art { mix-blend-mode:normal;opacity:.9; }
+    .metro-sparkle { position:absolute;z-index:2;color:#ee72b7;font-size:24px;pointer-events:none; }.sparkle-one{right:42%;top:18%;}.sparkle-two{right:8%;top:12%;font-size:30px;}
+    .metro-progress-card { display:flex;align-items:center;gap:14px;padding:15px;border-radius:24px;border:1px solid #f1c7df;background:linear-gradient(110deg,#fffafd,#ffeaf5);box-shadow:0 8px 22px rgba(192,91,157,.13); }
+    .metro-trophy { width:76px;height:76px;flex:none;display:grid;place-items:center;border-radius:21px;background:linear-gradient(145deg,#fff0cf,#ffe5b1);font-size:43px;box-shadow:inset 0 0 0 1px rgba(232,169,89,.18); }
+    .metro-progress-content { min-width:0;flex:1; }.metro-progress-title{font-size:17px;font-weight:900;color:#4a1b68;margin-bottom:4px;}
+    .metro-progress-line{display:flex;align-items:center;gap:12px;}.metro-progress-line strong{font-size:37px;line-height:1;font-weight:950;color:#4b1b70;min-width:76px;}
+    .metro-progress-track{height:13px;flex:1;background:#ead2f5;border-radius:999px;overflow:hidden;}.metro-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f04ca4,#d842a2);transition:width .5s ease;}
+    .metro-progress-caption{font-size:10px;color:#946a98;margin-top:5px;font-weight:650;}.metro-progress-caption span{color:#ec55a8;font-size:16px;}
+    html.dark .metro-progress-card{background:linear-gradient(110deg,#38243f,#44263f);border-color:#684361;} html.dark .metro-progress-title,html.dark .metro-progress-line strong{color:#ffe8fa;}
+    .metro-continue { min-height:62px;border:0!important;border-radius:999px!important;background:linear-gradient(100deg,#f04da7,#e92c94)!important;color:white!important;font-size:17px!important;font-weight:900!important;box-shadow:0 7px 0 #c52b81,0 13px 22px rgba(221,52,145,.23)!important;display:flex;align-items:center;justify-content:center;gap:13px;padding:12px 18px!important; }
+    .metro-continue:active{transform:translateY(3px) scale(.99)!important;box-shadow:0 3px 0 #c52b81,0 7px 15px rgba(221,52,145,.2)!important;}.metro-play{font-size:20px;}.metro-arrow{font-size:30px;line-height:15px;margin-left:auto;}
+    #pteSectionSelectView > .surface-card:first-of-type { background:rgba(255,255,255,.76);border:1px solid #f4cce1;border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(187,92,151,.08); }
+    #pteSectionSelectView > button[id^="cardSec-"] { min-height:130px;border-radius:23px!important;padding:15px!important;background:linear-gradient(140deg,#fffafd,#fff0f8)!important;border:1px solid #efc5df!important;box-shadow:0 7px 18px rgba(174,91,157,.10)!important; }
+    #pteSectionSelectView > button[id="cardSec-isi"] { background:linear-gradient(140deg,#f4f8ff,#e8f0ff)!important;border-color:#c4d9ff!important; }
+    #pteSectionSelectView > button[id="cardSec-maneuvers"] { background:linear-gradient(140deg,#fff8f1,#ffeadf)!important;border-color:#ffd0b5!important; }
+    #pteSectionSelectView > button[id="cardSec-lna"] { background:linear-gradient(140deg,#fbf4ff,#f1e4ff)!important;border-color:#dfc4f7!important; }
+    #pteSectionSelectView > button[id^="cardSec-"] h3 { font-size:15px!important;color:#3e1a5d!important;font-weight:900!important; }
+    #pteSectionSelectView > button[id^="cardSec-"] p { color:#795b8b!important;font-size:11px!important;line-height:1.55!important; }
+    html.dark #pteSectionSelectView > button[id^="cardSec-"] { background:linear-gradient(140deg,#3b2945,#30223b)!important;border-color:#674667!important; }
+    html.dark #pteSectionSelectView > button[id^="cardSec-"] h3,html.dark #pteSectionSelectView > button[id^="cardSec-"] p { color:#f7e7fa!important; }
+    .metro-results { text-align:left;padding:15px 16px;border:1px solid #f0c9df;border-radius:23px;background:rgba(255,252,254,.94);box-shadow:0 7px 20px rgba(183,84,150,.11); }
+    .metro-results-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:11px;border-bottom:1px solid #f3d9e8;color:#4b2167;font-size:14px;font-weight:900;}.metro-results-head b{color:#e5489d;font-size:11px;white-space:nowrap;}
+    .metro-results-body{display:flex;align-items:center;gap:11px;padding-top:12px;}.metro-result-check{width:39px;height:39px;display:grid;place-items:center;background:#f04da7;color:white;border-radius:50%;font-size:23px;font-weight:900;flex:none;}.metro-results-body div{min-width:0;flex:1;}.metro-results-body strong{display:block;color:#48205f;font-size:13px;font-weight:900;}.metro-results-body small{display:block;color:#96749c;font-size:10px;margin-top:2px;}.metro-result-pill{padding:7px 11px;background:#d9f3d7;color:#287b36;border-radius:999px;font-weight:900;font-size:13px;}.metro-result-chevron{font-size:28px;color:#8e5caf;}
+    html.dark .metro-results{background:#33243d;border-color:#644362;}html.dark .metro-results-head,html.dark .metro-results-body strong{color:#ffe9fa;}html.dark .metro-results-head{border-color:#5a3d60;}
+    #appNav.surface-bar{border-top:1px solid #f0c7df!important;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(172,77,142,.10);}
+    #appNav .app-nav-inner{padding-top:7px!important;padding-bottom:calc(3px + env(safe-area-inset-bottom))!important;}
+    #appNav .nav-item{gap:4px!important;padding:7px 2px 6px!important;border-radius:17px!important;color:#8a6a99!important;}
+    #appNav .nav-item svg{width:23px!important;height:23px!important;}.nav-item-active{background:linear-gradient(140deg,#ffe4f2,#f8e6ff)!important;color:#e83e9d!important;box-shadow:none!important;position:relative;}
+    #appNav .nav-item-active:after{content:"";position:absolute;bottom:1px;left:22%;right:22%;height:3px;border-radius:9px;background:#ed4da4;}
+    #appNav .nav-item span{font-size:9px!important;font-weight:850!important;}
+    html.dark #appNav.surface-bar{border-color:#563951!important;}html.dark #appNav .nav-item-active{background:linear-gradient(140deg,#50304b,#3e2d55)!important;color:#ff9bd0!important;}
+    .surface-card,.surface-inset,.surface-elevated{border-radius:19px;}
+    @media(min-width:640px){.metro-hero{min-height:310px}.metro-hero-copy{padding:32px 28px}.metro-hero h2{font-size:44px}.metro-hero-art{width:52%;}.metro-home-grid{gap:16px!important;}#pteSectionSelectView > button[id^="cardSec-"]{min-height:145px;}}
+    @media(max-width:390px){.metro-brand-name{font-size:20px}.metro-brand-mark{width:36px;height:36px;font-size:23px}.metro-hero{min-height:230px}.metro-hero-copy{padding:21px 14px;max-width:62%}.metro-hero h2{font-size:31px}.metro-hero-copy p{font-size:15px}.metro-hero-art{width:58%;}.metro-trophy{width:62px;height:62px;font-size:35px}.metro-progress-line strong{font-size:31px;min-width:64px}.metro-progress-caption{font-size:9px}}
   </style>
 
 </head>
@@ -538,16 +589,11 @@
   <!-- ВЕРХНЯЯ ШАПКА -->
   <header class="sticky top-0 z-30 surface-bar backdrop-blur-xl border-b safe-top" style="padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);">
     <div class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center font-extrabold text-white text-sm shadow-md shadow-red-900/30">
-          М
-        </div>
+      <div class="metro-brand flex items-center gap-2.5 min-w-0">
+        <div class="metro-brand-mark" aria-hidden="true">Ⓜ</div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-100 truncate">ТЧ-21 «Нижегородское»</h1>
-            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 shrink-0">БКЛ</span>
-          </div>
-          <p class="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">81-775/776/777 Москва-2020</p>
+          <div class="metro-brand-name">Metro <span>Girl</span><b>♡</b></div>
+          <div class="metro-brand-sub">ТЧ-21 «Нижегородское» · БКЛ</div>
         </div>
       </div>
 
@@ -578,14 +624,35 @@
     <section id="tab-pte" class="tab-content space-y-3.5">
 
       <!-- ЭКРАН ВЫБОРА РАЗДЕЛА (ПТЭ / ИСИ / ИДП / РЕГЛАМЕНТЫ И ЛНА) -->
-      <div id="pteSectionSelectView" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
+      <div id="pteSectionSelectView" class="metro-home-grid grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
+        <section class="metro-hero col-span-full" aria-label="Приветствие Metro Girl">
+          <div class="metro-hero-copy">
+            <div class="metro-eyebrow">ТВОЙ УЧЕБНЫЙ МЕТРОМИР</div>
+            <h2>Привет! <span>♡</span></h2>
+            <p>Готова к тренировке?</p>
+            <div class="metro-hero-tag">81-775 / 776 / 777 · Москва-2020</div>
+          </div>
+          <img class="metro-hero-art" src="./img/metro-girl-hero.webp" alt="Девушка-машинист Metro Girl рядом с поездом метро" />
+          <span class="metro-sparkle sparkle-one">✦</span><span class="metro-sparkle sparkle-two">♡</span>
+        </section>
+
+        <section class="metro-progress-card col-span-full" aria-label="Твой прогресс">
+          <div class="metro-trophy" aria-hidden="true">🏆</div>
+          <div class="metro-progress-content">
+            <div class="metro-progress-title">Твой прогресс</div>
+            <div class="metro-progress-line"><strong id="heroAccuracy">0%</strong><div class="metro-progress-track"><span id="heroProgressFill"></span></div></div>
+            <div class="metro-progress-caption">Точность ответов · каждый шаг приближает к цели <span>♡</span></div>
+          </div>
+        </section>
+
+        <button type="button" class="metro-continue col-span-full" onclick="openPteSection('pte')"><span class="metro-play">▶</span> Продолжить обучение <span class="metro-arrow">›</span></button>
         <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Нормативные инструкции и тесты</h2>
+            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Твои учебные разделы</h2>
             <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">4 раздела</span>
           </div>
           <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-            Выберите раздел для тренировки по всем вопросам, экзамена (билет 20 вопросов) или работы над ошибками.
+            Выбирай направление, изучай материалы и проверяй свои знания. Ты справишься!
           </p>
         </div>
 
@@ -721,6 +788,10 @@
           </div>
         </button>
 
+        <button type="button" class="metro-results col-span-full" onclick="switchTab('database')">
+          <div class="metro-results-head"><span>▮▮▮　Последние результаты</span><b>Все результаты　→</b></div>
+          <div class="metro-results-body"><span class="metro-result-check">✓</span><div><strong>Твоя статистика</strong><small>Открой, чтобы посмотреть прогресс и результаты тренировок</small></div><span class="metro-result-pill" id="heroResultAccuracy">0%</span><span class="metro-result-chevron">›</span></div>
+        </button>
       </div>
 
       <!-- ЭКРАН ВЫБОРА ДОКУМЕНТА (РЕГЛАМЕНТЫ И ЛНА) -->
@@ -2856,6 +2927,12 @@
         : 0;
       document.getElementById('statAccuracy').textContent = `${acc}%`;
       document.getElementById('headerAccuracy').textContent = `${acc}%`;
+      const heroAcc = document.getElementById('heroAccuracy');
+      const heroFill = document.getElementById('heroProgressFill');
+      const heroResult = document.getElementById('heroResultAccuracy');
+      if (heroAcc) heroAcc.textContent = `${acc}%`;
+      if (heroFill) heroFill.style.width = `${acc}%`;
+      if (heroResult) heroResult.textContent = `${acc}%`;
 
       updateSectionMistakeBadges();
     }
