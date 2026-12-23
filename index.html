@@ -1650,6 +1650,107 @@ html.dark #equipmentSectionSelectView > button {
     }
   </style>
 
+
+  <style id="metro-girl-scenario-finish-refine">
+    /* Completion state: clearer hierarchy and thumb-friendly actions */
+    #scenarioRunnerView #scenarioFinishBox {
+      margin-top: 14px !important;
+      padding: 14px !important;
+      border-radius: 18px !important;
+      background: linear-gradient(145deg, rgba(220,245,232,.96), rgba(239,250,244,.96)) !important;
+      border: 1.5px solid #a9dec1 !important;
+      box-shadow: 0 7px 20px rgba(38,130,82,.07);
+    }
+    #scenarioRunnerView #scenarioFinishBox > div:first-child {
+      align-items: center !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+    }
+    #scenarioRunnerView #scenarioFinishBox > div:first-child > div:first-child {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 12px !important;
+      flex: 0 0 36px;
+    }
+    #scenarioRunnerView #scenarioFinishBox > div:first-child > div:nth-child(2) > div:first-child {
+      font-size: 14px !important;
+      line-height: 1.35 !important;
+      font-weight: 850 !important;
+    }
+    #scenarioRunnerView #scenarioFinishMeta {
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+    }
+    #scenarioRunnerView #scenarioFinishBox > div:last-child {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+    }
+    #scenarioRunnerView #scenarioFinishBox > div:last-child > button {
+      min-height: 44px !important;
+      border-radius: 13px !important;
+      padding: 10px 12px !important;
+      font-size: 13px !important;
+      line-height: 1.25 !important;
+      white-space: nowrap;
+    }
+    #scenarioRunnerView #scenarioFinishBox #scenarioNextItemBtn {
+      grid-column: 1 / -1;
+      min-height: 48px !important;
+      font-size: 14px !important;
+      font-weight: 850 !important;
+      background: linear-gradient(100deg, #ed8b2d, #f47b25) !important;
+      box-shadow: 0 4px 0 #cf641b;
+    }
+    #scenarioRunnerView #scenarioBranchButtons > button {
+      position: relative;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    #scenarioRunnerView #scenarioBranchButtons > button:hover,
+    #scenarioRunnerView #scenarioBranchButtons > button:focus-visible {
+      border-color: #df8cba !important;
+      background: #fff0f8 !important;
+      box-shadow: 0 3px 12px rgba(190,75,145,.10);
+      outline: none;
+    }
+    #scenarioRunnerView #scenarioBranchButtons > button:active {
+      transform: scale(.99);
+    }
+    #scenarioRunnerView #scenarioCompletedSteps > div {
+      border-radius: 13px !important;
+      border: 1px solid #b9e5cd !important;
+      background: #eaf8f0 !important;
+      padding: 11px 12px !important;
+    }
+    html.dark #scenarioRunnerView #scenarioFinishBox {
+      background: linear-gradient(145deg, #263d34, #2d443a) !important;
+      border-color: #4d8969 !important;
+    }
+    html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
+      background: #263d34 !important;
+      border-color: #47765f !important;
+    }
+    html.dark #scenarioRunnerView #scenarioBranchButtons > button:hover,
+    html.dark #scenarioRunnerView #scenarioBranchButtons > button:focus-visible {
+      background: #5a3d4d !important;
+      border-color: #d77bad !important;
+    }
+    @media (max-width: 600px) {
+      #scenarioRunnerView #scenarioFinishBox {
+        padding: 12px !important;
+      }
+      #scenarioRunnerView #scenarioFinishBox > div:last-child > button {
+        min-height: 46px !important;
+        font-size: 12px !important;
+        padding: 9px 8px !important;
+      }
+      #scenarioRunnerView #scenarioFinishBox #scenarioNextItemBtn {
+        min-height: 50px !important;
+        font-size: 14px !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
