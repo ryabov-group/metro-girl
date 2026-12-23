@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-23-v8.0-unified-metro-girl-ui -->
+<!-- build: 2026-12-23-v8.1-achievements-greeting-sakura -->
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -2890,6 +2890,247 @@ html.dark .mg-banner-frame {
       .mg-panel-card { border-radius: 21px !important; }
     }
   </style>
+
+    /* ==================== METRO GIRL V8.1: STREAK, ACHIEVEMENTS & SAKURA FX ==================== */
+    .mg-streak-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mg-streak-pill,
+    .mg-medals-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: "Nunito", "Inter", system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 850;
+      line-height: 1.2;
+      transition: transform .13s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .mg-streak-pill {
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid #f0bed9;
+      color: #8b3b75;
+    }
+    .mg-streak-pill.is-hot {
+      background: linear-gradient(110deg, #fff0d6, #ffe3f1);
+      border-color: #f39cc6;
+      color: #b42d6d;
+      box-shadow: 0 3px 10px rgba(232, 77, 152, .16);
+    }
+    .mg-medals-pill {
+      background: linear-gradient(110deg, #f8ecff, #ffe6f4);
+      border: 1px solid #e2b8ec;
+      color: #6b298c;
+      cursor: pointer;
+    }
+    .mg-medals-pill:hover {
+      border-color: #df6eb5;
+      box-shadow: 0 3px 10px rgba(176, 72, 168, .18);
+    }
+    html.dark .mg-streak-pill {
+      background: rgba(58, 36, 68, .85);
+      border-color: #744c77;
+      color: #f3c4e3;
+    }
+    html.dark .mg-streak-pill.is-hot {
+      background: linear-gradient(110deg, #5c334a, #4e2b58);
+      border-color: #e078b5;
+      color: #ffd3eb;
+    }
+    html.dark .mg-medals-pill {
+      background: linear-gradient(110deg, #4b2d5b, #562c4d);
+      border-color: #8c5794;
+      color: #f6ceff;
+    }
+
+    /* Achievements Grid in Analytics Modal */
+    .mg-streak-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 17px;
+      border: 1.5px solid #f2c3df;
+      background: linear-gradient(115deg, #fff6fb, #f6ebff);
+      margin-bottom: 10px;
+    }
+    html.dark .mg-streak-banner {
+      border-color: #704975;
+      background: linear-gradient(115deg, #412749, #342246);
+    }
+    .mg-ach-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .mg-ach-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .mg-ach-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-main);
+      background: var(--bg-surface);
+      transition: transform .16s ease, border-color .16s ease;
+    }
+    .mg-ach-card.is-unlocked {
+      border-color: #ef99cb;
+      background: linear-gradient(135deg, #fff9fc, #ffeef8 60%, #fff4e0);
+      box-shadow: 0 5px 15px rgba(214, 72, 148, .12);
+    }
+    html.dark .mg-ach-card.is-unlocked {
+      border-color: #ba649e;
+      background: linear-gradient(135deg, #442848, #3b2442 65%, #46333a);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+    }
+    .mg-ach-card.is-locked {
+      opacity: .72;
+    }
+    .mg-ach-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-main);
+    }
+    .mg-ach-card.is-unlocked .mg-ach-icon {
+      background: linear-gradient(145deg, #fff1c9, #ffd7eb);
+      border-color: #f3b5d6;
+      box-shadow: 0 3px 10px rgba(232, 110, 168, .22);
+    }
+    html.dark .mg-ach-card.is-unlocked .mg-ach-icon {
+      background: linear-gradient(145deg, #6b3d59, #573668);
+      border-color: #d685ba;
+    }
+    .mg-ach-card.is-locked .mg-ach-icon {
+      filter: grayscale(.85);
+    }
+    .mg-ach-title {
+      font-family: "Nunito", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+    .mg-ach-desc {
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .mg-ach-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(160, 120, 170, .20);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .mg-ach-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f04da7, #a879e8);
+    }
+
+    /* Floating Achievement Unlock Banner */
+    #mgAchievementToast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(5.2rem + env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px) scale(.96);
+      z-index: 210;
+      width: min(92vw, 370px);
+      padding: 12px 14px;
+      border-radius: 20px;
+      border: 1.5px solid #f4a4d0;
+      background: linear-gradient(125deg, rgba(255, 250, 253, .97), rgba(255, 234, 246, .97));
+      box-shadow: 0 14px 36px rgba(182, 54, 134, .28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+    }
+    #mgAchievementToast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+      pointer-events: auto;
+    }
+    html.dark #mgAchievementToast {
+      border-color: #d676b2;
+      background: linear-gradient(125deg, rgba(64, 34, 68, .97), rgba(50, 28, 64, .97));
+      box-shadow: 0 14px 38px rgba(0, 0, 0, .50);
+    }
+
+    /* Sakura & Sparkles Victory Particle Layer */
+    #mgVictoryFxLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 205;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .mg-fx-petal {
+      position: absolute;
+      top: -28px;
+      border-radius: 70% 10% 70% 10%;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: mgSakuraFall var(--dur, 2.6s) cubic-bezier(.22, .61, .36, 1) var(--delay, 0s) forwards;
+    }
+    .mg-fx-spark {
+      position: absolute;
+      top: -24px;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0;
+      text-shadow: 0 2px 10px rgba(236, 72, 153, .45);
+      will-change: transform, opacity;
+      animation: mgSakuraFall var(--dur, 2.4s) ease-out var(--delay, 0s) forwards;
+    }
+    @keyframes mgSakuraFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(.6);
+      }
+      12% {
+        opacity: .96;
+        transform: translate3d(calc(var(--sway, 30px) * .3), 12vh, 0) rotate(65deg) scale(1);
+      }
+      55% {
+        opacity: .92;
+        transform: translate3d(calc(var(--sway, 30px) * -0.5), 54vh, 0) rotate(220deg) scale(1.04);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--sway, 30px), 102vh, 0) rotate(410deg) scale(.75);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mgVictoryFxLayer { display: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
@@ -2976,10 +3217,10 @@ html.dark .mg-banner-frame {
       <div class="metro-home-grid grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
         <section class="metro-hero col-span-full" aria-label="Приветствие Metro Girl">
           <div class="metro-hero-copy">
-            <div class="metro-eyebrow">ТВОЙ УЧЕБНЫЙ МЕТРОМИР</div>
-            <h2>Привет, <span>машинист!</span></h2>
-            <p>Готова к тренировке? Закрепим знания и станем ещё увереннее!</p>
-            <div class="metro-hero-tag">♡ Твой путь к мастерству · 81-775 / 776 / 777</div>
+            <div class="metro-eyebrow" id="heroGreetingEyebrow">ТВОЙ УЧЕБНЫЙ МЕТРОМИР</div>
+            <h2 id="heroGreetingTitle">Привет, <span>машинист!</span></h2>
+            <p id="heroGreetingSub">Готова к тренировке? Закрепим знания и станем ещё увереннее!</p>
+            <div class="metro-hero-tag" id="heroGreetingTag">♡ Твой путь к мастерству · 81-775 / 776 / 777</div>
           </div>
           <img class="metro-hero-art" src="./img/hero-home.png" alt="Девушка-машинист Metro Girl рядом с поездом метро" />
           <span class="metro-sparkle sparkle-one">✦</span><span class="metro-sparkle sparkle-two">♡</span>
@@ -2991,6 +3232,10 @@ html.dark .mg-banner-frame {
             <div class="metro-progress-title">Твой прогресс</div>
             <div class="metro-progress-line"><strong id="heroAccuracy">0%</strong><div class="metro-progress-track"><span id="heroProgressFill"></span></div></div>
             <div class="metro-progress-caption" id="heroProgressCaption">Пройдено 0 из 0 заданий <span>♡</span></div>
+            <div class="mg-streak-row">
+              <span class="mg-streak-pill" id="homeStreakPill" title="Серия дней тренировок подряд">🔥 Серия: 0 дн.</span>
+              <button type="button" class="mg-medals-pill pressable" id="homeMedalsPill" onclick="window.mgOpenAchievements?.()" title="Открыть твои достижения">🏅 Медали: 0 / 10 ›</button>
+            </div>
           </div>
         </section>
 
@@ -4635,6 +4880,8 @@ html.dark .mg-banner-frame {
           completedScenarios.add(currentCouplingId);
           db.stats.scenariosDone = completedScenarios.size;
         }
+        window.mgRecordActivity?.({ type: 'coupling', cleanCoupling: couplingErrorsInRun === 0 });
+        window.mgTriggerVictoryEffect?.(couplingErrorsInRun === 0 ? 'big' : 'normal');
         saveLocalData();
       } else {
         currentCouplingNode = branch.target;
@@ -4879,6 +5126,10 @@ html.dark .mg-banner-frame {
             }
           }
 
+          if (isCouplingComplete) {
+            window.mgRecordActivity?.({ type: 'coupling', cleanCoupling: couplingErrorsInRun === 0 });
+            window.mgTriggerVictoryEffect?.(couplingErrorsInRun === 0 ? 'big' : 'normal');
+          }
           saveLocalData();
           renderCouplingScenario();
         }, 700);
@@ -5106,7 +5357,7 @@ html.dark .mg-banner-frame {
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-23-v8.0-unified-metro-girl-ui';
+    const APP_BUILD = '2026-12-23-v8.1-achievements-greeting-sakura';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -5202,7 +5453,10 @@ html.dark .mg-banner-frame {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById(`tab-${tabId}`).classList.remove('hidden');
 
-      if (tabId === 'equipment') {
+      if (tabId === 'home') {
+        window.mgUpdateHomeGreeting?.();
+        window.mgSyncGamification?.({ silent: true });
+      } else if (tabId === 'equipment') {
         showEquipmentSectionSelector();
       } else if (tabId === 'pte') {
         pteSection = 'pte';
@@ -5549,6 +5803,9 @@ html.dark .mg-banner-frame {
         dbMistBtn.classList.toggle('hidden', mistTotal === 0);
         const dbCnt = document.getElementById('dbMistakesCount');
         if (dbCnt) dbCnt.textContent = `${mistTotal} →`;
+      }
+      if (typeof window.mgSyncGamification === 'function') {
+        window.mgSyncGamification({ silent: true });
       }
       if (typeof window.mtV5RenderAnalytics === 'function') {
         window.mtV5RenderAnalytics();
@@ -6653,6 +6910,7 @@ html.dark .mg-banner-frame {
           });
         }
 
+        window.mgRecordActivity?.({ type: 'question', correct: isCorrect });
         saveLocalData();
         saveCurrentSectionProgress();
         renderPte();
@@ -6718,6 +6976,13 @@ html.dark .mg-banner-frame {
         || (pteMode !== 'exam' && pteMode !== 'mistakes' && pct >= 80);
       if (resBanner) {
         resBanner.classList.toggle('hidden', !showVictoryBanner || (resBannerImg && resBannerImg.dataset.broken === '1'));
+      }
+      const isCleanExam = pteMode === 'exam' && total >= 20 && pteSessionWrong === 0;
+      if (total > 0) {
+        window.mgRecordActivity?.({ type: pteMode, cleanExam: isCleanExam });
+      }
+      if (showVictoryBanner && total > 0) {
+        window.mgTriggerVictoryEffect?.(isCleanExam ? 'big' : 'normal');
       }
 
       if (pteMode === 'exam') {
@@ -7494,6 +7759,8 @@ html.dark .mg-banner-frame {
       pendingBranches = null;
       db.stats.scenariosDone++;
       completedScenarios.add(String(currentScenarioId));
+      window.mgRecordActivity?.({ type: 'scenario', errors: scenarioErrorsInRun });
+      window.mgTriggerVictoryEffect?.(scenarioErrorsInRun === 0 ? 'big' : 'normal');
       saveLocalData();
       refreshScenarioSelector();
       renderScenario();
@@ -7818,6 +8085,8 @@ html.dark .mg-banner-frame {
             completedProcedures.add(String(currentProcedureId));
             db.stats.proceduresDone = completedProcedures.size;
           }
+          window.mgRecordActivity?.({ type: 'procedure' });
+          window.mgTriggerVictoryEffect?.('normal');
           saveLocalData();
           refreshProcedureSelector();
           showToast('Верно! Пункты выстроены по инструкции', 'success');
@@ -8785,6 +9054,7 @@ html.dark .mg-banner-frame {
           localStorage.removeItem('metro_solved_questions');
           localStorage.removeItem('metroTrainerAnalyticsV5');
           if (typeof window.mtV5Reset === 'function') window.mtV5Reset();
+          if (typeof window.mgResetGamification === 'function') window.mgResetGamification();
           saveLocalData();
           if (pteMode === 'training' || pteMode === 'equipment') loadOrStartPteMode();
           refreshScenarioSelector();
@@ -9038,7 +9308,10 @@ html.dark .mg-banner-frame {
             mistakes:shiftMistakes.map(x=>x.question)
           });
         }
-        const shiftPassedBanner=shiftMistakes.length<=2?`<div class="mg-banner-frame mg-banner-compact mb-3"><img src="./img/hero-exam.png" alt="Тренировка пройдена!" loading="lazy" onerror="this.closest('.mg-banner-frame')?.classList.add('hidden')" /></div>`:'';
+        const shiftPassed=shiftMistakes.length<=2;
+        window.mgRecordActivity?.({type:'shift',shiftPassed});
+        if(shiftPassed)window.mgTriggerVictoryEffect?.(shiftMistakes.length===0?'big':'normal');
+        const shiftPassedBanner=shiftPassed?`<div class="mg-banner-frame mg-banner-compact mb-3"><img src="./img/hero-exam.png" alt="Тренировка пройдена!" loading="lazy" onerror="this.closest('.mg-banner-frame')?.classList.add('hidden')" /></div>`:'';
         body.innerHTML=shiftPassedBanner+`<div class="text-center py-4"><div class="text-xs text-neutral-500 dark:text-neutral-400">ТРЕНИРОВКА ЗАВЕРШЕНА</div><div class="text-3xl font-bold mt-2">${shiftCorrect} / ${shiftItems.length}</div><div class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Правильных ответов: ${Math.round(shiftCorrect/shiftItems.length*100)}%</div></div>`
           +(shiftMistakes.length
             ?'<h3 class="font-bold mt-4 mb-2">Вопросы для повторения</h3>'+shiftMistakes.map(x=>`<div class="rounded-xl surface-inset border p-3 mb-2"><div class="text-sm font-semibold">${esc(x.question)}</div><div class="text-xs text-red-600 dark:text-red-400 mt-1">Ваш ответ: ${esc(x.chosen)}</div><div class="text-xs text-green-600 dark:text-green-400">Правильно: ${esc(x.correct)}</div>${x.explanation?`<div class="text-xs text-neutral-500 dark:text-neutral-400 mt-2">${esc(x.explanation)}</div>`:''}</div>`).join('')
@@ -9080,6 +9353,7 @@ html.dark .mg-banner-frame {
             db.stats.totalAttempts++;
             if(ok){db.stats.pteCorrect++;db.stats.correctAttempts++;}
           }
+          window.mgRecordActivity?.({type:'question',correct:ok});
           if(typeof saveLocalData==='function')saveLocalData();
           body.querySelectorAll('[data-i]').forEach(x=>{
             const i=Number(x.dataset.i);
@@ -9123,6 +9397,14 @@ html.dark .mg-banner-frame {
         <img src="./img/hero-achievements.png" alt="Metro Girl — твои достижения" loading="lazy" onerror="this.closest('.mg-banner-frame')?.classList.add('hidden')" />
       </div>
       <div id="mtV5Summary" class="grid grid-cols-2 gap-2 mt-4"></div>
+
+      <div id="mtV5AchievementsAnchor" class="mt-5">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="font-bold">Достижения и серия дней</h3>
+          <span id="mtV5AchievementsCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-pink-500/15 text-pink-700 dark:text-pink-300 border border-pink-500/25">0 / 10</span>
+        </div>
+        <div id="mtV5AchievementsBox"></div>
+      </div>
 
       <div class="mt-5">
         <div class="flex items-center justify-between gap-2 mb-2">
@@ -9225,6 +9507,9 @@ html.dark .mg-banner-frame {
         }
         daily.innerHTML=days.map(x=>`<div class="flex items-center gap-2"><span class="w-16 shrink-0 text-xs text-neutral-500 dark:text-neutral-400">${x.label}</span><div class="flex-1 h-2 rounded-full bg-neutral-500/20 overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:${x.p}%"></div></div><span class="w-20 text-right text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">${x.n?x.p+'% · '+x.n:'—'}</span></div>`).join('');
       }
+      if(typeof window.mgRenderAchievementsInModal==='function'){
+        window.mgRenderAchievementsInModal();
+      }
       const hist=document.getElementById('mtV5History');
       if(hist){
         hist.innerHTML=history.length
@@ -9234,6 +9519,437 @@ html.dark .mg-banner-frame {
     };
     document.addEventListener('DOMContentLoaded',window.mtV5RenderAnalytics);
     setTimeout(window.mtV5RenderAnalytics,700);
+  })();
+  </script>
+
+
+  <!-- Metro Girl V8.1: слой победного эффекта сакуры и уведомление о новой медали -->
+  <div id="mgVictoryFxLayer" aria-hidden="true"></div>
+  <div id="mgAchievementToast" role="status" aria-live="polite" onclick="window.mgOpenAchievements?.()">
+    <div id="mgAchToastIcon" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 to-pink-200 dark:from-pink-900/70 dark:to-purple-900/70 border border-pink-400/50 flex items-center justify-center text-2xl shrink-0">🏅</div>
+    <div class="min-w-0 flex-1">
+      <div class="text-[10px] font-extrabold uppercase tracking-wider text-pink-600 dark:text-pink-300">Новое достижение ♡</div>
+      <div id="mgAchToastTitle" class="text-sm font-extrabold text-neutral-900 dark:text-neutral-100 leading-tight truncate"></div>
+      <div id="mgAchToastDesc" class="text-[11px] text-neutral-600 dark:text-neutral-300 leading-snug mt-0.5"></div>
+    </div>
+  </div>
+
+  <!-- Metro Girl V8.1: живое приветствие, серия дней, достижения и эффект сакуры -->
+  <script>
+  (function(){
+    const GKEY='metro_girl_gamification_v1';
+    const esc=s=>typeof escapeHtml==='function'?escapeHtml(String(s??'')):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function localDateKey(d=new Date()){
+      const y=d.getFullYear();
+      const m=String(d.getMonth()+1).padStart(2,'0');
+      const day=String(d.getDate()).padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function pluralDays(n){
+      const mod100=n%100, mod10=n%10;
+      if(mod100>=11&&mod100<=14)return 'дней';
+      if(mod10===1)return 'день';
+      if(mod10>=2&&mod10<=4)return 'дня';
+      return 'дней';
+    }
+
+    function loadState(){
+      const def={activeDays:[],bestStreak:0,unlocked:{},flags:{cleanExam:false,cleanCoupling:false,shiftPassed:false},backfilled:false};
+      try{
+        const raw=localStorage.getItem(GKEY);
+        if(raw){
+          const p=JSON.parse(raw);
+          return {
+            activeDays:Array.isArray(p.activeDays)?[...new Set(p.activeDays.map(String))].sort():[],
+            bestStreak:Number(p.bestStreak)||0,
+            unlocked:(p.unlocked&&typeof p.unlocked==='object')?p.unlocked:{},
+            flags:{
+              cleanExam:Boolean(p.flags&&p.flags.cleanExam),
+              cleanCoupling:Boolean(p.flags&&p.flags.cleanCoupling),
+              shiftPassed:Boolean(p.flags&&p.flags.shiftPassed)
+            },
+            backfilled:Boolean(p.backfilled)
+          };
+        }
+      }catch(_){}
+      return def;
+    }
+
+    let state=loadState();
+
+    function saveState(){
+      try{localStorage.setItem(GKEY,JSON.stringify(state));}catch(_){}
+    }
+
+    function backfillFromAnalyticsIfNeeded(){
+      if(state.backfilled)return;
+      state.backfilled=true;
+      try{
+        const hist=JSON.parse(localStorage.getItem('metroTrainerAnalyticsV5')||'[]');
+        if(Array.isArray(hist)){
+          const set=new Set(state.activeDays);
+          hist.forEach(item=>{
+            if(item&&item.date){
+              const d=new Date(item.date);
+              if(!isNaN(d.getTime()))set.add(localDateKey(d));
+            }
+            if(item&&item.type==='exam'&&Number(item.total)>=20&&Number(item.wrong)===0)state.flags.cleanExam=true;
+            if(item&&item.type==='shift'&&item.passed)state.flags.shiftPassed=true;
+          });
+          state.activeDays=[...set].sort();
+        }
+      }catch(_){}
+      saveState();
+    }
+
+    function computeStreak(){
+      const set=new Set(state.activeDays);
+      const today=new Date();
+      today.setHours(0,0,0,0);
+      const todayKey=localDateKey(today);
+      const activeToday=set.has(todayKey);
+
+      const cursor=new Date(today);
+      if(!activeToday)cursor.setDate(cursor.getDate()-1);
+
+      let current=0;
+      while(set.has(localDateKey(cursor))){
+        current++;
+        cursor.setDate(cursor.getDate()-1);
+      }
+
+      if(current>state.bestStreak){
+        state.bestStreak=current;
+        saveState();
+      }
+      return {current,best:state.bestStreak,activeToday};
+    }
+
+    function evaluateAchievements(){
+      const streak=computeStreak();
+      const overall=(typeof getOverallCompletionStats==='function')
+        ?getOverallCompletionStats()
+        :{totalItems:0,doneItems:0,pct:0,activeMistakes:0};
+      const correctTotal=Number((typeof db!=='undefined'&&db.stats&&db.stats.correctAttempts)||0);
+      const couplingIds=new Set(['Сцеп-1','Сцеп-2','Сцеп-3','Сцеп-Прав-1','Сцеп-Прав-2','Сцеп-Неправ-1','Сцеп-Неправ-2']);
+      const normalScDone=(typeof completedScenarios!=='undefined')
+        ?[...completedScenarios].filter(id=>!couplingIds.has(String(id))).length
+        :0;
+      const procDone=(typeof completedProcedures!=='undefined')
+        ?[...completedProcedures].filter(id=>!['21','22'].includes(String(id))).length
+        :0;
+
+      const defs=[
+        {
+          id:'first_step',
+          icon:'🚇',
+          title:'Первый выезд',
+          desc:'Ответь правильно на первый вопрос или выполни первое задание',
+          current:Math.min(1,Math.max(overall.doneItems,correctTotal)),
+          target:1,
+          met:overall.doneItems>=1||correctTotal>=1
+        },
+        {
+          id:'streak_3',
+          icon:'🔥',
+          title:'Три смены подряд',
+          desc:'Занимайся 3 дня подряд без пропусков',
+          current:Math.min(3,Math.max(streak.current,streak.best)),
+          target:3,
+          met:streak.current>=3||streak.best>=3
+        },
+        {
+          id:'streak_7',
+          icon:'🌟',
+          title:'Неделя на линии',
+          desc:'Продержи серию тренировок 7 дней подряд',
+          current:Math.min(7,Math.max(streak.current,streak.best)),
+          target:7,
+          met:streak.current>=7||streak.best>=7
+        },
+        {
+          id:'clean_exam',
+          icon:'🏆',
+          title:'Чистый билет',
+          desc:'Сдай экзамен (20 вопросов) без единой ошибки — 100%',
+          current:state.flags.cleanExam?1:0,
+          target:1,
+          met:Boolean(state.flags.cleanExam)
+        },
+        {
+          id:'zero_mistakes',
+          icon:'✨',
+          title:'Ноль ошибок',
+          desc:'Очисти список ошибок после минимум 20 верных ответов',
+          current:overall.activeMistakes===0?Math.min(20,correctTotal):Math.min(19,correctTotal),
+          target:20,
+          met:correctTotal>=20&&overall.activeMistakes===0
+        },
+        {
+          id:'emergency_5',
+          icon:'🚨',
+          title:'Мастер НС',
+          desc:'Пройди 5 разных аварийных ситуаций',
+          current:Math.min(5,normalScDone),
+          target:5,
+          met:normalScDone>=5
+        },
+        {
+          id:'coupling_clean',
+          icon:'🔗',
+          title:'Сцеп без помарок',
+          desc:'Выполни тренировочный сцеп ТЧ-21 без единой ошибки',
+          current:state.flags.cleanCoupling?1:0,
+          target:1,
+          met:Boolean(state.flags.cleanCoupling)
+        },
+        {
+          id:'procedures_3',
+          icon:'📋',
+          title:'Чёткая приёмка',
+          desc:'Верно собери 3 регламента приёмки состава',
+          current:Math.min(3,procDone),
+          target:3,
+          met:procDone>=3
+        },
+        {
+          id:'shift_hero',
+          icon:'⚡',
+          title:'Готова к смене',
+          desc:'Пройди «Подготовку к смене» не более чем с 2 ошибками',
+          current:state.flags.shiftPassed?1:0,
+          target:1,
+          met:Boolean(state.flags.shiftPassed)
+        },
+        {
+          id:'half_base',
+          icon:'👑',
+          title:'Половина пути',
+          desc:'Пройди 50% всей базы вопросов и алгоритмов',
+          current:Math.min(50,overall.pct),
+          target:50,
+          unit:'%',
+          met:overall.totalItems>0&&overall.pct>=50
+        }
+      ];
+
+      return {streak,defs};
+    }
+
+    let achQueue=[],achTimer=null;
+    function showAchievementBanner(item){
+      achQueue.push(item);
+      if(achTimer)return;
+      const runNext=()=>{
+        if(!achQueue.length){achTimer=null;return;}
+        const cur=achQueue.shift();
+        const box=document.getElementById('mgAchievementToast');
+        if(!box){achTimer=null;return;}
+        const ic=document.getElementById('mgAchToastIcon');
+        const ti=document.getElementById('mgAchToastTitle');
+        const ds=document.getElementById('mgAchToastDesc');
+        if(ic)ic.textContent=cur.icon;
+        if(ti)ti.textContent=cur.title;
+        if(ds)ds.textContent=cur.desc;
+        box.classList.add('is-visible');
+        window.mgTriggerVictoryEffect?.('normal');
+        achTimer=setTimeout(()=>{
+          box.classList.remove('is-visible');
+          setTimeout(runNext,360);
+        },3200);
+      };
+      runNext();
+    }
+
+    window.mgUpdateHomeGreeting=()=>{
+      const h=new Date().getHours();
+      let eyebrow='ТВОЙ УЧЕБНЫЙ МЕТРОМИР';
+      let title='Привет, <span>машинист!</span>';
+      let sub='Готова к тренировке? Закрепим знания и станем ещё увереннее!';
+      if(h>=5&&h<12){
+        eyebrow='ДОБРОЕ УТРО · ТЧ-21';
+        title='Доброе утро, <span>машинист!</span>';
+        sub='Бодрое начало дня — разомнёмся перед сменой и закрепим правила!';
+      }else if(h>=12&&h<18){
+        eyebrow='ДНЕВНАЯ ТРЕНИРОВКА · ТЧ-21';
+        title='Добрый день, <span>машинист!</span>';
+        sub='Готова к тренировке? Закрепим знания и станем ещё увереннее!';
+      }else if(h>=18&&h<23){
+        eyebrow='ВЕЧЕРНИЙ РАЗБОР · ТЧ-21';
+        title='Добрый вечер, <span>машинист!</span>';
+        sub='Спокойно повторим сложные темы и закроем ошибки за день!';
+      }else{
+        eyebrow='НОЧНАЯ СМЕНА · ТЧ-21';
+        title='Ночная смена, <span>машинист!</span>';
+        sub='Тихий тоннель — отличное время отработать билеты и алгоритмы!';
+      }
+      const eEl=document.getElementById('heroGreetingEyebrow');
+      const tEl=document.getElementById('heroGreetingTitle');
+      const sEl=document.getElementById('heroGreetingSub');
+      if(eEl)eEl.textContent=eyebrow;
+      if(tEl)tEl.innerHTML=title;
+      if(sEl)sEl.textContent=sub;
+    };
+
+    window.mgTriggerVictoryEffect=(intensity='normal')=>{
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const layer=document.getElementById('mgVictoryFxLayer');
+      if(!layer)return;
+      const count=intensity==='big'?38:24;
+      const petalColors=[
+        'linear-gradient(135deg,#ff94cc,#ffd1e9)',
+        'linear-gradient(135deg,#f877bd,#f9c0e0)',
+        'linear-gradient(135deg,#e2a4ff,#ffc6e6)',
+        'linear-gradient(135deg,#ffb5dc,#fff0f8)'
+      ];
+      const sparkGlyphs=['✦','♡','★','✧'];
+      const sparkColors=['#ff5db1','#c084fc','#fbbf24','#f472b6'];
+
+      for(let i=0;i<count;i++){
+        const isSpark=i%4===0;
+        const el=document.createElement('span');
+        const left=Math.random()*96+2;
+        const dur=(1.9+Math.random()*1.4).toFixed(2)+'s';
+        const delay=(Math.random()*0.65).toFixed(2)+'s';
+        const sway=Math.round((Math.random()-0.5)*110)+'px';
+        el.style.left=left+'%';
+        el.style.setProperty('--dur',dur);
+        el.style.setProperty('--delay',delay);
+        el.style.setProperty('--sway',sway);
+
+        if(isSpark){
+          el.className='mg-fx-spark';
+          el.textContent=sparkGlyphs[i%sparkGlyphs.length];
+          el.style.fontSize=(13+Math.round(Math.random()*10))+'px';
+          el.style.color=sparkColors[i%sparkColors.length];
+        }else{
+          el.className='mg-fx-petal';
+          const w=10+Math.round(Math.random()*8);
+          const h=Math.round(w*1.35);
+          el.style.width=w+'px';
+          el.style.height=h+'px';
+          el.style.background=petalColors[i%petalColors.length];
+        }
+        layer.appendChild(el);
+        setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},4200);
+      }
+    };
+
+    window.mgRenderAchievementsInModal=()=>{
+      const box=document.getElementById('mtV5AchievementsBox');
+      const cntEl=document.getElementById('mtV5AchievementsCount');
+      if(!box)return;
+      const {streak,defs}=evaluateAchievements();
+      const unlockedCount=defs.filter(d=>Boolean(state.unlocked[d.id]||d.met)).length;
+      if(cntEl)cntEl.textContent=`${unlockedCount} / ${defs.length}`;
+
+      const streakStatus=streak.activeToday
+        ?'Сегодня засчитано ✓'
+        :(streak.current>0?'Ответь на 1 вопрос, чтобы продлить серию':'Начни серию сегодня!');
+
+      const banner=`<div class="mg-streak-banner">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-200 to-pink-200 dark:from-pink-900/60 dark:to-purple-900/60 border border-pink-400/40 flex items-center justify-center text-xl shrink-0">🔥</span>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-neutral-900 dark:text-neutral-100 leading-tight">Серия: ${streak.current} ${pluralDays(streak.current)}</div>
+            <div class="text-[11px] text-neutral-600 dark:text-neutral-300 mt-0.5">${streakStatus}</div>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full surface-card border text-[11px] font-mono font-bold text-pink-700 dark:text-pink-300 shrink-0">Рекорд: ${streak.best} ${pluralDays(streak.best)}</span>
+      </div>`;
+
+      const cards=defs.map(d=>{
+        const isDone=Boolean(state.unlocked[d.id]||d.met);
+        const pct=Math.min(100,Math.round((d.current/Math.max(1,d.target))*100));
+        const progLabel=d.unit==='%'?`${d.current}% / ${d.target}%`:`${d.current} / ${d.target}`;
+        return `<div class="mg-ach-card ${isDone?'is-unlocked':'is-locked'}">
+          <div class="mg-ach-icon" aria-hidden="true">${d.icon}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="mg-ach-title truncate">${esc(d.title)}</div>
+              ${isDone
+                ?'<span class="px-1.5 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-300 font-mono font-bold text-[10px] shrink-0">✓</span>'
+                :`<span class="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 shrink-0">${progLabel}</span>`}
+            </div>
+            <div class="mg-ach-desc">${esc(d.desc)}</div>
+            ${!isDone&&d.target>1?`<div class="mg-ach-bar"><span style="width:${pct}%"></span></div>`:''}
+          </div>
+        </div>`;
+      }).join('');
+
+      box.innerHTML=banner+`<div class="mg-ach-grid">${cards}</div>`;
+    };
+
+    window.mgSyncGamification=({silent=true}={})=>{
+      backfillFromAnalyticsIfNeeded();
+      const {streak,defs}=evaluateAchievements();
+      let changed=false;
+      const newlyUnlocked=[];
+
+      defs.forEach(d=>{
+        if(d.met&&!state.unlocked[d.id]){
+          state.unlocked[d.id]=new Date().toISOString();
+          changed=true;
+          if(!silent)newlyUnlocked.push(d);
+        }
+      });
+
+      if(changed)saveState();
+
+      const unlockedCount=defs.filter(d=>Boolean(state.unlocked[d.id])).length;
+      const streakPill=document.getElementById('homeStreakPill');
+      if(streakPill){
+        streakPill.textContent=streak.current>0
+          ?`🔥 ${streak.current} ${pluralDays(streak.current)} подряд`
+          :'🔥 Серия: 0 дн.';
+        streakPill.classList.toggle('is-hot',streak.activeToday&&streak.current>0);
+      }
+      const medalsPill=document.getElementById('homeMedalsPill');
+      if(medalsPill){
+        medalsPill.textContent=`🏅 Медали: ${unlockedCount} / ${defs.length} ›`;
+      }
+
+      window.mgRenderAchievementsInModal();
+      newlyUnlocked.forEach(item=>showAchievementBanner(item));
+    };
+
+    window.mgRecordActivity=(meta={})=>{
+      backfillFromAnalyticsIfNeeded();
+      const todayKey=localDateKey(new Date());
+      if(!state.activeDays.includes(todayKey)){
+        state.activeDays.push(todayKey);
+        state.activeDays.sort();
+      }
+      if(meta.cleanExam)state.flags.cleanExam=true;
+      if(meta.cleanCoupling)state.flags.cleanCoupling=true;
+      if(meta.shiftPassed)state.flags.shiftPassed=true;
+      saveState();
+      window.mgSyncGamification({silent:false});
+    };
+
+    window.mgOpenAchievements=()=>{
+      window.mtV5OpenAnalytics?.();
+      setTimeout(()=>{
+        document.getElementById('mtV5AchievementsAnchor')?.scrollIntoView({behavior:'smooth',block:'start'});
+      },80);
+    };
+
+    window.mgResetGamification=()=>{
+      state={activeDays:[],bestStreak:0,unlocked:{},flags:{cleanExam:false,cleanCoupling:false,shiftPassed:false},backfilled:true};
+      try{localStorage.removeItem(GKEY);}catch(_){}
+      window.mgSyncGamification({silent:true});
+    };
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      window.mgUpdateHomeGreeting();
+      window.mgSyncGamification({silent:true});
+    });
+    setTimeout(()=>{
+      window.mgUpdateHomeGreeting();
+      window.mgSyncGamification({silent:true});
+    },600);
   })();
   </script>
 
