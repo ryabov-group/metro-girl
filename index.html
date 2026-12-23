@@ -1094,6 +1094,127 @@ html.dark #pteSectionSelectView > .surface-card p {
   border: 1px solid rgba(255, 210, 240, .35) !important;
   text-shadow: none !important;
 }
+
+    /* ===== METRO GIRL — EQUIPMENT SCREEN ===== */
+
+#equipmentSectionSelectView > div:first-child {
+  background: linear-gradient(135deg, #fff5fb, #f1e8ff) !important;
+  border: 1px solid #e8c5e5 !important;
+  border-radius: 24px !important;
+  padding: 22px !important;
+  box-shadow: 0 8px 24px rgba(151, 77, 151, .10);
+}
+
+#equipmentSectionSelectView > div:first-child h2 {
+  color: #482052 !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+}
+
+#equipmentSectionSelectView > div:first-child p {
+  color: #765d82 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  margin-top: 8px;
+}
+
+#equipmentSectionSelectView > button {
+  min-height: 145px;
+  padding: 19px !important;
+  border-radius: 22px !important;
+  border: 1px solid #e9cce7 !important;
+  background: linear-gradient(145deg, #fffafd, #f7edff) !important;
+  box-shadow: 0 7px 20px rgba(115, 64, 130, .09);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#equipmentSectionSelectView > button:active {
+  transform: scale(.985);
+}
+
+#equipmentSectionSelectView > button h3 {
+  color: #422052 !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  line-height: 1.35 !important;
+}
+
+#equipmentSectionSelectView > button p {
+  color: #765e83 !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  margin-top: 7px !important;
+}
+
+#equipmentSectionSelectView > button > div > div:first-child > div:first-child {
+  border-radius: 15px !important;
+  width: 48px;
+  height: 48px;
+  font-size: 12px !important;
+}
+
+/* Темная тема */
+html.dark #equipmentSectionSelectView > div:first-child {
+  background: linear-gradient(135deg, #402b49, #302440) !important;
+  border-color: #694b70 !important;
+}
+
+html.dark #equipmentSectionSelectView > div:first-child h2,
+html.dark #equipmentSectionSelectView > button h3 {
+  color: #fff0fb !important;
+}
+
+html.dark #equipmentSectionSelectView > div:first-child p,
+html.dark #equipmentSectionSelectView > button p {
+  color: #d7bddf !important;
+}
+
+html.dark #equipmentSectionSelectView > button {
+  background: linear-gradient(145deg, #3b2945, #30243d) !important;
+  border-color: #65496c !important;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .13);
+}
+
+/* Мобильная компоновка */
+@media (max-width: 600px) {
+  #equipmentSectionSelectView {
+    gap: 12px !important;
+  }
+
+  #equipmentSectionSelectView > div:first-child {
+    padding: 17px !important;
+    border-radius: 20px !important;
+  }
+
+  #equipmentSectionSelectView > div:first-child h2 {
+    font-size: 16px !important;
+  }
+
+  #equipmentSectionSelectView > button {
+    min-height: 125px;
+    padding: 15px !important;
+    border-radius: 19px !important;
+  }
+
+  #equipmentSectionSelectView > button h3 {
+    font-size: 15px !important;
+  }
+
+  #equipmentSectionSelectView > button p {
+    font-size: 11px !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+    
   </style>
 
 </head>
