@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Metro Girl — тренажёр машиниста ТЧ-21</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -971,12 +974,13 @@ html.dark #pteSectionSelectView > .surface-card p {
     padding: 13px !important;
   }
 }
-/* ===== METRO GIRL HERO — FULL IMAGE ===== */
+/* ===== METRO GIRL HERO — CLEAN EDITORIAL ===== */
 
 .metro-hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  min-height: 340px !important;
   background: #392344 !important;
 }
 
@@ -986,7 +990,7 @@ html.dark #pteSectionSelectView > .surface-card p {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center 35% !important;
+  object-position: center center !important;
   mix-blend-mode: normal !important;
   mask-image: none !important;
   opacity: 1 !important;
@@ -994,32 +998,61 @@ html.dark #pteSectionSelectView > .surface-card p {
 }
 
 .metro-hero-copy {
-  position: relative;
-  z-index: 3;
-  max-width: 58% !important;
-  padding: 25px 18px !important;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 248, 252, .88),
-    rgba(255, 248, 252, .68)
-  );
-  border-radius: 20px;
-  margin: 14px;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  position: absolute !important;
+  z-index: 3 !important;
+  right: 24px !important;
+  bottom: 20px !important;
+  left: auto !important;
+  width: 46% !important;
+  max-width: 46% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-align: right;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+}
+
+.metro-eyebrow {
+  color: #ffe0f4 !important;
+  font-size: 10px !important;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 8px #32143f;
 }
 
 .metro-hero h2 {
-  color: #392044 !important;
+  color: #fff7fd !important;
+  font-family: "Nunito", "Trebuchet MS", sans-serif !important;
+  font-size: clamp(25px, 3vw, 39px) !important;
+  line-height: 1.12 !important;
+  text-shadow: 0 3px 12px rgba(35, 12, 49, .85);
+}
+
+.metro-hero h2 span {
+  color: #ff83c5 !important;
 }
 
 .metro-hero-copy p {
-  color: #51365e !important;
+  color: #fff7fd !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  text-shadow: 0 2px 9px rgba(35, 12, 49, .95);
 }
 
 .metro-hero-tag {
-  background: rgba(255,255,255,.82) !important;
-  color: #74436f !important;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 !important;
+  margin-top: 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  color: #ffe3f4 !important;
+  font-size: 10px !important;
+  text-shadow: 0 2px 8px #32143f;
 }
 
 @media (max-width: 600px) {
@@ -1028,25 +1061,32 @@ html.dark #pteSectionSelectView > .surface-card p {
   }
 
   .metro-hero-art {
-    object-position: 58% center !important;
+    object-position: 55% center !important;
   }
 
   .metro-hero-copy {
-    max-width: 62% !important;
-    padding: 15px 11px !important;
-    margin: 10px;
+    right: 13px !important;
+    bottom: 16px !important;
+    width: 56% !important;
+    max-width: 56% !important;
+  }
+
+  .metro-eyebrow {
+    font-size: 8px !important;
+    letter-spacing: 1px;
   }
 
   .metro-hero h2 {
-    font-size: clamp(24px, 7vw, 32px) !important;
+    font-size: clamp(23px, 6.5vw, 29px) !important;
   }
 
   .metro-hero-copy p {
-    font-size: 13px !important;
+    font-size: 12px !important;
   }
 
   .metro-hero-tag {
     font-size: 8px !important;
+    line-height: 1.3;
   }
 }
   </style>
