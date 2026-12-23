@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-23-v6.11-kawaii-theme -->
-<html lang="ru" class="dark">
+<!-- build: 2026-12-23-v6.12-kawaii-redesign -->
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -17,7 +17,7 @@
   <script>
     (function() {
       const saved = localStorage.getItem('metro_theme');
-      const isDark = saved ? saved === 'dark' : true;
+      const isDark = saved ? saved === 'dark' : false;
       document.documentElement.classList.toggle('dark', isDark);
       const meta = document.getElementById('themeColorMeta');
       if (meta) meta.setAttribute('content', isDark ? '#000000' : '#FFFFFF');
@@ -394,7 +394,7 @@
     }
   </style>
 
-  <!-- KAWAII THEME: пастельное оформление для отдельной копии проекта -->
+  <!-- KAWAII THEME: пастельное оформление Metro Girl -->
   <style id="kawaii-theme">
     :root {
       color-scheme: light;
@@ -486,6 +486,23 @@
 
     ::selection {
       background: rgba(232, 121, 173, .28);
+    }
+
+    /* Дополнительная мягкая глубина для интерактивных элементов. */
+    .surface-card {
+      border: 1px solid var(--border-main);
+    }
+    button.pressable:not(:disabled) {
+      transition: transform .16s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    button.pressable:not(:disabled):hover {
+      filter: saturate(1.06);
+    }
+    input, select, textarea {
+      border-radius: .85rem;
+    }
+    .surface-bar {
+      border-color: var(--border-main);
     }
 
     @media (prefers-reduced-motion: reduce) {
