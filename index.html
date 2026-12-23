@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-23-v7.1-metro-girl-fixes -->
+<!-- build: 2026-12-23-v7.4-6tabs-header-db -->
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -2030,32 +2030,96 @@ html.dark #equipmentSectionSelectView > button {
 
 
 <style id="metro-girl-v2-sync-theme">
-.mg-quick-btn {
-  background: linear-gradient(145deg, #fffafd, #ffedf7);
-  border: 1.5px solid #efc6df;
-  color: #a13479;
+.mg-header-icon-btn,
+#themeToggleBtn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 13px !important;
+  border: 1px solid var(--border-main) !important;
+  background: linear-gradient(135deg, #ffffff, #ffe6f3) !important;
+  color: #a13479 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   transition: transform .14s ease, border-color .16s ease, box-shadow .16s ease;
 }
-.mg-quick-btn:hover { border-color: #e67ab7; box-shadow: 0 4px 14px rgba(190, 79, 145, .14); }
-html.dark .mg-quick-btn {
-  background: linear-gradient(145deg, #3c2847, #30203a);
-  border-color: #6f4b75;
-  color: #f9b4de;
+.mg-header-icon-btn:hover,
+#themeToggleBtn:hover {
+  border-color: #e67ab7 !important;
+  box-shadow: 0 4px 12px rgba(190, 79, 145, .14);
 }
-html.dark .mg-quick-btn:hover { border-color: #d978b8; }
+html.dark .mg-header-icon-btn,
+html.dark #themeToggleBtn {
+  background: linear-gradient(135deg, #46304e, #30213b) !important;
+  border-color: #6b4970 !important;
+  color: #f9b4de !important;
+}
+html.dark .mg-header-icon-btn:hover,
+html.dark #themeToggleBtn:hover {
+  border-color: #d978b8 !important;
+}
+
+.mg-acc-pill {
+  height: 38px;
+  border-radius: 13px;
+  padding: 0 9px;
+  transition: transform .14s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.mg-acc-pill.mg-acc-active {
+  border-color: #e83e9d !important;
+  background: linear-gradient(135deg, #ffe4f2, #f8e6ff) !important;
+  color: #a13479 !important;
+  box-shadow: 0 0 0 2px rgba(232, 62, 157, .16);
+}
+html.dark .mg-acc-pill.mg-acc-active {
+  border-color: #f472b6 !important;
+  background: linear-gradient(135deg, #563250, #3f2b54) !important;
+  color: #ffc2e4 !important;
+  box-shadow: 0 0 0 2px rgba(244, 114, 182, .22);
+}
+
+.metro-brand-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .metro-brand-mark { width: 34px !important; height: 34px !important; font-size: 21px !important; }
+  .metro-brand-name { font-size: 18px !important; letter-spacing: -0.9px !important; }
+  .metro-brand-name b { font-size: 19px !important; }
+  .metro-brand-sub { font-size: 9px !important; }
+  .mg-header-icon-btn,
+  #themeToggleBtn {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 11px !important;
+  }
+  .mg-acc-pill {
+    height: 34px !important;
+    border-radius: 11px !important;
+    padding: 0 7px !important;
+    font-size: 10px !important;
+  }
+}
 
 .mg-shift-btn {
-  background: linear-gradient(110deg, #ed4da4, #b64ae6);
+  background: linear-gradient(110deg, #b84ae6, #ed4da4);
   border: 1.5px solid rgba(255, 255, 255, .35);
   color: #ffffff;
-  box-shadow: 0 5px 16px rgba(196, 63, 186, .26);
+  box-shadow: 0 6px 0 #8d30b8, 0 12px 22px rgba(176, 63, 210, .24);
   transition: transform .14s ease, filter .16s ease, box-shadow .16s ease;
 }
-.mg-shift-btn:hover { filter: brightness(1.05); }
+.mg-shift-btn:hover { filter: brightness(1.04); }
+.mg-shift-btn:active {
+  transform: translateY(3px) scale(.99) !important;
+  box-shadow: 0 3px 0 #8d30b8, 0 6px 14px rgba(176, 63, 210, .20) !important;
+}
 html.dark .mg-shift-btn {
-  background: linear-gradient(110deg, #e14a9e, #a555e6);
-  border-color: rgba(255, 198, 236, .35);
-  box-shadow: 0 5px 18px rgba(180, 50, 170, .32);
+  background: linear-gradient(110deg, #9d45d9, #db479b);
+  border-color: rgba(255, 198, 236, .30);
+  box-shadow: 0 6px 0 #6f279c, 0 12px 22px rgba(140, 40, 175, .32);
 }
 
 #mtV4SearchModal .bg-emerald-600,
@@ -2119,58 +2183,55 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
 
   <!-- ВЕРХНЯЯ ШАПКА -->
   <header class="sticky top-0 z-30 surface-bar backdrop-blur-xl border-b safe-top" style="padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);">
-    <div class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-2">
-      <div class="metro-brand flex items-center gap-2.5 min-w-0">
+    <div class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-3 sm:px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-2">
+      <button type="button" onclick="switchTab('home')" class="metro-brand flex items-center gap-2 min-w-0 text-left pressable" aria-label="На главную">
         <div class="metro-brand-mark" aria-hidden="true">Ⓜ</div>
         <div class="min-w-0">
           <div class="metro-brand-name">Metro <span>Girl</span><b>♡</b></div>
           <div class="metro-brand-sub">ТЧ-21 «Нижегородское» · БКЛ</div>
         </div>
-      </div>
+      </button>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Переключатель OLED Тёмная / Светлая тема -->
-        <button id="themeToggleBtn" onclick="toggleTheme()" class="w-8 h-8 rounded-lg surface-card border flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 pressable" title="Переключить тему" aria-label="Переключить тему">
-          <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <!-- Поиск по базе -->
+        <button id="headerSearchBtn" type="button" onclick="mtV4OpenSearch()" class="mg-header-icon-btn pressable" title="Поиск по базе (/)" aria-label="Поиск по базе">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+
+        <!-- Расширенная статистика -->
+        <button id="headerStatsBtn" type="button" onclick="window.mtV5OpenAnalytics?.()" class="mg-header-icon-btn pressable" title="Твоя статистика" aria-label="Твоя статистика">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="5" rx=".5"/><rect x="13" y="7" width="3" height="9" rx=".5"/><rect x="19" y="3" width="2" height="13" rx=".5"/></svg>
+        </button>
+
+        <!-- Переключатель тем -->
+        <button id="themeToggleBtn" type="button" onclick="toggleTheme()" class="mg-header-icon-btn pressable" title="Переключить тему" aria-label="Переключить тему">
+          <svg id="iconSun" class="w-[18px] h-[18px] hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
           </svg>
-          <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg id="iconMoon" class="w-[18px] h-[18px] block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
 
-        <!-- Индикатор точности -->
-        <button onclick="switchTab('database')" class="flex items-center gap-1.5 px-2.5 h-8 rounded-lg surface-card border text-[11px] font-medium text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 pressable" title="Статистика и база">
+        <!-- Индикатор точности и переход к Базе -->
+        <button id="headerDatabaseBtn" type="button" onclick="switchTab('database')" class="mg-acc-pill flex items-center gap-1.5 surface-card border text-[11px] font-medium text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 pressable" title="База вопросов и синхронизация" aria-label="База вопросов и общая точность">
           <span class="w-1.5 h-1.5 rounded-full bg-green-500 dark:bg-green-400" id="headerSyncDot"></span>
           <span class="font-mono tabular" id="headerAccuracy">0%</span>
         </button>
       </div>
-    </div>
-    <div class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 pb-3 grid grid-cols-3 gap-2.5">
-      <button type="button" onclick="mtV4OpenSearch()" aria-label="Поиск по базе" title="Поиск" class="mg-quick-btn h-[52px] rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 px-2 shadow-sm active:scale-[.98]">
-        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="text-xs font-bold">Поиск</span>
-      </button>
-      <button type="button" onclick="mtV4OpenShift()" aria-label="Подготовка к смене" title="Подготовка к смене" class="mg-shift-btn h-[52px] rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 px-2 active:scale-[.98]">
-        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 11h6M9 15h4"/></svg><span class="text-[11px] leading-tight font-extrabold text-left">Подготовка<br>к смене</span>
-      </button>
-      <button type="button" onclick="window.mtV5OpenAnalytics?.()" aria-label="Моя статистика" title="Моя статистика" class="mg-quick-btn h-[52px] rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 px-2 shadow-sm active:scale-[.98]">
-        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="5" rx=".5"/><rect x="13" y="7" width="3" height="9" rx=".5"/><rect x="19" y="3" width="2" height="13" rx=".5"/></svg><span class="text-xs font-bold">Статистика</span>
-      </button>
     </div>
   </header>
 
   <!-- ОСНОВНОЙ КОНТЕНТ -->
   <main class="flex-1 w-full min-w-0 max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 pt-4 md:pt-6 main-pad-bottom overflow-x-clip">
 
-    <!-- ==================== ВКЛАДКА 1: ПТЭ / ИСИ / ИДП / ЛНА ТЕСТЫ ==================== -->
-    <section id="tab-pte" class="tab-content space-y-3.5">
-
-      <!-- ЭКРАН ВЫБОРА РАЗДЕЛА (ПТЭ / ИСИ / ИДП / РЕГЛАМЕНТЫ И ЛНА) -->
-      <div id="pteSectionSelectView" class="metro-home-grid grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
+    <!-- ==================== ВКЛАДКА 0: ГЛАВНАЯ (METRO GIRL) ==================== -->
+    <section id="tab-home" class="tab-content space-y-3.5">
+      <div class="metro-home-grid grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
         <section class="metro-hero col-span-full" aria-label="Приветствие Metro Girl">
           <div class="metro-hero-copy">
             <div class="metro-eyebrow">ТВОЙ УЧЕБНЫЙ МЕТРОМИР</div>
-           <h2>Привет, <span>машинист!</span></h2>
+            <h2>Привет, <span>машинист!</span></h2>
             <p>Готова к тренировке? Закрепим знания и станем ещё увереннее!</p>
             <div class="metro-hero-tag">♡ Твой путь к мастерству · 81-775 / 776 / 777</div>
           </div>
@@ -2187,7 +2248,31 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
           </div>
         </section>
 
-        <button type="button" class="metro-continue col-span-full" onclick="openPteSection('pte')"><span class="metro-play">▶</span> Начать обучение <span class="metro-arrow">›</span></button>
+        <button type="button" class="metro-continue col-span-full" onclick="switchTab('pte')">
+          <span class="metro-play">▶</span> Начать обучение <span class="metro-arrow">›</span>
+        </button>
+
+        <button type="button" class="mg-shift-btn col-span-full min-h-[58px] rounded-full px-5 py-3 flex items-center gap-3 text-left" onclick="mtV4OpenShift()">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 11h6M9 15h4"/></svg>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[15px] font-extrabold leading-tight">Подготовка к смене</span>
+            <span class="block text-[11px] font-semibold opacity-90 mt-0.5">15 случайных вопросов + аварийная ситуация</span>
+          </span>
+          <span class="text-2xl leading-none font-bold shrink-0">›</span>
+        </button>
+
+        <button type="button" class="metro-results col-span-full" onclick="window.mtV5OpenAnalytics?.()">
+          <div class="metro-results-head"><span>▮▮▮　Последние результаты</span><b>Вся статистика　→</b></div>
+          <div class="metro-results-body"><span class="metro-result-check">✓</span><div><strong>Твоя статистика</strong><small>Открой, чтобы посмотреть прогресс по дисциплинам и дням</small></div><span class="metro-result-pill" id="heroResultAccuracy">0%</span><span class="metro-result-chevron">›</span></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 1: ПТЭ / ИСИ / ИДП / ЛНА ТЕСТЫ ==================== -->
+    <section id="tab-pte" class="tab-content hidden space-y-3.5">
+
+      <!-- ЭКРАН ВЫБОРА РАЗДЕЛА (ПТЭ / ИСИ / ИДП / РЕГЛАМЕНТЫ И ЛНА) -->
+      <div id="pteSectionSelectView" class="metro-home-grid grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
         <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-1">
             <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Твои учебные разделы</h2>
@@ -2330,10 +2415,6 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
           </div>
         </button>
 
-        <button type="button" class="metro-results col-span-full" onclick="switchTab('database')">
-          <div class="metro-results-head"><span>▮▮▮　Последние результаты</span><b>Все результаты　→</b></div>
-          <div class="metro-results-body"><span class="metro-result-check">✓</span><div><strong>Твоя статистика</strong><small>Открой, чтобы посмотреть прогресс и результаты тренировок</small></div><span class="metro-result-pill" id="heroResultAccuracy">0%</span><span class="metro-result-chevron">›</span></div>
-        </button>
       </div>
 
       <!-- ЭКРАН ВЫБОРА ДОКУМЕНТА (РЕГЛАМЕНТЫ И ЛНА) -->
@@ -3422,16 +3503,21 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
 
   <!-- НАВИГАЦИЯ (НИЖНЯЯ ПАНЕЛЬ НА СМАРТФОНЕ/ПОРТРЕТЕ · БОКОВОЕ МЕНЮ СЛЕВА В АЛЬБОМНОЙ НА ПЛАНШЕТЕ) -->
   <nav id="appNav" class="fixed bottom-0 left-0 right-0 z-40 surface-bar backdrop-blur-xl border-t safe-nav">
-    <div class="sidebar-only items-center gap-2.5 px-2.5 pb-3 border-b border-[var(--border-main)] shrink-0">
+    <button type="button" onclick="switchTab('home')" class="sidebar-only items-center gap-2.5 px-2.5 pb-3 border-b border-[var(--border-main)] shrink-0 text-left w-full pressable">
       <div class="metro-brand-mark !w-8 !h-8 !text-lg !border-2" aria-hidden="true">Ⓜ</div>
       <div class="min-w-0">
         <div class="text-xs font-extrabold text-neutral-900 dark:text-neutral-100 truncate">Metro Girl ♡</div>
         <div class="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 truncate">ТЧ-21 · 81-775</div>
       </div>
-    </div>
+    </button>
 
     <div class="app-nav-inner max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto grid grid-cols-6 px-0.5 md:px-4 pt-2 md:pt-2.5">
-      <button onclick="switchTab('pte')" id="nav-pte" class="nav-item nav-item-active flex flex-col items-center gap-1 py-1 text-amber-600 dark:text-amber-400 pressable">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-item nav-item-active flex flex-col items-center gap-1 py-1 text-pink-600 dark:text-pink-400 pressable">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10.5L12 3l9 7.5M5.25 9.75V19.5a1.5 1.5 0 001.5 1.5h3.75v-5.25a1.5 1.5 0 011.5-1.5h0a1.5 1.5 0 011.5 1.5V21h3.75a1.5 1.5 0 001.5-1.5V9.75"/></svg>
+        <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Главная</span>
+      </button>
+
+      <button onclick="switchTab('pte')" id="nav-pte" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">ПТЭ</span>
       </button>
@@ -3457,10 +3543,6 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Сцеп</span>
       </button>
 
-      <button onclick="switchTab('database')" id="nav-database" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
-        <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">База</span>
-      </button>
     </div>
   </nav>
 
@@ -4192,7 +4274,7 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-23-v7.1-metro-girl-fixes';
+    const APP_BUILD = '2026-12-23-v7.4-6tabs-header-db';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -4205,7 +4287,7 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         needsSync = true;
       }
       loadLocalData();
-      switchTab('pte');
+      switchTab('home');
       const isDbIncomplete = !db.pte || db.pte.length === 0 || !db.equipmentTests || db.equipmentTests.length === 0 || !db.isiTests || db.isiTests.length === 0 || !db.lnaTests || db.lnaTests.length === 0 || !db.equipmentGuides || Object.keys(db.equipmentGuides).length === 0;
       if ((needsSync || isDbIncomplete) && navigator.onLine !== false) {
         localStorage.setItem('metro_initial_synced', '1');
@@ -4302,6 +4384,7 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
       }
 
       const activeColors = {
+        home: 'text-pink-600 dark:text-pink-400',
         pte: 'text-amber-600 dark:text-amber-400',
         equipment: 'text-green-600 dark:text-green-400',
         scenarios: 'text-orange-600 dark:text-orange-400',
@@ -4310,13 +4393,15 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         database: 'text-amber-600 dark:text-amber-400',
       };
 
-      ['pte', 'equipment', 'scenarios', 'procedures', 'coupling', 'database'].forEach(btn => {
+      ['home', 'pte', 'equipment', 'scenarios', 'procedures', 'coupling'].forEach(btn => {
         const el = document.getElementById(`nav-${btn}`);
         if (!el) return;
         el.className = btn === tabId
           ? `nav-item nav-item-active flex flex-col items-center gap-1 py-1 ${activeColors[btn]} pressable`
           : 'nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable';
       });
+      const dbHeaderBtn = document.getElementById('headerDatabaseBtn');
+      if (dbHeaderBtn) dbHeaderBtn.classList.toggle('mg-acc-active', tabId === 'database');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
