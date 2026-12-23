@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-23-v7.4-6tabs-header-db -->
+<!-- build: 2026-12-23-v7.6-all-mistakes-hub -->
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -2142,6 +2142,24 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
   border-color: #f472b6 !important;
   background: rgba(244, 114, 182, .20) !important;
 }
+.mg-mistakes-card {
+  text-align: left;
+  padding: 14px 16px;
+  border: 1.5px solid #f4b8c8;
+  border-radius: 22px;
+  background: linear-gradient(125deg, #fff5f8, #ffeaf2);
+  box-shadow: 0 7px 18px rgba(214, 62, 112, .11);
+  transition: transform .14s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.mg-mistakes-card:hover {
+  border-color: #e45c8a;
+  box-shadow: 0 8px 22px rgba(214, 62, 112, .16);
+}
+html.dark .mg-mistakes-card {
+  background: linear-gradient(125deg, #432437, #371f35);
+  border-color: #8b4662;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .24);
+}
 </style>
 
 </head>
@@ -2244,7 +2262,7 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
           <div class="metro-progress-content">
             <div class="metro-progress-title">Твой прогресс</div>
             <div class="metro-progress-line"><strong id="heroAccuracy">0%</strong><div class="metro-progress-track"><span id="heroProgressFill"></span></div></div>
-            <div class="metro-progress-caption">Точность ответов · каждый шаг приближает к цели <span>♡</span></div>
+            <div class="metro-progress-caption" id="heroProgressCaption">Пройдено 0 из 0 заданий <span>♡</span></div>
           </div>
         </section>
 
@@ -2259,6 +2277,18 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
             <span class="block text-[11px] font-semibold opacity-90 mt-0.5">15 случайных вопросов + аварийная ситуация</span>
           </span>
           <span class="text-2xl leading-none font-bold shrink-0">›</span>
+        </button>
+
+        <button id="homeMistakesCard" type="button" class="hidden mg-mistakes-card col-span-full pressable" onclick="window.openAllMistakesSession?.()">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-600 dark:text-red-400 flex items-center justify-center font-mono font-extrabold text-lg shrink-0">!</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-extrabold text-neutral-900 dark:text-neutral-100 leading-tight">Работа над ошибками</div>
+              <div id="homeMistakesSub" class="text-[11px] text-neutral-600 dark:text-neutral-300 truncate mt-0.5">Все ошибочные вопросы из базы</div>
+            </div>
+            <span id="homeMistakesCount" class="px-2.5 py-1 rounded-full bg-red-500 text-white font-mono font-extrabold text-xs tabular shrink-0">0</span>
+            <span class="text-2xl leading-none font-bold text-red-500/80 dark:text-red-400 shrink-0">›</span>
+          </div>
         </button>
 
         <button type="button" class="metro-results col-span-full" onclick="window.mtV5OpenAnalytics?.()">
@@ -2666,7 +2696,7 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
           <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-green-500/15 border border-green-500/30 text-green-600 dark:text-green-400 flex items-center justify-center text-xl">✓</div>
           <h3 class="text-base font-bold text-neutral-900 dark:text-neutral-100">Ошибок нет</h3>
           <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 mb-4">Все сложные вопросы раздела разобраны или база ещё не пройдена.</p>
-          <button onclick="setPteMode('training')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 dark:hover:bg-amber-400 text-neutral-950 font-bold text-xs pressable">
+          <button id="pteEmptyMistakesBtn" onclick="handleEmptyMistakesAction()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 dark:hover:bg-amber-400 text-neutral-950 font-bold text-xs pressable">
             Перейти к тренировке
           </button>
         </div>
@@ -3042,6 +3072,11 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
             <div class="text-lg font-mono font-bold text-green-600 dark:text-green-400 tabular mt-1" id="statProceduresDone">0</div>
           </div>
         </div>
+
+        <button id="dbMistakesBtn" type="button" onclick="window.openAllMistakesSession?.()" class="hidden w-full mt-3.5 py-2.5 px-3.5 rounded-xl text-xs font-bold text-orange-700 dark:text-orange-300 bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/30 flex items-center justify-between gap-2 pressable">
+          <span>Работа над ошибками (все разделы)</span>
+          <span id="dbMistakesCount" class="font-mono font-extrabold">0 →</span>
+        </button>
 
         <button onclick="resetStats()" class="w-full mt-3.5 py-2.5 rounded-xl text-xs font-semibold text-red-600 dark:text-red-400 bg-red-500/10 hover:bg-red-500/15 border border-red-500/25 pressable">
           Сбросить статистику и список ошибок
@@ -3622,11 +3657,14 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
     };
 
     let mistakeIds = new Set();
+    let solvedQuestionIds = new Set();
     let completedScenarios = new Set();
     let completedProcedures = new Set();
     let completedTestSections = new Set();
 
-    let pteSection = 'pte'; // 'pte' | 'isi' | 'maneuvers' | 'lna' | 'equipment'
+    let pteSection = 'pte'; // 'pte' | 'isi' | 'maneuvers' | 'lna' | 'equipment' | 'all-mistakes'
+    let allMistakesReturnTab = 'home';
+    let allMistakesStartKey = null;
     let pteMode = 'training';
     let equipmentTestFilter = 'all';
     let lnaDocFilter = 'all';
@@ -4274,7 +4312,7 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-23-v7.4-6tabs-header-db';
+    const APP_BUILD = '2026-12-23-v7.6-all-mistakes-hub';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -4423,6 +4461,15 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
       } catch (e) {}
 
       try {
+        const rawSolved = localStorage.getItem('metro_solved_questions');
+        if (rawSolved !== null) {
+          solvedQuestionIds = new Set(JSON.parse(rawSolved || '[]').map(String));
+        } else {
+          solvedQuestionIds = new Set();
+        }
+      } catch (e) { solvedQuestionIds = new Set(); }
+
+      try {
         completedScenarios = new Set(JSON.parse(localStorage.getItem('metro_done_scenarios') || '[]'));
         completedProcedures = new Set(JSON.parse(localStorage.getItem('metro_done_procedures') || '[]'));
         completedTestSections = new Set(JSON.parse(localStorage.getItem('metro_done_test_sections') || '[]'));
@@ -4475,10 +4522,128 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
       }
     }
 
+    function migrateSolvedQuestionsIfNeeded() {
+      if (localStorage.getItem('metro_solved_questions') !== null) return;
+      const allPools = [
+        db.pte || [],
+        getIsiTestsList(),
+        getManeuversTestsList(),
+        getLnaTestsList(),
+        getEquipmentTestsList(),
+        getSignalsTestsList()
+      ];
+      const totalLoadedTests = allPools.reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
+      if (totalLoadedTests === 0) return;
+
+      const addIfNotMistake = (list) => {
+        (list || []).forEach((q, idx) => {
+          const k = getQuestionKey(q, idx);
+          if (k && !mistakeIds.has(k)) solvedQuestionIds.add(k);
+        });
+      };
+
+      ['pte', 'isi', 'maneuvers', 'lna', 'eq-all', 'eq-elec', 'eq-pneu', 'eq-mech'].forEach(sec => {
+        if (completedTestSections.has(sec)) {
+          const list = sec === 'lna' ? getLnaTestsList() : getQuestionsForSection(sec);
+          addIfNotMistake(list);
+        }
+      });
+
+      getLnaDocumentGroups().forEach(g => {
+        if (completedTestSections.has(`lna:${g.name}`)) addIfNotMistake(g.items);
+      });
+
+      Object.entries(sectionProgress || {}).forEach(([progKey, saved]) => {
+        if (!saved || !Array.isArray(saved.history)) return;
+        let list = [];
+        if (progKey === 'lna') {
+          list = getLnaTestsList();
+        } else if (progKey.startsWith('lna:')) {
+          const docName = progKey.slice(4);
+          list = getLnaQuestionsForDoc(docName);
+        } else if (progKey.startsWith('equipment:')) {
+          const flt = progKey.slice(10);
+          const allEq = getEquipmentTestsList();
+          list = (!flt || flt === 'all') ? allEq : allEq.filter(q => (q.category || '').toLowerCase() === flt.toLowerCase());
+        } else {
+          list = getQuestionsForSection(progKey);
+        }
+        saved.history.forEach((h, idx) => {
+          if (h && h.answered && h.isCorrect && list[idx]) {
+            const k = getQuestionKey(list[idx], idx);
+            if (k && !mistakeIds.has(k)) solvedQuestionIds.add(k);
+          }
+        });
+      });
+
+      try {
+        localStorage.setItem('metro_solved_questions', JSON.stringify([...solvedQuestionIds]));
+      } catch (e) {}
+    }
+
+    function getOverallCompletionStats() {
+      const allTestKeys = new Set();
+      [
+        db.pte || [],
+        getIsiTestsList(),
+        getManeuversTestsList(),
+        getLnaTestsList(),
+        getEquipmentTestsList(),
+        getSignalsTestsList()
+      ].forEach(list => {
+        (list || []).forEach((q, idx) => {
+          const k = getQuestionKey(q, idx);
+          if (k) allTestKeys.add(k);
+        });
+      });
+
+      let doneTests = 0;
+      let activeMistakes = 0;
+      allTestKeys.forEach(k => {
+        if (mistakeIds.has(k)) activeMistakes++;
+        else if (solvedQuestionIds.has(k)) doneTests++;
+      });
+
+      const nonPlayableCoupling = new Set(['Сцеп-Прав-1', 'Сцеп-Прав-2', 'Сцеп-Неправ-1', 'Сцеп-Неправ-2']);
+      const playableScenarios = Object.keys(db.scenarios || {}).filter(
+        id => !nonPlayableCoupling.has(String(id)) && Array.isArray(db.scenarios[id]) && db.scenarios[id].length > 0
+      );
+      const doneScenarios = playableScenarios.filter(id => completedScenarios.has(String(id))).length;
+
+      const nonPlayableProcs = new Set(['21', '22']);
+      const playableProcs = Object.keys(db.procedures || {}).filter(
+        id => !nonPlayableProcs.has(String(id)) && Array.isArray(db.procedures[id]) && db.procedures[id].length > 0
+      );
+      const doneProcs = playableProcs.filter(id => completedProcedures.has(String(id))).length;
+
+      const totalItems = allTestKeys.size + playableScenarios.length + playableProcs.length;
+      const doneItems = doneTests + doneScenarios + doneProcs;
+      const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+      const barPct = totalItems > 0
+        ? Math.min(100, doneItems > 0 ? Math.max(1, (doneItems / totalItems) * 100) : 0)
+        : 0;
+
+      return { totalItems, doneItems, pct, barPct, activeMistakes };
+    }
+
+    window.recordTestQuestionOutcome = function(q, isCorrect, idx = 0) {
+      if (!q) return;
+      const qKey = getQuestionKey(q, idx);
+      if (!qKey) return;
+      if (isCorrect) {
+        solvedQuestionIds.add(qKey);
+        mistakeIds.delete(qKey);
+      } else {
+        mistakeIds.add(qKey);
+        solvedQuestionIds.delete(qKey);
+      }
+    };
+
     function applyBuiltInContentUpdates() {
       if (!db.scenarios) db.scenarios = {};
       if (!db.procedures) db.procedures = {};
       normalizeAccidentInstructions(db.accidentInstructions);
+      migrateSolvedQuestionsIfNeeded();
     }
 
     function saveLocalData() {
@@ -4486,6 +4651,7 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         localStorage.setItem('metro_db', JSON.stringify(db));
         localStorage.setItem('metro_stats', JSON.stringify(db.stats));
         localStorage.setItem('metro_mistakes', JSON.stringify([...mistakeIds]));
+        localStorage.setItem('metro_solved_questions', JSON.stringify([...solvedQuestionIds]));
         localStorage.setItem('metro_done_scenarios', JSON.stringify([...completedScenarios]));
         localStorage.setItem('metro_done_procedures', JSON.stringify([...completedProcedures]));
         localStorage.setItem('metro_done_test_sections', JSON.stringify([...completedTestSections]));
@@ -4552,12 +4718,47 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         : 0;
       document.getElementById('statAccuracy').textContent = `${acc}%`;
       document.getElementById('headerAccuracy').textContent = `${acc}%`;
+      const overall = getOverallCompletionStats();
       const heroAcc = document.getElementById('heroAccuracy');
       const heroFill = document.getElementById('heroProgressFill');
+      const heroCap = document.getElementById('heroProgressCaption');
       const heroResult = document.getElementById('heroResultAccuracy');
-      if (heroAcc) heroAcc.textContent = `${acc}%`;
-      if (heroFill) heroFill.style.width = `${acc}%`;
+      if (heroAcc) heroAcc.textContent = `${overall.pct}%`;
+      if (heroFill) heroFill.style.width = `${overall.barPct}%`;
+      if (heroCap) {
+        if (overall.totalItems === 0) {
+          heroCap.innerHTML = 'Загрузи базу вопросов, чтобы видеть общий прогресс <span>♡</span>';
+        } else if (overall.activeMistakes > 0) {
+          heroCap.innerHTML = `Пройдено ${overall.doneItems} из ${overall.totalItems} · в ошибках: ${overall.activeMistakes} <span>♡</span>`;
+        } else {
+          heroCap.innerHTML = `Пройдено ${overall.doneItems} из ${overall.totalItems} заданий · без ошибок <span>♡</span>`;
+        }
+      }
       if (heroResult) heroResult.textContent = `${acc}%`;
+
+      const allMist = getAllMistakeEntries();
+      const mistTotal = allMist.entries.length;
+      const homeCard = document.getElementById('homeMistakesCard');
+      if (homeCard) {
+        homeCard.classList.toggle('hidden', mistTotal === 0);
+        const cntEl = document.getElementById('homeMistakesCount');
+        if (cntEl) cntEl.textContent = String(mistTotal);
+        const subEl = document.getElementById('homeMistakesSub');
+        if (subEl) {
+          subEl.textContent = allMist.bySection.length > 0
+            ? allMist.bySection.map(s => `${s.label}: ${s.count}`).join(' · ')
+            : 'Все ошибочные вопросы из базы';
+        }
+      }
+      const dbMistBtn = document.getElementById('dbMistakesBtn');
+      if (dbMistBtn) {
+        dbMistBtn.classList.toggle('hidden', mistTotal === 0);
+        const dbCnt = document.getElementById('dbMistakesCount');
+        if (dbCnt) dbCnt.textContent = `${mistTotal} →`;
+      }
+      if (typeof window.mtV5RenderAnalytics === 'function') {
+        window.mtV5RenderAnalytics();
+      }
 
       updateSectionMistakeBadges();
     }
@@ -4623,7 +4824,41 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
       return cleaned.length > 0 ? cleaned : DEFAULT_EQUIPMENT_TESTS;
     }
 
+    function getAllMistakeEntries() {
+      const sources = [
+        { sec: 'pte', label: 'ПТЭ', list: db.pte || [] },
+        { sec: 'isi', label: 'ИСИ', list: getIsiTestsList() },
+        { sec: 'maneuvers', label: 'ИДП', list: getManeuversTestsList() },
+        { sec: 'lna', label: 'ЛНА', list: getLnaTestsList() },
+        { sec: 'eq-all', label: 'Оборудование', list: getEquipmentTestsList() },
+        { sec: 'signals', label: 'Сигналы', list: getSignalsTestsList() }
+      ];
+      const entries = [];
+      const seen = new Set();
+      const bySection = [];
+      sources.forEach(({ sec, label, list }) => {
+        let secCount = 0;
+        (list || []).forEach((q, idx) => {
+          const k = getQuestionKey(q, idx);
+          if (!k || seen.has(k) || !mistakeIds.has(k)) return;
+          seen.add(k);
+          secCount++;
+          entries.push({
+            key: k,
+            q: { ...q, _mistakeKey: k, _mistakeSourceSec: sec, _mistakeSourceLabel: label },
+            sec,
+            secLabel: label,
+            category: sec === 'lna' ? normalizeLnaDocName(q.category) : (q.category || label)
+          });
+        });
+        if (secCount > 0) bySection.push({ sec, label, count: secCount });
+      });
+      return { entries, bySection };
+    }
+    window.getAllMistakeEntries = getAllMistakeEntries;
+
     function getQuestionsForSection(sec) {
+      if (sec === 'all-mistakes') return getAllMistakeEntries().entries.map(e => e.q);
       if (sec === 'isi') return getIsiTestsList();
       if (sec === 'maneuvers') return getManeuversTestsList();
       if (sec === 'lna') return getLnaQuestionsForDoc(lnaDocFilter);
@@ -4636,6 +4871,13 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
     }
 
     function getSectionMeta(sec) {
+      if (sec === 'all-mistakes') {
+        return {
+          title: 'Все ошибки',
+          badgeClass: 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-red-500/15 text-red-700 dark:text-red-400 border border-red-500/25',
+          barClass: 'h-full bg-red-500 transition-all duration-300'
+        };
+      }
       if (sec === 'isi') {
         return {
           title: 'ИСИ · Сигнализация',
@@ -4885,7 +5127,9 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
     }
 
     function handleRunnerBackClick() {
-      if (isEquipmentSection(pteSection)) {
+      if (pteSection === 'all-mistakes') {
+        switchTab(allMistakesReturnTab || 'home');
+      } else if (isEquipmentSection(pteSection)) {
         showEquipmentSectionSelector();
       } else if (pteSection === 'lna') {
         showLnaDocsSelector();
@@ -4893,6 +5137,75 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         showPteSectionSelector();
       }
     }
+
+    function handleEmptyMistakesAction() {
+      if (pteSection === 'all-mistakes') {
+        switchTab(allMistakesReturnTab || 'home');
+      } else {
+        setPteMode('training');
+      }
+    }
+
+    function openAllMistakesSession(startKey = null, filterSec = null) {
+      if (typeof window.mtV5CloseAnalytics === 'function') window.mtV5CloseAnalytics();
+
+      if (filterSec && filterSec !== 'all-mistakes') {
+        if (filterSec === 'eq-all' || isEquipmentSection(filterSec)) {
+          switchTab('equipment');
+          openEquipmentSection(filterSec);
+          setPteMode('mistakes');
+        } else if (filterSec === 'lna') {
+          switchTab('pte');
+          openLnaDocument('all');
+          setPteMode('mistakes');
+        } else {
+          switchTab('pte');
+          openPteSection(filterSec);
+          setPteMode('mistakes');
+        }
+        return;
+      }
+
+      const visibleTab = document.querySelector('.tab-content:not(.hidden)');
+      const curTabId = visibleTab ? visibleTab.id.replace(/^tab-/, '') : 'home';
+      allMistakesReturnTab = curTabId || 'home';
+      allMistakesStartKey = startKey ? String(startKey) : null;
+
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-pte').classList.remove('hidden');
+
+      ['home', 'pte', 'equipment', 'scenarios', 'procedures', 'coupling'].forEach(btn => {
+        const el = document.getElementById(`nav-${btn}`);
+        if (!el) return;
+        el.className = 'nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable';
+      });
+      const dbHeaderBtn = document.getElementById('headerDatabaseBtn');
+      if (dbHeaderBtn) dbHeaderBtn.classList.remove('mg-acc-active');
+
+      mountRunnerInTab('tab-pte');
+      pteSection = 'all-mistakes';
+      const meta = getSectionMeta('all-mistakes');
+      const total = getQuestionsForSection('all-mistakes').length;
+
+      document.getElementById('pteSectionSelectView').classList.add('hidden');
+      const lnaView = document.getElementById('lnaDocsSelectView');
+      if (lnaView) lnaView.classList.add('hidden');
+      document.getElementById('pteTestRunnerView').classList.remove('hidden');
+      document.getElementById('pteSectionHeaderBar').classList.remove('hidden');
+      document.getElementById('pteSubmodeBar').classList.add('hidden');
+
+      const backLabel = document.getElementById('pteRunnerBackLabel');
+      if (backLabel) backLabel.textContent = allMistakesReturnTab === 'home' ? 'На главную' : 'Назад';
+
+      const secBadge = document.getElementById('pteActiveSectionBadge');
+      secBadge.textContent = meta.title;
+      secBadge.className = meta.badgeClass;
+      document.getElementById('pteActiveSectionTotal').textContent = `${total} вопр.`;
+
+      setPteMode('mistakes');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.openAllMistakesSession = openAllMistakesSession;
 
     function updateExamSubmodeLabel(totalCount) {
       const examBtn = document.getElementById('submode-exam');
@@ -5298,10 +5611,20 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
       if (pteMode === 'exam') {
         pteList = [...sectionQuestions].sort(() => 0.5 - Math.random()).slice(0, Math.min(20, sectionQuestions.length));
       } else if (pteMode === 'mistakes') {
-        pteList = sectionQuestions.filter((q, idx) => mistakeIds.has(getQuestionKey(q, idx)));
+        pteList = sectionQuestions.filter((q, idx) => mistakeIds.has(q._mistakeKey || getQuestionKey(q, idx)));
+        if (pteSection === 'all-mistakes' && allMistakesStartKey && pteList.length > 1) {
+          const targetIdx = pteList.findIndex((q, idx) => (q._mistakeKey || getQuestionKey(q, idx)) === allMistakesStartKey);
+          if (targetIdx > 0) {
+            const [picked] = pteList.splice(targetIdx, 1);
+            pteList.unshift(picked);
+          }
+          allMistakesStartKey = null;
+        }
         if (pteList.length === 0) {
           document.getElementById('pteQuestionCard').classList.add('hidden');
           document.getElementById('pteEmptyMistakes').classList.remove('hidden');
+          const emptyBtn = document.getElementById('pteEmptyMistakesBtn');
+          if (emptyBtn) emptyBtn.textContent = pteSection === 'all-mistakes' ? 'Вернуться назад' : 'Перейти к тренировке';
           updateSectionProgressBadges();
           return;
         }
@@ -5311,6 +5634,10 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
     }
 
     function restartCurrentPteMode() {
+      if (pteSection === 'all-mistakes' && countMistakesForSection('all-mistakes') === 0) {
+        switchTab(allMistakesReturnTab || 'home');
+        return;
+      }
       if (pteMode === 'training' || pteMode === 'equipment') {
         clearSectionProgress();
       }
@@ -5362,7 +5689,9 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         badge.className = 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25 truncate';
         bar.className = 'h-full bg-green-500 transition-all duration-300';
       } else if (pteMode === 'mistakes') {
-        badge.textContent = 'ОШИБКИ';
+        badge.textContent = (pteSection === 'all-mistakes' && q._mistakeSourceLabel)
+          ? `ОШИБКИ · ${q._mistakeSourceLabel.toUpperCase()}`
+          : 'ОШИБКИ';
         badge.className = 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-red-500/15 text-red-700 dark:text-red-400 border border-red-500/25 truncate';
         bar.className = 'h-full bg-red-500 transition-all duration-300';
       } else {
@@ -5376,16 +5705,17 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
       document.getElementById('pteSessionCorrect').textContent = `✓ ${pteSessionCorrect}`;
       document.getElementById('pteSessionWrong').textContent = `✕ ${pteSessionWrong}`;
       document.getElementById('pteQuestion').textContent = q.question;
+      const isEqQuestion = isEquipmentSection(pteSection) || (pteSection === 'all-mistakes' && q._mistakeSourceSec === 'eq-all');
       const eqGuideBtn = document.getElementById('eqReadInstructionBtn');
       if (eqGuideBtn) {
-        const hasEqGuide = isEquipmentSection(pteSection) && Boolean(getEquipmentGuideForQuestion(q));
+        const hasEqGuide = isEqQuestion && Boolean(getEquipmentGuideForQuestion(q));
         eqGuideBtn.classList.toggle('hidden', !hasEqGuide);
       }
-      renderQuestionImage(isEquipmentSection(pteSection) ? '' : (q.image || ''));
+      renderQuestionImage(isEqQuestion ? '' : (q.image || ''));
 
       const refWrap = document.getElementById('pteEquipmentRefWrap');
       if (refWrap) {
-        if (isEquipmentSection(pteSection)) {
+        if (isEqQuestion) {
           const matchedEq = findEquipmentForStep({ title: q.question, explanation: q.explanation }).slice(0, 2);
           if (matchedEq.length > 0) {
             refWrap.innerHTML = matchedEq.map(eq => `
@@ -5505,7 +5835,7 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         db.stats.pteTotal++;
         db.stats.totalAttempts++;
 
-        const qKey = getQuestionKey(q, pteIndex);
+        const qKey = q._mistakeKey || getQuestionKey(q, pteIndex);
         if (isCorrect) {
           db.stats.pteCorrect++;
           db.stats.correctAttempts++;
@@ -5514,10 +5844,12 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
             playSignalSound(q.soundPattern || 'long-short-short');
             if (q.soundLabel) showToast(`🔊 ${q.soundLabel}`, 'success');
           }
-          if (pteMode === 'mistakes') mistakeIds.delete(qKey);
+          solvedQuestionIds.add(qKey);
+          mistakeIds.delete(qKey);
         } else {
           pteSessionWrong++;
           mistakeIds.add(qKey);
+          solvedQuestionIds.delete(qKey);
           const opts = [q.opt1, q.opt2, q.opt3, q.opt4].filter(Boolean);
           pteSessionMistakes.push({
             question: q.question,
@@ -5611,11 +5943,21 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         badge.textContent = 'РАБОТА НАД ОШИБКАМИ';
         badge.className = 'inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2 bg-amber-500/15 text-amber-700 dark:text-amber-400';
         title.textContent = allFixed ? 'Все ошибки разобраны' : 'Часть вопросов осталась в ошибках';
-        subtitle.textContent = allFixed
-          ? 'Список ошибок раздела очищен.'
-          : `Осталось в списке ошибок раздела: ${secMistakesCount}.`;
-        document.getElementById('resRestartBtn').textContent = secMistakesCount > 0 ? 'Добить оставшиеся ошибки' : 'Вернуться к тренировке';
-        document.getElementById('resToTrainingBtn').classList.toggle('hidden', secMistakesCount === 0);
+        if (pteSection === 'all-mistakes') {
+          subtitle.textContent = secMistakesCount === 0
+            ? 'Список ошибок по всей базе полностью очищен!'
+            : `Осталось активных ошибок: ${secMistakesCount}.`;
+          document.getElementById('resRestartBtn').textContent = secMistakesCount > 0
+            ? `Добить оставшиеся ошибки (${secMistakesCount})`
+            : 'Вернуться назад';
+          document.getElementById('resToTrainingBtn').classList.add('hidden');
+        } else {
+          subtitle.textContent = allFixed
+            ? 'Список ошибок раздела очищен.'
+            : `Осталось в списке ошибок раздела: ${secMistakesCount}.`;
+          document.getElementById('resRestartBtn').textContent = secMistakesCount > 0 ? 'Добить оставшиеся ошибки' : 'Вернуться к тренировке';
+          document.getElementById('resToTrainingBtn').classList.toggle('hidden', secMistakesCount === 0);
+        }
       } else {
         icon.textContent = '✓';
         icon.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl flex items-center justify-center text-2xl font-bold bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400';
@@ -7631,12 +7973,14 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
             correctAttempts: 0
           };
           mistakeIds.clear();
+          solvedQuestionIds.clear();
           completedScenarios.clear();
           completedProcedures.clear();
           completedTestSections.clear();
           sectionProgress = {};
           localStorage.removeItem('metro_section_progress');
           localStorage.removeItem('metro_done_test_sections');
+          localStorage.removeItem('metro_solved_questions');
           localStorage.removeItem('metroTrainerAnalyticsV5');
           if (typeof window.mtV5Reset === 'function') window.mtV5Reset();
           saveLocalData();
@@ -7922,6 +8266,15 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
           const ok=chosen===Number(item.correctIdx);
           if(ok)shiftCorrect++;
           else shiftMistakes.push({question:item.question,chosen:opts[chosen]||'—',correct:opts[Number(item.correctIdx)]||'—',explanation:item.explanation||''});
+          if(typeof window.recordTestQuestionOutcome==='function'){
+            window.recordTestQuestionOutcome(item,ok,shiftIndex);
+          }
+          if(typeof db!=='undefined'&&db.stats){
+            db.stats.pteTotal++;
+            db.stats.totalAttempts++;
+            if(ok){db.stats.pteCorrect++;db.stats.correctAttempts++;}
+          }
+          if(typeof saveLocalData==='function')saveLocalData();
           body.querySelectorAll('[data-i]').forEach(x=>{
             const i=Number(x.dataset.i);
             x.disabled=true;
@@ -7961,6 +8314,15 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
         <button type="button" onclick="window.mtV5CloseAnalytics?.()" class="px-3 py-2 rounded-lg surface-inset pressable" aria-label="Закрыть статистику">✕</button>
       </div>
       <div id="mtV5Summary" class="grid grid-cols-2 gap-2 mt-4"></div>
+
+      <div class="mt-5">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="font-bold">Работа над ошибками</h3>
+          <span id="mtV5MistakesBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-green-500/15 text-green-700 dark:text-green-400">0</span>
+        </div>
+        <div id="mtV5MistakesBox" class="space-y-2.5"></div>
+      </div>
+
       <h3 class="font-bold mt-5 mb-2">Результаты по дисциплинам</h3>
       <div id="mtV5DisciplineStats" class="space-y-2"></div>
       <h3 class="font-bold mt-5 mb-2">Последние 7 дней</h3>
@@ -8009,6 +8371,26 @@ html.dark #mtV4ShiftModal .mt-shift-opt-selected {
       const summary=document.getElementById('mtV5Summary');if(!summary)return;
       const totalRuns=history.length,totalQ=history.reduce((a,x)=>a+x.total,0),correct=history.reduce((a,x)=>a+x.correct,0),accuracy=totalQ?Math.round(correct/totalQ*100):0;
       summary.innerHTML=tile('Завершено тренировок',totalRuns)+tile('Всего ответов',totalQ)+tile('Правильных ответов',correct)+tile('Общая точность',accuracy+'%');
+      const mBox=document.getElementById('mtV5MistakesBox');
+      const mBadge=document.getElementById('mtV5MistakesBadge');
+      if(mBox&&typeof window.getAllMistakeEntries==='function'){
+        const data=window.getAllMistakeEntries();
+        const totalM=data.entries.length;
+        if(mBadge){
+          mBadge.textContent=String(totalM);
+          mBadge.className=totalM>0
+            ?'px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25'
+            :'px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25';
+        }
+        if(totalM===0){
+          mBox.innerHTML='<div class="surface-inset border border-green-500/30 bg-green-500/8 rounded-xl p-3.5 text-xs text-green-700 dark:text-green-300 font-semibold">✓ Активных ошибок нет — все сложные вопросы отработаны!</div>';
+        }else{
+          const chips=data.bySection.map(s=>`<button type="button" onclick="window.openAllMistakesSession?.(null,'${esc(s.sec)}')" class="px-2.5 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-700 dark:text-red-300 text-[11px] font-semibold pressable">${esc(s.label)}: ${s.count}</button>`).join('');
+          const listRows=data.entries.map((e,idx)=>`<button type="button" data-mkey="${esc(e.key)}" class="mt-mistake-jump w-full text-left p-2.5 rounded-xl surface-card border hover:border-red-500/40 flex items-start justify-between gap-2.5 transition-colors pressable"><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5 flex-wrap mb-1"><span class="px-1.5 py-0.5 rounded bg-red-500/15 text-red-700 dark:text-red-400 font-mono font-bold text-[10px]">${esc(e.secLabel)}</span><span class="text-[10px] text-neutral-500 dark:text-neutral-400 truncate">${esc(e.category)}</span></div><div class="text-xs font-semibold text-neutral-900 dark:text-neutral-100 leading-snug">${idx+1}. ${esc(e.q.question)}</div></div><span class="text-xs font-bold text-red-600 dark:text-red-400 shrink-0 self-center">Решить →</span></button>`).join('');
+          mBox.innerHTML=`<div class="surface-inset border border-red-500/25 rounded-xl p-3.5 space-y-3"><div class="flex flex-wrap gap-1.5">${chips}</div><button type="button" onclick="window.openAllMistakesSession?.()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white text-xs font-extrabold flex items-center justify-between gap-2 pressable"><span>Разобрать все ошибки</span><span class="font-mono">${totalM} вопр. →</span></button><details class="group"><summary class="cursor-pointer select-none text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-pink-600 dark:hover:text-pink-400 py-1">Посмотреть список ошибочных вопросов (${totalM})</summary><div class="mt-2 space-y-1.5 max-h-64 overflow-y-auto pr-1">${listRows}</div></details></div>`;
+          mBox.querySelectorAll('.mt-mistake-jump').forEach(btn=>{btn.onclick=()=>window.openAllMistakesSession?.(btn.getAttribute('data-mkey'));});
+        }
+      }
       const groups={};
       history.forEach(x=>{
         const k=x.type==='shift'?'Подготовка к смене':(x.label||'Экзамены');
