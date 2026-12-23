@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-22-v6.11-no-auto-lightbox -->
+<!-- build: 2026-12-23-v6.11-kawaii-theme -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -393,6 +393,111 @@
       }
     }
   </style>
+
+  <!-- KAWAII THEME: пастельное оформление для отдельной копии проекта -->
+  <style id="kawaii-theme">
+    :root {
+      color-scheme: light;
+      --bg-page: #fff5fa;
+      --bg-card: #fffafd;
+      --bg-surface: #fff0f6;
+      --bg-elevated: #ffe4ef;
+      --bg-header: rgba(255, 249, 252, 0.94);
+      --border-main: #f2cddd;
+      --border-hover: #e9a9c5;
+      --text-primary: #392637;
+      --text-secondary: #76566f;
+      --text-muted: #a17d98;
+      --shadow-card: 0 7px 24px rgba(190, 105, 151, 0.10);
+      --kawaii-pink: #e879ad;
+      --kawaii-pink-deep: #c94f91;
+      --kawaii-lilac: #a78bdb;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg-page: #211724;
+      --bg-card: #302333;
+      --bg-surface: #281d2c;
+      --bg-elevated: #443047;
+      --bg-header: rgba(39, 27, 42, 0.94);
+      --border-main: #594056;
+      --border-hover: #936184;
+      --text-primary: #fff0f8;
+      --text-secondary: #ddc2d5;
+      --text-muted: #b393aa;
+      --shadow-card: 0 7px 26px rgba(0, 0, 0, 0.20);
+      --kawaii-pink: #f19ac5;
+      --kawaii-pink-deep: #f5b2d2;
+      --kawaii-lilac: #c4a9f3;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 8% 4%, rgba(244, 180, 211, .16), transparent 25rem),
+        radial-gradient(circle at 94% 28%, rgba(196, 169, 243, .12), transparent 27rem);
+    }
+
+    .surface-card {
+      border-radius: 1.35rem;
+      box-shadow: var(--shadow-card);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .surface-card:hover {
+      box-shadow: 0 9px 28px rgba(190, 105, 151, .15);
+    }
+    .surface-inset, .surface-elevated { border-radius: 1rem; }
+    .surface-bar { backdrop-filter: blur(18px); }
+
+    button, select, input, textarea {
+      accent-color: var(--kawaii-pink-deep);
+    }
+    button.pressable:focus-visible, a:focus-visible,
+    select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(232, 121, 173, .48);
+      outline-offset: 3px;
+    }
+    .pressable:active:not(:disabled) { transform: scale(.98); }
+
+    /* Основной акцент — розовый вместо янтарного. */
+    [class~="bg-amber-500/15"] { background-color: rgba(232, 121, 173, .16) !important; }
+    [class~="bg-amber-500/10"] { background-color: rgba(232, 121, 173, .11) !important; }
+    [class~="border-amber-500/25"],
+    [class~="border-amber-500/30"],
+    [class~="border-amber-500/50"] { border-color: rgba(201, 79, 145, .34) !important; }
+    [class~="text-amber-700"],
+    [class~="text-amber-600"],
+    [class~="dark:text-amber-400"] { color: var(--kawaii-pink-deep) !important; }
+    [class~="from-amber-500"] { --tw-gradient-from: #e879ad var(--tw-gradient-from-position) !important; }
+    [class~="to-amber-700"] { --tw-gradient-to: #c94f91 var(--tw-gradient-to-position) !important; }
+
+    .splash-badge {
+      background: rgba(70, 35, 62, .76);
+      border-color: rgba(255, 183, 218, .55);
+      color: #ffd2e7;
+    }
+    .splash-loader-bar {
+      background: linear-gradient(90deg, #ed91bd, #c4a9f3);
+    }
+
+    #appNav .nav-item-active {
+      color: var(--kawaii-pink-deep);
+    }
+
+    ::selection {
+      background: rgba(232, 121, 173, .28);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
