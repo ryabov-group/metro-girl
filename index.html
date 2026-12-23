@@ -643,10 +643,10 @@
 @media (max-width: 600px) {
   #appSplashScreen {
     padding:
-      calc(16px + env(safe-area-inset-top))
-      16px
-      calc(20px + env(safe-area-inset-bottom));
-    justify-content: center;
+      calc(12px + env(safe-area-inset-top))
+      14px
+      calc(28px + env(safe-area-inset-bottom));
+    justify-content: flex-end;
   }
 
   #appSplashBgImg {
@@ -659,35 +659,45 @@
   #appSplashScrim {
     background: linear-gradient(
       180deg,
-      rgba(38, 29, 65, .05) 0%,
-      rgba(38, 29, 65, .08) 45%,
-      rgba(38, 29, 65, .38) 100%
+      rgba(38, 29, 65, .02) 0%,
+      rgba(38, 29, 65, .02) 55%,
+      rgba(38, 29, 65, .20) 100%
     );
   }
 
   #appSplashContent {
     width: 100%;
-    max-width: 340px;
-    padding: 20px 16px;
-    gap: 10px;
-    border-radius: 22px;
-    background: rgba(255, 248, 252, .88);
+    max-width: 360px;
+    padding: 17px 14px;
+    gap: 8px;
+    border-radius: 20px;
+    background: rgba(255, 248, 252, .91);
+    box-shadow: 0 10px 35px rgba(38, 29, 65, .18);
+  }
+
+  .splash-badge {
+    font-size: 9px;
+    padding: 5px 10px;
   }
 
   .splash-title {
-    font-size: clamp(22px, 6vw, 27px);
+    font-size: clamp(20px, 5.5vw, 25px);
+    line-height: 1.15;
   }
 
   .splash-subtitle {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .splash-loader-track {
-    width: 150px;
+    width: 130px;
+    height: 5px;
+    margin-top: 5px;
   }
 
   .splash-skip-hint {
     font-size: 10px;
+    margin-top: 2px;
   }
 }
   </style>
