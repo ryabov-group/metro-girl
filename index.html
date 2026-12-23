@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-23-v7.6-all-mistakes-hub -->
+<!-- build: 2026-12-23-v8.0-unified-metro-girl-ui -->
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -2160,8 +2160,736 @@ html.dark .mg-mistakes-card {
   border-color: #8b4662;
   box-shadow: 0 7px 20px rgba(0, 0, 0, .24);
 }
+.mg-banner-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 250px;
+  border-radius: 17px;
+  overflow: hidden;
+  border: 1px solid #efc6df;
+  background: #2c183c;
+  box-shadow: 0 6px 18px rgba(165, 72, 145, .14);
+}
+.mg-banner-frame.mg-banner-compact {
+  max-height: 210px;
+  border-radius: 15px;
+}
+.mg-banner-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 22%;
+}
+html.dark .mg-banner-frame {
+  border-color: #6b4970;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+}
+@media (max-width: 600px) {
+  .mg-banner-frame {
+    max-height: 215px;
+    border-radius: 15px;
+  }
+  .mg-banner-frame.mg-banner-compact {
+    max-height: 185px;
+  }
+}
 </style>
 
+
+  <style id="metro-girl-unified-v8">
+    /* ==================== METRO GIRL UNIFIED DESIGN SYSTEM (ALL TABS & MODALS) ==================== */
+
+    /* --- Signature Tab Hero Card (matches Home .metro-hero) --- */
+    .mg-tab-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1.5px solid #f2c4e0;
+      background: linear-gradient(125deg, #fff8fc 0%, #f8ebff 100%);
+      box-shadow: 0 12px 28px rgba(190, 88, 156, .15);
+      isolation: isolate;
+    }
+    html.dark .mg-tab-hero {
+      border-color: #6b466b;
+      background: linear-gradient(125deg, #3c2345 0%, #302042 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .30);
+    }
+
+    .mg-tab-hero-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 255px;
+      overflow: hidden;
+      background: #2c183c;
+    }
+    .mg-tab-hero-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+    .mg-tab-hero-media::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 44%;
+      background: linear-gradient(180deg, transparent 0%, rgba(44, 22, 60, .42) 100%);
+      pointer-events: none;
+    }
+    .mg-tab-hero-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(49, 20, 68, .66);
+      border: 1px solid rgba(255, 210, 240, .45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff2fa;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(24, 8, 38, .28);
+    }
+    .mg-tab-hero-heart {
+      position: absolute;
+      top: 10px;
+      right: 13px;
+      z-index: 2;
+      color: #ff9bd2;
+      font-size: 20px;
+      line-height: 1;
+      text-shadow: 0 2px 10px rgba(34, 10, 48, .75);
+      pointer-events: none;
+    }
+
+    .mg-tab-hero-body {
+      position: relative;
+      padding: 15px 18px 17px;
+      font-family: "Nunito", "Inter", system-ui, sans-serif;
+    }
+    .mg-tab-hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mg-tab-hero-body h2 {
+      margin: 0;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -.45px;
+      color: #3c1762;
+    }
+    .mg-tab-hero-body h2 span {
+      color: #e83e9d;
+    }
+    .mg-tab-hero-body p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.48;
+      font-weight: 700;
+      color: #6f4e84;
+    }
+    .mg-tab-hero-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(236, 72, 153, .12);
+      border: 1px solid rgba(232, 62, 157, .28);
+      color: #b52d7b;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    html.dark .mg-tab-hero-body h2 { color: #fff0fb; }
+    html.dark .mg-tab-hero-body h2 span { color: #ff86c8; }
+    html.dark .mg-tab-hero-body p { color: #d8bee3; }
+    html.dark .mg-tab-hero-chip {
+      background: rgba(244, 114, 182, .18);
+      border-color: rgba(244, 114, 182, .35);
+      color: #ffc2e4;
+    }
+
+    /* --- Unified Metro Girl 3D Pill Primary CTA Button --- */
+    .mg-btn-primary {
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: linear-gradient(100deg, #f04da7, #d6339c) !important;
+      color: #ffffff !important;
+      font-family: "Nunito", "Inter", sans-serif;
+      font-weight: 900 !important;
+      box-shadow: 0 5px 0 #b32578, 0 10px 18px rgba(214, 51, 156, .22) !important;
+      transition: transform .13s ease, box-shadow .13s ease, filter .15s ease;
+    }
+    .mg-btn-primary:hover { filter: brightness(1.04); }
+    .mg-btn-primary:active:not(:disabled) {
+      transform: translateY(2px) scale(.99) !important;
+      box-shadow: 0 2px 0 #b32578, 0 5px 12px rgba(214, 51, 156, .18) !important;
+    }
+
+    /* --- Unified Metro Girl Surface Panel (Catalogs, Sections, Stat Blocks) --- */
+    .mg-panel-card {
+      border-radius: 24px !important;
+      border: 1.5px solid #f0c6df !important;
+      background: linear-gradient(145deg, rgba(255, 252, 254, .97), rgba(255, 242, 250, .95)) !important;
+      box-shadow: 0 9px 24px rgba(176, 82, 151, .10) !important;
+    }
+    html.dark .mg-panel-card {
+      border-color: #654569 !important;
+      background: linear-gradient(145deg, #352440, #2c1e38) !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .22) !important;
+    }
+
+    /* --- Unified Back / Runner Header Bar --- */
+    .mg-back-bar,
+    #pteSectionHeaderBar,
+    #lnaDocsSelectView > div:first-child,
+    #scenarioRunnerView > div:first-child,
+    #couplingRunnerView > div:first-child,
+    #couplingProcView > div:first-child {
+      border-radius: 18px !important;
+      border: 1.5px solid #efc6df !important;
+      background: linear-gradient(120deg, #fffafd, #fcebf6) !important;
+      box-shadow: 0 5px 14px rgba(176, 82, 151, .08) !important;
+      padding: 8px 12px !important;
+    }
+    html.dark .mg-back-bar,
+    html.dark #pteSectionHeaderBar,
+    html.dark #lnaDocsSelectView > div:first-child,
+    html.dark #scenarioRunnerView > div:first-child,
+    html.dark #couplingRunnerView > div:first-child,
+    html.dark #couplingProcView > div:first-child {
+      border-color: #66466b !important;
+      background: linear-gradient(120deg, #392644, #31203d) !important;
+    }
+
+    /* --- Home tab dark-mode caption & results readability polish --- */
+    html.dark .metro-progress-caption { color: #d5b4dc; }
+    html.dark .metro-results-body small { color: #cbaad4; }
+    html.dark .metro-results-head b { color: #ff8dc9; }
+    html.dark .metro-result-pill { background: rgba(74, 222, 128, .20); color: #9cf5be; }
+
+    /* ==================== TAB 1: ПТЭ & ЛНА & RUNNER ==================== */
+    #pteSectionSelectView > button[id^="cardSec-"] {
+      transition: transform .16s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    #pteSectionSelectView > button[id^="cardSec-"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(182, 84, 154, .16) !important;
+    }
+    #pteSectionSelectView > button[id^="cardSec-"] h3 {
+      font-family: "Nunito", system-ui, sans-serif;
+    }
+    #pteSectionSelectView > button[id^="cardSec-"] > div > div:first-child > div:first-child {
+      border-radius: 15px !important;
+      width: 46px;
+      height: 46px;
+    }
+
+    /* LNA Docs View */
+    #cardSec-lna-all {
+      border-radius: 22px !important;
+      border: 1.5px solid #dfc4f7 !important;
+      background: linear-gradient(135deg, #fbf4ff, #f2e5ff) !important;
+      box-shadow: 0 7px 20px rgba(146, 84, 189, .11) !important;
+    }
+    #cardSec-lna-all h3 {
+      font-family: "Nunito", system-ui, sans-serif;
+      color: #411b63 !important;
+      font-weight: 900 !important;
+    }
+    #cardSec-lna-all p { color: #75588c !important; }
+    html.dark #cardSec-lna-all {
+      background: linear-gradient(135deg, #3c294b, #312140) !important;
+      border-color: #74518c !important;
+    }
+    html.dark #cardSec-lna-all h3 { color: #fff0fb !important; }
+    html.dark #cardSec-lna-all p { color: #d5bee3 !important; }
+
+    #lnaDocsSelectView #lnaSearchInput {
+      min-height: 46px;
+      border-radius: 15px !important;
+      border: 1.5px solid #e7c9e6 !important;
+      background: #fff8fc !important;
+      color: #3f224f !important;
+      padding-left: 40px !important;
+      font-size: 13.5px !important;
+    }
+    html.dark #lnaDocsSelectView #lnaSearchInput {
+      background: #382843 !important;
+      border-color: #6b4a75 !important;
+      color: #fff0fb !important;
+    }
+    #lnaDocsSelectView #lnaDocStatusFilters button {
+      min-height: 36px;
+      border-radius: 12px !important;
+      padding: 6px 12px !important;
+      font-weight: 750 !important;
+    }
+    #lnaDocsSelectView #lnaDocsList > button {
+      border-radius: 17px !important;
+      border-width: 1.5px !important;
+      padding: 14px !important;
+      box-shadow: 0 3px 10px rgba(146, 78, 152, .06);
+    }
+
+    /* Submode Bar (Тренировка / Экзамен / Ошибки) */
+    #pteSubmodeBar {
+      border-radius: 18px !important;
+      border: 1.5px solid #efc6df !important;
+      background: linear-gradient(120deg, #fff9fc, #f9ecfa) !important;
+      padding: 5px !important;
+      box-shadow: 0 5px 15px rgba(176, 82, 151, .08) !important;
+    }
+    #pteSubmodeBar > button {
+      border-radius: 13px !important;
+      min-height: 38px;
+      font-weight: 800 !important;
+    }
+    html.dark #pteSubmodeBar {
+      border-color: #66466b !important;
+      background: linear-gradient(120deg, #372542, #2d1e3a) !important;
+    }
+
+    /* Result & Empty Mistakes Cards */
+    #pteResultCard,
+    #pteEmptyMistakes {
+      border-radius: 24px !important;
+      border: 1.5px solid #f0c6df !important;
+      background: linear-gradient(145deg, #fffbfe, #fff1f8) !important;
+      box-shadow: 0 10px 28px rgba(182, 82, 151, .12) !important;
+    }
+    #pteResultCard h2,
+    #pteEmptyMistakes h3 {
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900 !important;
+      color: #3d185e !important;
+    }
+    #pteResultCard #resRestartBtn,
+    #pteEmptyMistakes #pteEmptyMistakesBtn {
+      min-height: 50px;
+      border-radius: 999px !important;
+      background: linear-gradient(100deg, #f04da7, #d6339c) !important;
+      color: #ffffff !important;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900 !important;
+      box-shadow: 0 5px 0 #b32578, 0 10px 18px rgba(214, 51, 156, .20) !important;
+    }
+    #pteResultCard #resRetryMistakesBtn {
+      min-height: 46px;
+      border-radius: 15px !important;
+      font-weight: 800 !important;
+    }
+    html.dark #pteResultCard,
+    html.dark #pteEmptyMistakes {
+      border-color: #68466b !important;
+      background: linear-gradient(145deg, #382542, #2e1f3a) !important;
+    }
+    html.dark #pteResultCard h2,
+    html.dark #pteEmptyMistakes h3 { color: #fff0fb !important; }
+
+    /* ==================== TAB 2: ОБОРУДОВАНИЕ ==================== */
+    #equipmentSectionSelectView > button {
+      min-height: 132px !important;
+      border-radius: 23px !important;
+      padding: 16px !important;
+      border-width: 1.5px !important;
+      transition: transform .16s ease, box-shadow .18s ease, border-color .18s ease !important;
+    }
+    #equipmentSectionSelectView > button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(165, 84, 154, .15) !important;
+    }
+    #equipmentSectionSelectView > button h3 {
+      font-family: "Nunito", system-ui, sans-serif !important;
+    }
+    #equipmentSectionSelectView > button#cardSec-eq-all {
+      background: linear-gradient(140deg, #f2fbf6, #f4ecff) !important;
+      border-color: #bce6cf !important;
+    }
+    #equipmentSectionSelectView > button#cardSec-eq-elec {
+      background: linear-gradient(140deg, #fffafd, #fff0f8) !important;
+      border-color: #efc5df !important;
+    }
+    #equipmentSectionSelectView > button#cardSec-eq-pneu {
+      background: linear-gradient(140deg, #f4f8ff, #e8f0ff) !important;
+      border-color: #c4d9ff !important;
+    }
+    #equipmentSectionSelectView > button#cardSec-eq-mech {
+      background: linear-gradient(140deg, #fff8f1, #ffeadf) !important;
+      border-color: #ffd0b5 !important;
+    }
+    html.dark #equipmentSectionSelectView > button#cardSec-eq-all {
+      background: linear-gradient(140deg, #273d39, #312541) !important;
+      border-color: #4b7867 !important;
+    }
+    html.dark #equipmentSectionSelectView > button#cardSec-eq-elec {
+      background: linear-gradient(140deg, #402743, #31213c) !important;
+      border-color: #774b72 !important;
+    }
+    html.dark #equipmentSectionSelectView > button#cardSec-eq-pneu {
+      background: linear-gradient(140deg, #27324b, #2e223f) !important;
+      border-color: #4f638d !important;
+    }
+    html.dark #equipmentSectionSelectView > button#cardSec-eq-mech {
+      background: linear-gradient(140deg, #422e36, #32223a) !important;
+      border-color: #7d5460 !important;
+    }
+
+    /* ==================== TAB 3: АВАРИЙНЫЕ СИТУАЦИИ (MODULAR STACK) ==================== */
+    #scenarioListView {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    #scenarioListView .mg-catalog-card h2 {
+      font-family: "Nunito", system-ui, sans-serif;
+    }
+
+    /* ==================== TAB 4: ПРИЁМКА / РЕГЛАМЕНТЫ ==================== */
+    #procedureListView {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    #procedureListView .mg-catalog-card h2 {
+      font-family: "Nunito", system-ui, sans-serif;
+      color: #48244f !important;
+      font-size: 17px !important;
+      font-weight: 900 !important;
+    }
+    html.dark #procedureListView .mg-catalog-card h2 {
+      color: #fff0fb !important;
+    }
+    #procedureListView #procedureSearchInput {
+      min-height: 48px;
+      border-radius: 15px !important;
+      border: 1.5px solid #edcfe2 !important;
+      background: #fff8fc !important;
+      color: #482f50 !important;
+      font-size: 14px !important;
+      padding-left: 42px !important;
+    }
+    #procedureListView #procedureSearchInput:focus {
+      border-color: #df72b3 !important;
+      box-shadow: 0 0 0 3px rgba(223, 114, 179, .14) !important;
+    }
+    html.dark #procedureListView #procedureSearchInput {
+      background: #382941 !important;
+      border-color: #684b70 !important;
+      color: #fff0fb !important;
+    }
+    #procedureListView #procedureCardsList {
+      gap: 11px !important;
+    }
+    #procedureListView #procedureCardsList > button {
+      min-height: 98px;
+      padding: 15px !important;
+      border-radius: 18px !important;
+      border: 1.5px solid #edcfe2 !important;
+      background: #fff8fc !important;
+      color: #493451 !important;
+      box-shadow: 0 3px 12px rgba(135, 75, 132, .05);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    #procedureListView #procedureCardsList > button:hover {
+      border-color: #df82bb !important;
+      box-shadow: 0 6px 16px rgba(170, 80, 145, .11);
+    }
+    #procedureListView #procedureCardsList > button > span:first-child {
+      min-width: 44px !important;
+      min-height: 38px !important;
+      height: auto !important;
+      padding: 6px 8px !important;
+      border-radius: 12px !important;
+      background: #f8e2ef !important;
+      color: #a64080 !important;
+      font-weight: 900 !important;
+    }
+    #procedureListView #procedureCardsList > button > span:last-child {
+      color: #d65aa5 !important;
+      font-size: 18px !important;
+      font-weight: 800 !important;
+    }
+    #procedureListView #procedureCardsList > button[class*="border-green-600"] {
+      background: #effaf4 !important;
+      border-color: #a9dec1 !important;
+    }
+    #procedureListView #procedureCardsList > button[class*="border-green-600"] > span:first-child {
+      background: #20a45c !important;
+      color: #ffffff !important;
+    }
+    html.dark #procedureListView #procedureCardsList > button {
+      background: #3b2b43 !important;
+      border-color: #684b70 !important;
+      color: #f8eafa !important;
+    }
+    html.dark #procedureListView #procedureCardsList > button > span:first-child {
+      background: #563653 !important;
+      color: #ffc0e4 !important;
+    }
+    html.dark #procedureListView #procedureCardsList > button[class*="border-green-600"] {
+      background: #203d32 !important;
+      border-color: #397c5b !important;
+    }
+
+    /* Procedure Detail Runner */
+    #procedureDetailView {
+      border-radius: 24px !important;
+      border: 1.5px solid #efc6df !important;
+      background: linear-gradient(145deg, #fffbfe, #fff2f9) !important;
+      box-shadow: 0 10px 28px rgba(155, 70, 142, .10) !important;
+    }
+    html.dark #procedureDetailView {
+      border-color: #674a70 !important;
+      background: linear-gradient(145deg, #372541, #2d1e38) !important;
+    }
+    #procedureDetailView #procedureProgress {
+      background: linear-gradient(90deg, #ed65b2, #a77be6) !important;
+    }
+    #procedureDetailView #procedureTitle {
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900 !important;
+      color: #3c1762 !important;
+      font-size: clamp(17px, 2.3vw, 21px) !important;
+    }
+    html.dark #procedureDetailView #procedureTitle { color: #fff0fb !important; }
+    #procedureDetailView #procedureReadInstructionBtn {
+      min-height: 48px;
+      border-radius: 15px !important;
+      background: #f6ebff !important;
+      border: 1.5px solid #dabff0 !important;
+      color: #6d3399 !important;
+      font-weight: 800 !important;
+    }
+    html.dark #procedureDetailView #procedureReadInstructionBtn {
+      background: #3e2b52 !important;
+      border-color: #775596 !important;
+      color: #e4c7ff !important;
+    }
+    #procedureDetailView #procedureStepsList > button,
+    #procedureDetailView #procedureStepsList > div {
+      border-radius: 16px !important;
+      border-width: 1.5px !important;
+      padding: 14px !important;
+    }
+    #procedureDetailView #procedureNavRow > button:last-child {
+      min-height: 46px;
+      border-radius: 999px !important;
+      background: linear-gradient(100deg, #f04da7, #c43fba) !important;
+      color: #ffffff !important;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900 !important;
+      box-shadow: 0 4px 0 #9f2785 !important;
+    }
+
+    /* ==================== TAB 5: УЧЕБНО-ТРЕНИРОВОЧНЫЙ СЦЕП ==================== */
+    #couplingSelectView > .mg-coupling-card {
+      border-radius: 23px !important;
+      border-width: 1.5px !important;
+      padding: 17px !important;
+      box-shadow: 0 8px 20px rgba(162, 78, 148, .10) !important;
+    }
+    #couplingSelectView .mg-coupling-card h3 {
+      font-family: "Nunito", system-ui, sans-serif;
+      font-size: 14px !important;
+      font-weight: 900 !important;
+      letter-spacing: .01em !important;
+    }
+    #couplingSelectView .mg-coupling-card.mg-c-forward {
+      background: linear-gradient(140deg, #f2fbf6, #f8f2ff) !important;
+      border-color: #bce5ce !important;
+    }
+    #couplingSelectView .mg-coupling-card.mg-c-reverse {
+      background: linear-gradient(140deg, #fff8f1, #ffecf4) !important;
+      border-color: #f7c9bc !important;
+    }
+    #couplingSelectView .mg-coupling-card.mg-c-drills {
+      background: linear-gradient(140deg, #faf3ff, #ffeff8) !important;
+      border-color: #e3c1f2 !important;
+    }
+    #couplingSelectView .mg-coupling-card.mg-c-params {
+      background: linear-gradient(140deg, #fffafd, #f4f7ff) !important;
+      border-color: #dfd0f2 !important;
+    }
+    html.dark #couplingSelectView .mg-coupling-card.mg-c-forward {
+      background: linear-gradient(140deg, #253b36, #322440) !important;
+      border-color: #497665 !important;
+    }
+    html.dark #couplingSelectView .mg-coupling-card.mg-c-reverse {
+      background: linear-gradient(140deg, #432b36, #33213c) !important;
+      border-color: #825364 !important;
+    }
+    html.dark #couplingSelectView .mg-coupling-card.mg-c-drills {
+      background: linear-gradient(140deg, #3b2747, #32203f) !important;
+      border-color: #744f87 !important;
+    }
+    html.dark #couplingSelectView .mg-coupling-card.mg-c-params {
+      background: linear-gradient(140deg, #352542, #2b2341) !important;
+      border-color: #654b7a !important;
+    }
+    #couplingSelectView .mg-coupling-card button {
+      border-radius: 15px !important;
+      border-width: 1.5px !important;
+    }
+
+    /* Coupling Runner & Proc View */
+    #couplingRunnerView > .surface-card,
+    #couplingProcView > .surface-card {
+      border-radius: 24px !important;
+      border: 1.5px solid #efc6df !important;
+      box-shadow: 0 10px 26px rgba(155, 70, 142, .10) !important;
+    }
+    html.dark #couplingRunnerView > .surface-card,
+    html.dark #couplingProcView > .surface-card {
+      border-color: #674a70 !important;
+    }
+    #couplingRunnerView #couplingProgress,
+    #couplingProcView #couplingProcProgress {
+      background: linear-gradient(90deg, #ed65b2, #a77be6) !important;
+    }
+    #couplingRunnerView #couplingTitle,
+    #couplingProcView #couplingProcTitle {
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900 !important;
+      color: #3c1762 !important;
+    }
+    html.dark #couplingRunnerView #couplingTitle,
+    html.dark #couplingProcView #couplingProcTitle { color: #fff0fb !important; }
+    #couplingRunnerView #couplingAnswers > button {
+      min-height: 64px;
+      border-radius: 16px !important;
+      border: 1.5px solid #edcfe2 !important;
+      background: #fff8fc !important;
+    }
+    html.dark #couplingRunnerView #couplingAnswers > button {
+      background: #3b2b43 !important;
+      border-color: #684b70 !important;
+    }
+
+    /* ==================== TAB 6: БАЗА И СТАТИСТИКА ==================== */
+    #tab-database .mg-db-card {
+      border-radius: 24px !important;
+      border: 1.5px solid #f0c6df !important;
+      background: linear-gradient(145deg, #fffbfe, #fff1f8) !important;
+      box-shadow: 0 9px 24px rgba(176, 82, 151, .11) !important;
+    }
+    html.dark #tab-database .mg-db-card {
+      border-color: #67466b !important;
+      background: linear-gradient(145deg, #372542, #2d1e39) !important;
+    }
+    #tab-database .mg-db-card h2 {
+      font-family: "Nunito", system-ui, sans-serif;
+      font-size: 16px !important;
+      font-weight: 900 !important;
+      color: #461c66 !important;
+    }
+    html.dark #tab-database .mg-db-card h2 { color: #fff0fb !important; }
+    #tab-database .mg-stat-tile {
+      border-radius: 17px !important;
+      border-width: 1.5px !important;
+      padding: 13px !important;
+    }
+    #tab-database #syncBtn {
+      min-height: 52px;
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: linear-gradient(100deg, #f04da7, #c43fba) !important;
+      color: #ffffff !important;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-size: 15px !important;
+      font-weight: 900 !important;
+      box-shadow: 0 5px 0 #9f2785, 0 10px 18px rgba(200, 56, 168, .22) !important;
+    }
+    #tab-database #syncBtn:active:not(:disabled) {
+      transform: translateY(2px) scale(.99) !important;
+      box-shadow: 0 2px 0 #9f2785 !important;
+    }
+    #tab-database #dbMistakesBtn {
+      min-height: 46px;
+      border-radius: 15px !important;
+      background: linear-gradient(110deg, #fff0f5, #ffe3ee) !important;
+      border: 1.5px solid #f2b4c8 !important;
+      color: #b8295c !important;
+    }
+    html.dark #tab-database #dbMistakesBtn {
+      background: linear-gradient(110deg, #4a2538, #3b1f34) !important;
+      border-color: #8f4765 !important;
+      color: #ffb8d0 !important;
+    }
+
+    /* ==================== UNIFIED METRO GIRL MODALS ==================== */
+    #mtV4SearchModal > div,
+    #mtV4ShiftModal > div,
+    #mgV2AnalyticsModal > div,
+    #equipmentModal > div,
+    #instructionModal > div,
+    #confirmModal > div {
+      border-radius: 26px !important;
+      border: 1.5px solid #f1c7df !important;
+      background: linear-gradient(155deg, #fffbfe, #fff0f8) !important;
+      box-shadow: 0 20px 55px rgba(82, 26, 94, .28) !important;
+    }
+    html.dark #mtV4SearchModal > div,
+    html.dark #mtV4ShiftModal > div,
+    html.dark #mgV2AnalyticsModal > div,
+    html.dark #equipmentModal > div,
+    html.dark #instructionModal > div,
+    html.dark #confirmModal > div {
+      border-color: #6b4970 !important;
+      background: linear-gradient(155deg, #362340, #2a1b36) !important;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, .55) !important;
+    }
+    #mtV4SearchTitle,
+    #mtV4ShiftTitle,
+    #mgV2AnalyticsModal h2,
+    #mgV2AnalyticsModal h3,
+    #eqModalTitle,
+    #instrModalTitle,
+    #confirmModalTitle {
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900 !important;
+    }
+    #mtV4ShiftModal .bg-emerald-600 {
+      border-radius: 999px !important;
+      min-height: 48px;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900 !important;
+      box-shadow: 0 4px 0 #9f2785, 0 8px 16px rgba(190, 57, 153, .20) !important;
+    }
+
+    /* Mobile tuning for unified heroes */
+    @media (max-width: 600px) {
+      .mg-tab-hero { border-radius: 22px; }
+      .mg-tab-hero-media { max-height: 205px; }
+      .mg-tab-hero-body { padding: 13px 15px 15px; }
+      .mg-tab-hero-body h2 { font-size: 20px; }
+      .mg-tab-hero-body p { font-size: 12px; }
+      .mg-tab-hero-pill { font-size: 9px; padding: 4px 9px; top: 10px; left: 10px; }
+      .mg-panel-card { border-radius: 21px !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
@@ -2303,15 +3031,20 @@ html.dark .mg-mistakes-card {
 
       <!-- ЭКРАН ВЫБОРА РАЗДЕЛА (ПТЭ / ИСИ / ИДП / РЕГЛАМЕНТЫ И ЛНА) -->
       <div id="pteSectionSelectView" class="metro-home-grid grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
-        <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Твои учебные разделы</h2>
-            <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">4 раздела</span>
+        <section class="mg-tab-hero md:col-span-2" aria-label="Твои учебные разделы">
+          <div class="mg-tab-hero-media">
+            <img src="./img/hero-training.png" alt="Metro Girl — учебные разделы и тренировка" loading="lazy" onerror="this.closest('.mg-tab-hero-media')?.classList.add('hidden')" />
+            <span class="mg-tab-hero-pill">✦ ПТЭ · ИСИ · ИДП · ЛНА</span>
+            <span class="mg-tab-hero-heart" aria-hidden="true">♡</span>
           </div>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-            Выбирай направление, изучай материалы и проверяй свои знания. Ты справишься!
-          </p>
-        </div>
+          <div class="mg-tab-hero-body">
+            <div class="mg-tab-hero-head">
+              <h2>Выбери <span>дисциплину</span></h2>
+              <span class="mg-tab-hero-chip">4 раздела</span>
+            </div>
+            <p>Выбирай направление, изучай материалы и проверяй свои знания по билетам. Ты справишься!</p>
+          </div>
+        </section>
 
         <!-- Карточка 1: ПТЭ -->
         <button id="cardSec-pte" type="button" onclick="openPteSection('pte')" class="w-full text-left surface-card border hover:border-amber-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
@@ -2486,7 +3219,7 @@ html.dark .mg-mistakes-card {
         </button>
 
         <!-- Поиск и список отдельных документов -->
-        <div class="surface-card border rounded-2xl p-4 sm:p-5">
+        <div class="mg-panel-card surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-3">
             <h2 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Отдельные документы</h2>
             <span id="lnaDocMatchCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
@@ -2651,6 +3384,9 @@ html.dark .mg-mistakes-card {
 
         <!-- Экран явного завершения теста / Экзамена / Ошибок -->
         <div id="pteResultCard" class="hidden surface-card border rounded-2xl p-5 animate-fade-up">
+          <div id="pteResultBanner" class="hidden mg-banner-frame mg-banner-compact mb-4">
+            <img id="pteResultBannerImg" src="./img/hero-exam.png" alt="Экзамен пройден!" loading="lazy" onerror="this.dataset.broken='1';this.closest('.mg-banner-frame')?.classList.add('hidden')" />
+          </div>
           <div class="text-center pb-4 border-b border-[var(--border-main)]">
             <div id="pteResultIcon" class="w-12 h-12 mx-auto mb-3 rounded-2xl flex items-center justify-center text-2xl"></div>
             <span id="pteResultBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2"></span>
@@ -2706,16 +3442,21 @@ html.dark .mg-mistakes-card {
 
     <!-- ==================== ВКЛАДКА ОБОРУДОВАНИЯ ==================== -->
     <section id="tab-equipment" class="tab-content hidden space-y-3.5">
-      <div id="equipmentSectionSelectView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
-        <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Оборудование 81-775/776/777</h2>
-            <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">4 раздела</span>
+      <div id="equipmentSectionSelectView" class="hidden metro-home-grid grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
+        <section class="mg-tab-hero md:col-span-2" aria-label="Оборудование 81-775/776/777">
+          <div class="mg-tab-hero-media">
+            <img src="./img/hero-reference.png" alt="Metro Girl — устройство и оборудование 81-775" loading="lazy" onerror="this.closest('.mg-tab-hero-media')?.classList.add('hidden')" />
+            <span class="mg-tab-hero-pill">✦ 81-775 / 776 / 777 · МОСКВА-2020</span>
+            <span class="mg-tab-hero-heart" aria-hidden="true">♡</span>
           </div>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-            Выберите дисциплину для тренировки по всем вопросам с иллюстрациями и справкой по узлам, экзамена (билет 20 вопросов) или работы над ошибками.
-          </p>
-        </div>
+          <div class="mg-tab-hero-body">
+            <div class="mg-tab-hero-head">
+              <h2>Устройство и <span>оборудование</span></h2>
+              <span class="mg-tab-hero-chip">4 раздела</span>
+            </div>
+            <p>Электрика, пневматика и механика — тренировка со справкой по узлам, учебными пособиями и экзаменом.</p>
+          </div>
+        </section>
 
         <button id="cardSec-eq-all" type="button" onclick="openEquipmentSection('eq-all')" class="w-full text-left surface-card border hover:border-green-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
@@ -2819,12 +3560,28 @@ html.dark .mg-mistakes-card {
     <section id="tab-scenarios" class="tab-content hidden space-y-3.5">
 
       <!-- ЭКРАН 1: СПИСОК АВАРИЙНЫХ СИТУАЦИЙ С ФИЛЬТРАМИ И ПОИСКОМ -->
-      <div id="scenarioListView" class="surface-card border rounded-2xl overflow-hidden animate-fade-up">
-        <div class="p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Аварийные ситуации</h2>
-            <span id="scenarioMatchCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
+      <div id="scenarioListView" class="space-y-3.5 animate-fade-up">
+        <section class="mg-tab-hero" aria-label="Аварийные ситуации">
+          <div class="mg-tab-hero-media">
+            <img src="./img/hero-emergency.png" alt="Metro Girl — аварийная ситуация" loading="lazy" onerror="this.closest('.mg-tab-hero-media')?.classList.add('hidden')" />
+            <span class="mg-tab-hero-pill">✦ ДЕЙСТВИЯ В НС · ТЧ-21</span>
+            <span class="mg-tab-hero-heart" aria-hidden="true">♡</span>
           </div>
+          <div class="mg-tab-hero-body">
+            <div class="mg-tab-hero-head">
+              <h2>Аварийные <span>ситуации</span></h2>
+              <span id="scenarioMatchCount" class="mg-tab-hero-chip tabular"></span>
+            </div>
+            <p>Пошаговые алгоритмы с развилками, пояснениями работы схемы и полными текстами инструкций.</p>
+          </div>
+        </section>
+
+        <div class="mg-catalog-card mg-panel-card surface-card border rounded-2xl overflow-hidden">
+          <div class="p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Каталог ситуаций</h2>
+              <span class="text-[11px] font-semibold text-pink-600 dark:text-pink-300">Выбери тему или пункт</span>
+            </div>
 
           <div class="flex flex-wrap gap-1.5 mb-3" id="scenarioSystemFilters">
             <button type="button" onclick="setScenarioFilter('all')" data-filter="all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Все</button>
@@ -2859,7 +3616,8 @@ html.dark .mg-mistakes-card {
             >✕</button>
           </div>
 
-          <div id="scenarioCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"></div>
+            <div id="scenarioCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"></div>
+          </div>
         </div>
       </div>
 
@@ -2962,12 +3720,28 @@ html.dark .mg-mistakes-card {
     <!-- ==================== ВКЛАДКА 3: ПРИЁМКА / ЛИНИЯ (СПИСОК + СБОРКА ПОРЯДКА) ==================== -->
     <section id="tab-procedures" class="tab-content hidden space-y-3.5">
 
-      <div id="procedureListView" class="surface-card border rounded-2xl overflow-hidden">
-        <div class="p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Регламенты приёмки</h2>
-            <span id="procedureMatchCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
+      <div id="procedureListView" class="space-y-3.5 animate-fade-up">
+        <section class="mg-tab-hero" aria-label="Регламенты приёмки">
+          <div class="mg-tab-hero-media">
+            <img src="./img/hero-training.png" alt="Metro Girl — регламенты приёмки состава" loading="lazy" onerror="this.closest('.mg-tab-hero-media')?.classList.add('hidden')" />
+            <span class="mg-tab-hero-pill">✦ ПРИЁМКА И ЛИНИЯ · ТЧ-21-01</span>
+            <span class="mg-tab-hero-heart" aria-hidden="true">♡</span>
           </div>
+          <div class="mg-tab-hero-body">
+            <div class="mg-tab-hero-head">
+              <h2>Регламенты <span>приёмки</span></h2>
+              <span id="procedureMatchCount" class="mg-tab-hero-chip tabular"></span>
+            </div>
+            <p>Собирай правильную последовательность операций и сверяйся с официальным текстом инструкции.</p>
+          </div>
+        </section>
+
+        <div class="mg-catalog-card mg-panel-card surface-card border rounded-2xl overflow-hidden">
+          <div class="p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Список регламентов</h2>
+              <span class="text-[11px] font-semibold text-pink-600 dark:text-pink-300">Сборка порядка</span>
+            </div>
 
           <div class="relative mb-3.5">
             <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2990,7 +3764,8 @@ html.dark .mg-mistakes-card {
             >✕</button>
           </div>
 
-          <div id="procedureCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"></div>
+            <div id="procedureCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"></div>
+          </div>
         </div>
       </div>
 
@@ -3046,28 +3821,43 @@ html.dark .mg-mistakes-card {
     </section>
 
     <!-- ==================== ВКЛАДКА 4: БАЗА И СТАТИСТИКА ==================== -->
-    <section id="tab-database" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-4 items-start">
+    <section id="tab-database" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-4 items-start animate-fade-up">
 
-      <div class="surface-card border rounded-2xl p-4 sm:p-5">
+      <section class="mg-tab-hero md:col-span-2" aria-label="Статистика и база вопросов">
+        <div class="mg-tab-hero-media">
+          <img src="./img/hero-achievements.png" alt="Metro Girl — достижения и статистика" loading="lazy" onerror="this.closest('.mg-tab-hero-media')?.classList.add('hidden')" />
+          <span class="mg-tab-hero-pill">✦ ПРОГРЕСС И СИНХРОНИЗАЦИЯ</span>
+          <span class="mg-tab-hero-heart" aria-hidden="true">♡</span>
+        </div>
+        <div class="mg-tab-hero-body">
+          <div class="mg-tab-hero-head">
+            <h2>Твои <span>достижения</span> и база</h2>
+            <span class="mg-tab-hero-chip">Google Таблица</span>
+          </div>
+          <p>Отслеживай результаты подготовки, добивай ошибки и обновляй базу вопросов в один клик.</p>
+        </div>
+      </section>
+
+      <div class="mg-db-card surface-card border rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3.5">
           <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Статистика</h2>
-          <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400" id="statSummaryBadge">Общий прогресс</span>
+          <span class="mg-tab-hero-chip" id="statSummaryBadge">Общий прогресс</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="surface-inset border rounded-xl p-3">
-            <div class="text-[11px] text-neutral-500 dark:text-neutral-400">Верно в ПТЭ</div>
+          <div class="mg-stat-tile surface-inset border rounded-xl p-3">
+            <div class="text-[11px] text-neutral-500 dark:text-neutral-400">Верно в тестах</div>
             <div class="text-lg font-mono font-bold text-amber-600 dark:text-amber-400 tabular mt-1" id="statPteCorrect">0 / 0</div>
           </div>
-          <div class="surface-inset border rounded-xl p-3">
+          <div class="mg-stat-tile surface-inset border rounded-xl p-3">
             <div class="text-[11px] text-neutral-500 dark:text-neutral-400">Точность</div>
             <div class="text-lg font-mono font-bold text-green-600 dark:text-green-400 tabular mt-1" id="statAccuracy">0%</div>
           </div>
-          <div class="surface-inset border rounded-xl p-3">
+          <div class="mg-stat-tile surface-inset border rounded-xl p-3">
             <div class="text-[11px] text-neutral-500 dark:text-neutral-400">Пройдено авариек</div>
             <div class="text-lg font-mono font-bold text-orange-600 dark:text-orange-400 tabular mt-1" id="statScenariosDone">0</div>
           </div>
-          <div class="surface-inset border rounded-xl p-3">
+          <div class="mg-stat-tile surface-inset border rounded-xl p-3">
             <div class="text-[11px] text-neutral-500 dark:text-neutral-400">Пройдено регламентов</div>
             <div class="text-lg font-mono font-bold text-green-600 dark:text-green-400 tabular mt-1" id="statProceduresDone">0</div>
           </div>
@@ -3083,7 +3873,7 @@ html.dark .mg-mistakes-card {
         </button>
       </div>
 
-      <div class="surface-card border rounded-2xl p-4 sm:p-5">
+      <div class="mg-db-card surface-card border rounded-2xl p-4 sm:p-5">
         <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide mb-3.5">База вопросов</h2>
 
         <div class="surface-inset border rounded-xl p-3.5 text-xs space-y-2 mb-4">
@@ -3157,26 +3947,30 @@ html.dark .mg-mistakes-card {
     <!-- ==================== ВКЛАДКА 5: УЧЕБНО-ТРЕНИРОВОЧНЫЙ СЦЕП ==================== -->
     <section id="tab-coupling" class="tab-content hidden space-y-3.5">
 
-      <div id="couplingSelectView" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
-        <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Учебно-тренировочный сцеп</h2>
-            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/25">ТЧ-21 · 2026Э</span>
+      <div id="couplingSelectView" class="metro-home-grid grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
+        <section class="mg-tab-hero md:col-span-2" aria-label="Учебно-тренировочный сцеп">
+          <div class="mg-tab-hero-media">
+            <img src="./img/hero-reference.png" alt="Metro Girl — схема и учебно-тренировочный сцеп" loading="lazy" onerror="this.closest('.mg-tab-hero-media')?.classList.add('hidden')" />
+            <span class="mg-tab-hero-pill">✦ ТЧ-21 · № ТЧ-21-05.775/2026Э</span>
+            <span class="mg-tab-hero-heart" aria-hidden="true">♡</span>
           </div>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-            Нечётная соединительная ветвь ст. «Нижегородская» — ТЧ-21 (№ ТЧ-21-05.775/2026Э). Выберите состав или режим тренировки.
-          </p>
+          <div class="mg-tab-hero-body">
+            <div class="mg-tab-hero-head">
+              <h2>Учебно-тренировочный <span>сцеп</span></h2>
+              <span class="mg-tab-hero-chip">Нижегородская — ТЧ-21</span>
+            </div>
+            <p>Нечётная соединительная ветвь. Памятки по направлениям, маршруты № 72 / 64 и парковые пути депо.</p>
+            <button type="button" onclick="openCouplingInstructionModal('Сцеп-Полная')" class="mg-btn-primary w-full mt-3.5 py-2.5 px-4 text-xs flex items-center justify-between gap-2 pressable">
+              <span class="flex items-center gap-2 min-w-0">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span class="truncate">Полная инструкция № ТЧ-21-05.775/2026Э</span>
+              </span>
+              <span class="text-[11px] opacity-90 shrink-0">Открыть →</span>
+            </button>
+          </div>
+        </section>
 
-          <button type="button" onclick="openCouplingInstructionModal('Сцеп-Полная')" class="w-full mt-3.5 py-2.5 px-3.5 rounded-xl bg-cyan-500/12 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors pressable">
-            <span class="flex items-center gap-2 min-w-0">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-              <span class="truncate">Полная инструкция № ТЧ-21-05.775/2026Э</span>
-            </span>
-            <span class="text-[11px] opacity-75 shrink-0">Открыть →</span>
-          </button>
-        </div>
-
-        <div class="surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
+        <div class="mg-coupling-card mg-c-forward surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold text-green-700 dark:text-green-400 uppercase tracking-wider">Сцеп в правильном направлении</h3>
             <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Разд. 3, 6–9, 14</span>
@@ -3203,7 +3997,7 @@ html.dark .mg-mistakes-card {
           </div>
         </div>
 
-        <div class="surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
+        <div class="mg-coupling-card mg-c-reverse surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">Сцеп в неправильном направлении</h3>
             <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Разд. 4, 10–11</span>
@@ -3230,9 +4024,9 @@ html.dark .mg-mistakes-card {
           </div>
         </div>
 
-        <div class="surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
+        <div class="mg-coupling-card mg-c-drills surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold text-cyan-700 dark:text-cyan-400 uppercase tracking-wider">Учебно-тренировочный сцеп (ТЧ-21)</h3>
+            <h3 class="text-xs font-bold text-pink-700 dark:text-pink-300 uppercase tracking-wider">Учебно-тренировочный сцеп (ТЧ-21)</h3>
             <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Разд. 16–18</span>
           </div>
           <p class="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
@@ -3274,8 +4068,8 @@ html.dark .mg-mistakes-card {
           </div>
         </div>
 
-        <div class="surface-card border rounded-2xl p-4 sm:p-5">
-          <h3 class="text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider mb-2.5">Контрольные параметры сцепа</h3>
+        <div class="mg-coupling-card mg-c-params surface-card border rounded-2xl p-4 sm:p-5">
+          <h3 class="text-xs font-bold text-purple-800 dark:text-purple-300 uppercase tracking-wider mb-2.5">Контрольные параметры сцепа</h3>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="surface-inset border rounded-xl p-2.5">
               <div class="text-[10px] text-neutral-500 dark:text-neutral-400">Соединительная ветвь</div>
@@ -4312,7 +5106,7 @@ html.dark .mg-mistakes-card {
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-23-v7.6-all-mistakes-hub';
+    const APP_BUILD = '2026-12-23-v8.0-unified-metro-girl-ui';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -5917,6 +6711,14 @@ html.dark .mg-mistakes-card {
       const badge = document.getElementById('pteResultBadge');
       const title = document.getElementById('pteResultTitle');
       const subtitle = document.getElementById('pteResultSubtitle');
+      const resBanner = document.getElementById('pteResultBanner');
+      const resBannerImg = document.getElementById('pteResultBannerImg');
+      const showVictoryBanner = (pteMode === 'exam' && pteSessionWrong <= 2)
+        || (pteMode === 'mistakes' && pteSessionWrong === 0)
+        || (pteMode !== 'exam' && pteMode !== 'mistakes' && pct >= 80);
+      if (resBanner) {
+        resBanner.classList.toggle('hidden', !showVictoryBanner || (resBannerImg && resBannerImg.dataset.broken === '1'));
+      }
 
       if (pteMode === 'exam') {
         const passed = pteSessionWrong <= 2;
@@ -8051,6 +8853,9 @@ html.dark .mg-mistakes-card {
         <button type="button" onclick="mtV4CloseShift()" class="px-3 py-2 rounded-lg surface-inset pressable" aria-label="Закрыть">✕</button>
       </div>
       <div id="mtV4ShiftBody" class="p-4">
+        <div class="mg-banner-frame mg-banner-compact mb-3.5">
+          <img src="./img/hero-training.png" alt="Metro Girl — подготовка к смене" loading="lazy" onerror="this.closest('.mg-banner-frame')?.classList.add('hidden')" />
+        </div>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-4">Короткая смешанная тренировка по ПТЭ, ИСИ, ИДП и оборудованию. Вопросы выбираются случайно из доступной базы, а в конце ждёт случайная аварийная ситуация.</p>
         <button type="button" onclick="mtV4StartShift()" class="w-full rounded-xl bg-emerald-600 text-white py-3 font-bold pressable">Начать тренировку</button>
       </div>
@@ -8233,7 +9038,8 @@ html.dark .mg-mistakes-card {
             mistakes:shiftMistakes.map(x=>x.question)
           });
         }
-        body.innerHTML=`<div class="text-center py-4"><div class="text-xs text-neutral-500 dark:text-neutral-400">ТРЕНИРОВКА ЗАВЕРШЕНА</div><div class="text-3xl font-bold mt-2">${shiftCorrect} / ${shiftItems.length}</div><div class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Правильных ответов: ${Math.round(shiftCorrect/shiftItems.length*100)}%</div></div>`
+        const shiftPassedBanner=shiftMistakes.length<=2?`<div class="mg-banner-frame mg-banner-compact mb-3"><img src="./img/hero-exam.png" alt="Тренировка пройдена!" loading="lazy" onerror="this.closest('.mg-banner-frame')?.classList.add('hidden')" /></div>`:'';
+        body.innerHTML=shiftPassedBanner+`<div class="text-center py-4"><div class="text-xs text-neutral-500 dark:text-neutral-400">ТРЕНИРОВКА ЗАВЕРШЕНА</div><div class="text-3xl font-bold mt-2">${shiftCorrect} / ${shiftItems.length}</div><div class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Правильных ответов: ${Math.round(shiftCorrect/shiftItems.length*100)}%</div></div>`
           +(shiftMistakes.length
             ?'<h3 class="font-bold mt-4 mb-2">Вопросы для повторения</h3>'+shiftMistakes.map(x=>`<div class="rounded-xl surface-inset border p-3 mb-2"><div class="text-sm font-semibold">${esc(x.question)}</div><div class="text-xs text-red-600 dark:text-red-400 mt-1">Ваш ответ: ${esc(x.chosen)}</div><div class="text-xs text-green-600 dark:text-green-400">Правильно: ${esc(x.correct)}</div>${x.explanation?`<div class="text-xs text-neutral-500 dark:text-neutral-400 mt-2">${esc(x.explanation)}</div>`:''}</div>`).join('')
             :'<p class="text-sm text-green-600 dark:text-green-400 mt-4 text-center font-semibold">Ошибок нет. Отличная работа! ♡</p>')
@@ -8312,6 +9118,9 @@ html.dark .mg-mistakes-card {
       <div class="flex justify-between items-center gap-3">
         <h2 class="font-bold text-lg">Твоя статистика ♡</h2>
         <button type="button" onclick="window.mtV5CloseAnalytics?.()" class="px-3 py-2 rounded-lg surface-inset pressable" aria-label="Закрыть статистику">✕</button>
+      </div>
+      <div class="mg-banner-frame mg-banner-compact mt-3">
+        <img src="./img/hero-achievements.png" alt="Metro Girl — твои достижения" loading="lazy" onerror="this.closest('.mg-banner-frame')?.classList.add('hidden')" />
       </div>
       <div id="mtV5Summary" class="grid grid-cols-2 gap-2 mt-4"></div>
 
