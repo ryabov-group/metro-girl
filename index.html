@@ -1217,6 +1217,134 @@ html.dark #equipmentSectionSelectView > button {
     
   </style>
 
+
+  <style id="metro-girl-quiz-polish">
+    /* Metro Girl: единый аккуратный стиль экрана вопросов */
+    #pteQuestionCard {
+      border-radius: 22px !important;
+      border-color: #e8c9df !important;
+      box-shadow: 0 10px 28px rgba(111, 58, 122, .08) !important;
+      overflow: hidden;
+    }
+    #pteQuestionCard > .h-1 { background: #ead9ef !important; }
+    #pteQuestionCard #pteProgress {
+      background: linear-gradient(90deg, #ed65b2, #a77be6) !important;
+    }
+    #pteQuestionCard #pteQuestion {
+      color: #382044 !important;
+      font-size: clamp(17px, 2.2vw, 21px) !important;
+      line-height: 1.55 !important;
+      font-weight: 800 !important;
+      letter-spacing: -.2px;
+    }
+    #pteQuestionCard #pteModeBadge {
+      background: #f8e2f0 !important;
+      color: #a63c82 !important;
+      border: 1px solid #edc2dd !important;
+      border-radius: 9px !important;
+      padding: 5px 10px !important;
+      font-size: 11px !important;
+    }
+    #pteQuestionCard #pteCounter {
+      color: #806b89 !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+    }
+    #pteQuestionCard #pteAnswers { gap: 10px !important; }
+    #pteQuestionCard #pteAnswers > button {
+      min-height: 62px;
+      padding: 14px 15px !important;
+      border-radius: 15px !important;
+      border: 1.5px solid #edcfe2 !important;
+      background: #fff7fc !important;
+      color: #493451 !important;
+      font-size: 15px !important;
+      line-height: 1.45 !important;
+      font-weight: 650 !important;
+      box-shadow: 0 3px 10px rgba(135, 75, 132, .045);
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+      text-align: left;
+    }
+    #pteQuestionCard #pteAnswers > button:active { transform: scale(.99); }
+    #pteQuestionCard #pteAnswers > button > span:first-child {
+      min-width: 30px !important;
+      min-height: 30px !important;
+      border-radius: 10px !important;
+      background: #f7dfed !important;
+      color: #a43e80 !important;
+      font-size: 12px !important;
+      font-weight: 900 !important;
+    }
+    #pteQuestionCard #pteAnswers > button[class*="bg-amber-500"] {
+      background: #fce4f2 !important;
+      border-color: #df58a7 !important;
+      color: #512344 !important;
+      box-shadow: 0 0 0 2px rgba(223, 88, 167, .10), 0 5px 14px rgba(177, 69, 139, .10);
+    }
+    #pteQuestionCard #pteAnswers > button[class*="bg-amber-500"] > span:first-child {
+      background: #dc4c9f !important; color: #fff !important;
+    }
+    #pteQuestionCard #pteAnswers > button[class*="bg-green-500"] {
+      background: #e4f5eb !important; border-color: #63b98a !important; color: #205d3b !important;
+    }
+    #pteQuestionCard #pteAnswers > button[class*="bg-red-500"] {
+      background: #fff0f1 !important; border-color: #e58b98 !important; color: #8d3342 !important;
+    }
+    #pteQuestionCard #pteNextBtn {
+      min-height: 54px;
+      border-radius: 15px !important;
+      background: linear-gradient(105deg, #ed55ad, #c43fba) !important;
+      color: #fff !important;
+      font-size: 16px !important;
+      font-weight: 900 !important;
+      box-shadow: 0 4px 0 #a92d91, 0 8px 16px rgba(190, 57, 153, .15);
+    }
+    #pteQuestionCard #pteNextBtn:disabled {
+      opacity: .48 !important; box-shadow: none !important; filter: saturate(.7);
+    }
+    #pteQuestionCard #pteExplanationBox {
+      border-radius: 15px !important;
+      border-color: #d9c5e8 !important;
+      background: #f8f0fc !important;
+      color: #55415f !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+    }
+    html.dark #pteQuestionCard {
+      border-color: #674a70 !important;
+      box-shadow: 0 10px 28px rgba(0,0,0,.16) !important;
+    }
+    html.dark #pteQuestionCard #pteQuestion { color: #fff2fb !important; }
+    html.dark #pteQuestionCard #pteModeBadge {
+      background: #4a304d !important; color: #ffb6df !important; border-color: #765078 !important;
+    }
+    html.dark #pteQuestionCard #pteCounter { color: #cbb6d2 !important; }
+    html.dark #pteQuestionCard #pteAnswers > button {
+      background: #3b2b43 !important; border-color: #684b70 !important; color: #f8eafa !important;
+    }
+    html.dark #pteQuestionCard #pteAnswers > button > span:first-child {
+      background: #563653 !important; color: #ffc0e4 !important;
+    }
+    html.dark #pteQuestionCard #pteAnswers > button[class*="bg-amber-500"] {
+      background: #603451 !important; border-color: #ed72b8 !important; color: #fff0fa !important;
+    }
+    html.dark #pteQuestionCard #pteAnswers > button[class*="bg-green-500"] {
+      background: #244b3a !important; border-color: #5ab985 !important; color: #e4fff0 !important;
+    }
+    html.dark #pteQuestionCard #pteAnswers > button[class*="bg-red-500"] {
+      background: #512d3b !important; border-color: #d87589 !important; color: #ffe9ee !important;
+    }
+    html.dark #pteQuestionCard #pteExplanationBox {
+      background: #382941 !important; border-color: #65496c !important; color: #ead9ef !important;
+    }
+    @media (max-width: 600px) {
+      #pteQuestionCard > div.p-4 { padding: 15px !important; }
+      #pteQuestionCard #pteQuestion { font-size: 17px !important; line-height: 1.55 !important; }
+      #pteQuestionCard #pteAnswers { grid-template-columns: minmax(0, 1fr) !important; gap: 9px !important; }
+      #pteQuestionCard #pteAnswers > button { min-height: 62px; padding: 14px !important; font-size: 15px !important; }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
