@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-23-v8.1-achievements-greeting-sakura -->
+<!-- build: 2026-12-24-v8.2-achievements-32-filters-rarity -->
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -2988,10 +2988,69 @@ html.dark .mg-banner-frame {
       background: var(--bg-surface);
       transition: transform .16s ease, border-color .16s ease;
     }
+    .mg-ach-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .mg-ach-filter-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-main);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .mg-ach-filter-btn.is-active {
+      background: linear-gradient(100deg, #f04da7, #c43fba);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(214, 51, 156, .22);
+    }
     .mg-ach-card.is-unlocked {
       border-color: #ef99cb;
       background: linear-gradient(135deg, #fff9fc, #ffeef8 60%, #fff4e0);
       box-shadow: 0 5px 15px rgba(214, 72, 148, .12);
+    }
+    .mg-ach-card.is-unlocked.is-rare {
+      border-color: #b784f5;
+      background: linear-gradient(135deg, #fcf8ff, #f2e6ff 65%, #ffeef8);
+    }
+    .mg-ach-card.is-unlocked.is-epic {
+      border-color: #f472b6;
+      background: linear-gradient(135deg, #fff5fb, #ffe0f1 55%, #f5e4ff);
+    }
+    .mg-ach-card.is-unlocked.is-platinum {
+      border-color: #eab308;
+      background: linear-gradient(135deg, #fffdf2, #fff1c2 55%, #ffe8f5);
+      box-shadow: 0 6px 18px rgba(217, 155, 20, .24);
+    }
+    html.dark .mg-ach-card.is-unlocked.is-rare {
+      border-color: #a879e8;
+      background: linear-gradient(135deg, #3c2654, #302045);
+    }
+    html.dark .mg-ach-card.is-unlocked.is-platinum {
+      border-color: #facc15;
+      background: linear-gradient(135deg, #4b3b24, #3c2544);
+    }
+    .mg-ach-rarity {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(168, 121, 216, .14);
+      color: #8b46b5;
+    }
+    html.dark .mg-ach-rarity {
+      background: rgba(244, 114, 182, .18);
+      color: #f9b4de;
     }
     html.dark .mg-ach-card.is-unlocked {
       border-color: #ba649e;
@@ -3235,7 +3294,7 @@ html.dark .mg-banner-frame {
             <div class="metro-progress-caption" id="heroProgressCaption">Пройдено 0 из 0 заданий <span>♡</span></div>
             <div class="mg-streak-row">
               <span class="mg-streak-pill" id="homeStreakPill" title="Серия дней тренировок подряд">🔥 Серия: 0 дн.</span>
-              <button type="button" class="mg-medals-pill pressable" id="homeMedalsPill" onclick="window.mgOpenAchievements?.()" title="Открыть твои достижения">🏅 Медали: 0 / 10 ›</button>
+              <button type="button" class="mg-medals-pill pressable" id="homeMedalsPill" onclick="window.mgOpenAchievements?.()" title="Открыть твои достижения">🏅 Медали: 0 / 32 ›</button>
             </div>
           </div>
         </section>
@@ -5358,7 +5417,7 @@ html.dark .mg-banner-frame {
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-23-v8.1-achievements-greeting-sakura';
+    const APP_BUILD = '2026-12-24-v8.2-achievements-32-filters-rarity';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -5451,6 +5510,7 @@ html.dark .mg-banner-frame {
     });
 
     function switchTab(tabId) {
+      window.mgTrackTabVisit?.(tabId);
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById(`tab-${tabId}`).classList.remove('hidden');
 
@@ -7269,6 +7329,7 @@ html.dark .mg-banner-frame {
         effectWrap.classList.add('hidden');
       }
 
+      window.mgTrackEquipmentOpen?.();
       document.getElementById('equipmentModal').classList.remove('hidden');
     }
 
@@ -8364,6 +8425,7 @@ html.dark .mg-banner-frame {
         showToast('Краткая инструкция для этого документа ещё не добавлена', 'info');
         return;
       }
+      window.mgTrackGuideRead?.();
       openInstructionModalWithObj(instr, 'lna');
     }
 
@@ -8391,6 +8453,7 @@ html.dark .mg-banner-frame {
         showToast('Подробная инструкция для этого вопроса ещё не добавлена', 'info');
         return;
       }
+      window.mgTrackGuideRead?.();
       openInstructionModalWithObj(guide, 'equipment');
     }
 
@@ -9239,7 +9302,7 @@ html.dark .mg-banner-frame {
               }
             }
           },60);
-          if(typeof showToast==='function')showToast('Открыт найденный вопрос.','info');
+          window.mgTrackSearchJump?.();if(typeof showToast==='function')showToast('Открыт найденный вопрос.','info');
         });
         box.appendChild(row);
       });
@@ -9402,7 +9465,7 @@ html.dark .mg-banner-frame {
       <div id="mtV5AchievementsAnchor" class="mt-5">
         <div class="flex items-center justify-between gap-2 mb-2">
           <h3 class="font-bold">Достижения и серия дней</h3>
-          <span id="mtV5AchievementsCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-pink-500/15 text-pink-700 dark:text-pink-300 border border-pink-500/25">0 / 10</span>
+          <span id="mtV5AchievementsCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-pink-500/15 text-pink-700 dark:text-pink-300 border border-pink-500/25">0 / 32</span>
         </div>
         <div id="mtV5AchievementsBox"></div>
       </div>
@@ -9535,11 +9598,13 @@ html.dark .mg-banner-frame {
     </div>
   </div>
 
-  <!-- Metro Girl V8.1: живое приветствие, серия дней, достижения и эффект сакуры -->
+  <!-- Metro Girl V8.2: живое приветствие, серия дней, 32 достижения (фильтры и редкость) и эффект сакуры -->
   <script>
   (function(){
-    const GKEY='metro_girl_gamification_v1';
+    const GKEY='metro_girl_gamification_v2';
+    const LEGACY_KEY='metro_girl_gamification_v1';
     const esc=s=>typeof escapeHtml==='function'?escapeHtml(String(s??'')):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let achFilter='all';
 
     function localDateKey(d=new Date()){
       const y=d.getFullYear();
@@ -9549,33 +9614,67 @@ html.dark .mg-banner-frame {
     }
 
     function pluralDays(n){
-      const mod100=n%100, mod10=n%10;
-      if(mod100>=11&&mod100<=14)return 'дней';
+      const m100=n%100, mod10=n%10;
+      if(m100>=11&&m100<=14)return 'дней';
       if(mod10===1)return 'день';
       if(mod10>=2&&mod10<=4)return 'дня';
       return 'дней';
     }
 
+    function defaultState(){
+      return {
+        activeDays:[],
+        bestStreak:0,
+        unlocked:{},
+        visitedTabs:[],
+        eqModalOpens:0,
+        guidesRead:0,
+        searchJumps:0,
+        victoryFxCount:0,
+        questionStreak:0,
+        bestQuestionStreak:0,
+        exam90Streak:0,
+        dailyCounts:{},
+        flags:{
+          cleanExam:false,
+          cleanCoupling:false,
+          shiftPassed:false,
+          nightOwl:false,
+          morningCoffee:false,
+          teaBreak10:false,
+          weekendRun:false,
+          comeback3d:false,
+          darkThemeRun:false,
+          eq90:false,
+          isiClean:false,
+          noTechNoteScenario:false,
+          parkClean:false,
+          antiMistake10:false,
+          safetyClean:false,
+          lnaFullDone:false
+        },
+        backfilled:false
+      };
+    }
+
     function loadState(){
-      const def={activeDays:[],bestStreak:0,unlocked:{},flags:{cleanExam:false,cleanCoupling:false,shiftPassed:false},backfilled:false};
+      const base=defaultState();
       try{
-        const raw=localStorage.getItem(GKEY);
+        const raw=localStorage.getItem(GKEY)||localStorage.getItem(LEGACY_KEY);
         if(raw){
           const p=JSON.parse(raw);
           return {
+            ...base,
+            ...p,
             activeDays:Array.isArray(p.activeDays)?[...new Set(p.activeDays.map(String))].sort():[],
-            bestStreak:Number(p.bestStreak)||0,
+            visitedTabs:Array.isArray(p.visitedTabs)?[...new Set(p.visitedTabs.map(String))]:[],
             unlocked:(p.unlocked&&typeof p.unlocked==='object')?p.unlocked:{},
-            flags:{
-              cleanExam:Boolean(p.flags&&p.flags.cleanExam),
-              cleanCoupling:Boolean(p.flags&&p.flags.cleanCoupling),
-              shiftPassed:Boolean(p.flags&&p.flags.shiftPassed)
-            },
-            backfilled:Boolean(p.backfilled)
+            dailyCounts:(p.dailyCounts&&typeof p.dailyCounts==='object')?p.dailyCounts:{},
+            flags:{...base.flags,...(p.flags||{})}
           };
         }
       }catch(_){}
-      return def;
+      return base;
     }
 
     let state=loadState();
@@ -9609,18 +9708,14 @@ html.dark .mg-banner-frame {
       const set=new Set(state.activeDays);
       const today=new Date();
       today.setHours(0,0,0,0);
-      const todayKey=localDateKey(today);
-      const activeToday=set.has(todayKey);
-
+      const activeToday=set.has(localDateKey(today));
       const cursor=new Date(today);
       if(!activeToday)cursor.setDate(cursor.getDate()-1);
-
       let current=0;
       while(set.has(localDateKey(cursor))){
         current++;
         cursor.setDate(cursor.getDate()-1);
       }
-
       if(current>state.bestStreak){
         state.bestStreak=current;
         saveState();
@@ -9641,102 +9736,67 @@ html.dark .mg-banner-frame {
       const procDone=(typeof completedProcedures!=='undefined')
         ?[...completedProcedures].filter(id=>!['21','22'].includes(String(id))).length
         :0;
+      const todayKey=localDateKey(new Date());
+      const todayQ=Number(state.dailyCounts[todayKey]||0);
+      const allTabs=['home','pte','equipment','scenarios','procedures','coupling'];
+      const tabsVisited=allTabs.filter(t=>state.visitedTabs.includes(t)).length;
+      const lnaStats=(typeof getLnaCompletionStats==='function')?getLnaCompletionStats():{isAllDone:false};
 
-      const defs=[
-        {
-          id:'first_step',
-          icon:'🚇',
-          title:'Первый выезд',
-          desc:'Ответь правильно на первый вопрос или выполни первое задание',
-          current:Math.min(1,Math.max(overall.doneItems,correctTotal)),
-          target:1,
-          met:overall.doneItems>=1||correctTotal>=1
-        },
-        {
-          id:'streak_3',
-          icon:'🔥',
-          title:'Три смены подряд',
-          desc:'Занимайся 3 дня подряд без пропусков',
-          current:Math.min(3,Math.max(streak.current,streak.best)),
-          target:3,
-          met:streak.current>=3||streak.best>=3
-        },
-        {
-          id:'streak_7',
-          icon:'🌟',
-          title:'Неделя на линии',
-          desc:'Продержи серию тренировок 7 дней подряд',
-          current:Math.min(7,Math.max(streak.current,streak.best)),
-          target:7,
-          met:streak.current>=7||streak.best>=7
-        },
-        {
-          id:'clean_exam',
-          icon:'🏆',
-          title:'Чистый билет',
-          desc:'Сдай экзамен (20 вопросов) без единой ошибки — 100%',
-          current:state.flags.cleanExam?1:0,
-          target:1,
-          met:Boolean(state.flags.cleanExam)
-        },
-        {
-          id:'zero_mistakes',
-          icon:'✨',
-          title:'Ноль ошибок',
-          desc:'Очисти список ошибок после минимум 20 верных ответов',
-          current:overall.activeMistakes===0?Math.min(20,correctTotal):Math.min(19,correctTotal),
-          target:20,
-          met:correctTotal>=20&&overall.activeMistakes===0
-        },
-        {
-          id:'emergency_5',
-          icon:'🚨',
-          title:'Мастер НС',
-          desc:'Пройди 5 разных аварийных ситуаций',
-          current:Math.min(5,normalScDone),
-          target:5,
-          met:normalScDone>=5
-        },
-        {
-          id:'coupling_clean',
-          icon:'🔗',
-          title:'Сцеп без помарок',
-          desc:'Выполни тренировочный сцеп ТЧ-21 без единой ошибки',
-          current:state.flags.cleanCoupling?1:0,
-          target:1,
-          met:Boolean(state.flags.cleanCoupling)
-        },
-        {
-          id:'procedures_3',
-          icon:'📋',
-          title:'Чёткая приёмка',
-          desc:'Верно собери 3 регламента приёмки состава',
-          current:Math.min(3,procDone),
-          target:3,
-          met:procDone>=3
-        },
-        {
-          id:'shift_hero',
-          icon:'⚡',
-          title:'Готова к смене',
-          desc:'Пройди «Подготовку к смене» не более чем с 2 ошибками',
-          current:state.flags.shiftPassed?1:0,
-          target:1,
-          met:Boolean(state.flags.shiftPassed)
-        },
-        {
-          id:'half_base',
-          icon:'👑',
-          title:'Половина пути',
-          desc:'Пройди 50% всей базы вопросов и алгоритмов',
-          current:Math.min(50,overall.pct),
-          target:50,
-          unit:'%',
-          met:overall.totalItems>0&&overall.pct>=50
-        }
+      const coreDefs=[
+        {id:'first_step',icon:'🚇',rarity:'common',title:'Первый выезд',desc:'Ответь правильно на первый вопрос или выполни задание',current:Math.min(1,Math.max(overall.doneItems,correctTotal)),target:1,met:overall.doneItems>=1||correctTotal>=1},
+        {id:'streak_3',icon:'🔥',rarity:'common',title:'Три смены подряд',desc:'Занимайся 3 дня подряд без пропусков',current:Math.min(3,Math.max(streak.current,streak.best)),target:3,met:streak.current>=3||streak.best>=3},
+        {id:'streak_7',icon:'🌟',rarity:'rare',title:'Неделя на линии',desc:'Продержи серию тренировок 7 дней подряд',current:Math.min(7,Math.max(streak.current,streak.best)),target:7,met:streak.current>=7||streak.best>=7},
+        {id:'clean_exam',icon:'🏆',rarity:'rare',title:'Чистый билет',desc:'Сдай экзамен (20 вопросов) без ошибок — 100%',current:state.flags.cleanExam?1:0,target:1,met:Boolean(state.flags.cleanExam)},
+        {id:'zero_mistakes',icon:'✨',rarity:'rare',title:'Ноль ошибок',desc:'Очисти список ошибок после минимум 20 верных ответов',current:overall.activeMistakes===0?Math.min(20,correctTotal):Math.min(19,correctTotal),target:20,met:correctTotal>=20&&overall.activeMistakes===0},
+        {id:'emergency_5',icon:'🚨',rarity:'common',title:'Мастер НС',desc:'Пройди 5 разных аварийных ситуаций',current:Math.min(5,normalScDone),target:5,met:normalScDone>=5},
+        {id:'coupling_clean',icon:'🔗',rarity:'rare',title:'Сцеп без помарок',desc:'Выполни тренировочный сцеп ТЧ-21 без ошибок',current:state.flags.cleanCoupling?1:0,target:1,met:Boolean(state.flags.cleanCoupling)},
+        {id:'procedures_3',icon:'📋',rarity:'common',title:'Чёткая приёмка',desc:'Верно собери 3 регламента приёмки состава',current:Math.min(3,procDone),target:3,met:procDone>=3},
+        {id:'shift_hero',icon:'⚡',rarity:'common',title:'Готова к смене',desc:'Пройди «Подготовку к смене» не более чем с 2 ошибками',current:state.flags.shiftPassed?1:0,target:1,met:Boolean(state.flags.shiftPassed)},
+        {id:'half_base',icon:'👑',rarity:'epic',title:'Половина пути',desc:'Пройди 50% всей базы вопросов и алгоритмов',current:Math.min(50,overall.pct),target:50,unit:'%',met:overall.totalItems>0&&overall.pct>=50},
+
+        // Атмосфера и смены (Metro Girl)
+        {id:'night_owl',icon:'🦉',rarity:'rare',title:'Сова БКЛ',desc:'Заверши тренировку или экзамен после полуночи (00:00–04:59)',current:state.flags.nightOwl?1:0,target:1,met:Boolean(state.flags.nightOwl)},
+        {id:'morning_coffee',icon:'☕',rarity:'common',title:'Утренний кофе в депо',desc:'Пройди сессию с 05:00 до 09:00',current:state.flags.morningCoffee?1:0,target:1,met:Boolean(state.flags.morningCoffee)},
+        {id:'sakura_storm',icon:'🌸',rarity:'rare',title:'Сакура-шторм',desc:'Запусти победный эффект 10 раз за всё время',current:Math.min(10,state.victoryFxCount),target:10,met:state.victoryFxCount>=10},
+        {id:'in_character',icon:'🎀',rarity:'common',title:'В образе',desc:'Открой все 6 вкладок тренажёра хотя бы один раз',current:tabsVisited,target:allTabs.length,met:tabsVisited>=allTabs.length},
+
+        // Железнодорожное мастерство (81-775 / ТЧ-21)
+        {id:'master_775',icon:'🛠️',rarity:'rare',title:'Знаток 775-й',desc:'Закрой раздел оборудования с точностью от 90%',current:state.flags.eq90?1:0,target:1,met:Boolean(state.flags.eq90)},
+        {id:'signaler_bkl',icon:'🚦',rarity:'rare',title:'Сигнальщик БКЛ',desc:'Пройди тренировку или билет по ИСИ / сигналам без ошибок',current:state.flags.isiClean?1:0,target:1,met:Boolean(state.flags.isiClean)},
+        {id:'cold_calc',icon:'❄️',rarity:'epic',title:'Холодный расчёт',desc:'Пройди аварийную ситуацию без открытия «Что происходит в схеме»',current:state.flags.noTechNoteScenario?1:0,target:1,met:Boolean(state.flags.noTechNoteScenario)},
+        {id:'park_master',icon:'🛤️',rarity:'rare',title:'Мастер парковых путей',desc:'Выполни сценарии и маршруты депо/сцепа без ошибок',current:state.flags.parkClean?1:0,target:1,met:Boolean(state.flags.parkClean)},
+
+        // Упорство и финишная прямая
+        {id:'anti_mistake',icon:'🩹',rarity:'rare',title:'Анти-ошибка',desc:'Закрой за одну сессию минимум 10 вопросов из списка ошибок',current:state.flags.antiMistake10?1:0,target:1,met:Boolean(state.flags.antiMistake10)},
+        {id:'line_mistress',icon:'💎',rarity:'epic',title:'Хозяйка линии',desc:'Дойди до 100% пройденной базы вопросов и алгоритмов',current:overall.pct,target:100,unit:'%',met:overall.totalItems>0&&overall.pct>=100},
+
+        // Дополнительные медали (точность, сезоны, исследование)
+        {id:'pte_sniper',icon:'🎯',rarity:'epic',title:'Снайпер ПТЭ',desc:'Ответь на 50 вопросов подряд без единой ошибки',current:Math.min(50,state.bestQuestionStreak),target:50,met:state.bestQuestionStreak>=50},
+        {id:'first_aid',icon:'🧯',rarity:'epic',title:'Первая помощь',desc:'Пройди пожарные и пассажирские НС без ошибок',current:state.flags.safetyClean?1:0,target:1,met:Boolean(state.flags.safetyClean)},
+        {id:'lna_expert',icon:'📚',rarity:'rare',title:'Знаток регламентов',desc:'Полностью закрой раздел ЛНА или изучи 5 инструкций',current:state.flags.lnaFullDone||lnaStats.isAllDone?5:Math.min(5,state.guidesRead),target:5,met:Boolean(state.flags.lnaFullDone||lnaStats.isAllDone||state.guidesRead>=5)},
+        {id:'marathon_100',icon:'🏃‍♀️',rarity:'epic',title:'Марафон ТЧ-21',desc:'Ответь за один день на 100 вопросов',current:Math.min(100,todayQ),target:100,met:todayQ>=100},
+        {id:'clean_five',icon:'🏅',rarity:'epic',title:'Чистая пятёрка',desc:'Сдай 5 экзаменов подряд с результатом ≥ 90%',current:Math.min(5,state.exam90Streak),target:5,met:state.exam90Streak>=5},
+        {id:'weekend_pro',icon:'🌷',rarity:'common',title:'Выходной с пользой',desc:'Позанимайся в субботу или воскресенье',current:state.flags.weekendRun?1:0,target:1,met:Boolean(state.flags.weekendRun)},
+        {id:'tea_break',icon:'🍵',rarity:'common',title:'Перерыв на чай',desc:'Пройди 10 вопросов в обед (12:00–13:59)',current:state.flags.teaBreak10?1:0,target:1,met:Boolean(state.flags.teaBreak10)},
+        {id:'comeback',icon:'💫',rarity:'common',title:'Возвращение на линию',desc:'Вернись к тренировкам после перерыва в 3+ дня',current:state.flags.comeback3d?1:0,target:1,met:Boolean(state.flags.comeback3d)},
+        {id:'neon_express',icon:'🌙',rarity:'common',title:'Неоновый экспресс',desc:'Пройди тренировку или экзамен в тёмной теме',current:state.flags.darkThemeRun?1:0,target:1,met:Boolean(state.flags.darkThemeRun)},
+        {id:'curious_10',icon:'🔎',rarity:'common',title:'Любознательная',desc:'Открой карточку справки по оборудованию 10 раз',current:Math.min(10,state.eqModalOpens),target:10,met:state.eqModalOpens>=10},
+        {id:'sleuth',icon:'🧭',rarity:'common',title:'Сыщик',desc:'Перейди к вопросу или документу через единый поиск',current:Math.min(1,state.searchJumps),target:1,met:state.searchJumps>=1}
       ];
 
-      return {streak,defs};
+      const unlockedBeforePlatinum=coreDefs.filter(d=>Boolean(state.unlocked[d.id]||d.met)).length;
+      const platinumDef={
+        id:'star_depot',
+        icon:'🌠',
+        rarity:'platinum',
+        title:'Звезда депо',
+        desc:'Открой все остальные 31 достижение коллекции',
+        current:unlockedBeforePlatinum,
+        target:coreDefs.length,
+        met:unlockedBeforePlatinum>=coreDefs.length
+      };
+
+      return {streak,defs:[...coreDefs,platinumDef]};
     }
 
     let achQueue=[],achTimer=null;
@@ -9755,7 +9815,6 @@ html.dark .mg-banner-frame {
         if(ti)ti.textContent=cur.title;
         if(ds)ds.textContent=cur.desc;
         box.classList.add('is-visible');
-        window.mgTriggerVictoryEffect?.('normal');
         achTimer=setTimeout(()=>{
           box.classList.remove('is-visible');
           setTimeout(runNext,360);
@@ -9763,6 +9822,40 @@ html.dark .mg-banner-frame {
       };
       runNext();
     }
+
+    const rarityLabel={common:'Обычная',rare:'Редкая',epic:'Эпическая',platinum:'Платина'};
+
+    window.mgSetAchievementFilter=f=>{
+      achFilter=f||'all';
+      window.mgRenderAchievementsInModal();
+    };
+
+    window.mgTrackTabVisit=tabId=>{
+      if(!tabId)return;
+      if(!state.visitedTabs.includes(tabId)){
+        state.visitedTabs.push(tabId);
+        saveState();
+        window.mgSyncGamification({silent:false});
+      }
+    };
+
+    window.mgTrackEquipmentOpen=()=>{
+      state.eqModalOpens=(Number(state.eqModalOpens)||0)+1;
+      saveState();
+      window.mgSyncGamification({silent:false});
+    };
+
+    window.mgTrackGuideRead=()=>{
+      state.guidesRead=(Number(state.guidesRead)||0)+1;
+      saveState();
+      window.mgSyncGamification({silent:false});
+    };
+
+    window.mgTrackSearchJump=()=>{
+      state.searchJumps=(Number(state.searchJumps)||0)+1;
+      saveState();
+      window.mgSyncGamification({silent:false});
+    };
 
     window.mgUpdateHomeGreeting=()=>{
       const h=new Date().getHours();
@@ -9795,6 +9888,8 @@ html.dark .mg-banner-frame {
     };
 
     window.mgTriggerVictoryEffect=(intensity='normal')=>{
+      state.victoryFxCount=(Number(state.victoryFxCount)||0)+1;
+      saveState();
       if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
       const layer=document.getElementById('mgVictoryFxLayer');
       if(!layer)return;
@@ -9861,11 +9956,24 @@ html.dark .mg-banner-frame {
         <span class="px-2.5 py-1 rounded-full surface-card border text-[11px] font-mono font-bold text-pink-700 dark:text-pink-300 shrink-0">Рекорд: ${streak.best} ${pluralDays(streak.best)}</span>
       </div>`;
 
-      const cards=defs.map(d=>{
+      const filters=`<div class="mg-ach-filter-row" role="tablist" aria-label="Фильтр достижений">
+        <button type="button" class="mg-ach-filter-btn ${achFilter==='all'?'is-active':''}" onclick="mgSetAchievementFilter('all')">Все (${defs.length})</button>
+        <button type="button" class="mg-ach-filter-btn ${achFilter==='unlocked'?'is-active':''}" onclick="mgSetAchievementFilter('unlocked')">Открытые (${unlockedCount})</button>
+        <button type="button" class="mg-ach-filter-btn ${achFilter==='locked'?'is-active':''}" onclick="mgSetAchievementFilter('locked')">В процессе (${defs.length-unlockedCount})</button>
+      </div>`;
+
+      const visibleDefs=defs.filter(d=>{
+        const isDone=Boolean(state.unlocked[d.id]||d.met);
+        if(achFilter==='unlocked')return isDone;
+        if(achFilter==='locked')return !isDone;
+        return true;
+      });
+
+      const cards=visibleDefs.map(d=>{
         const isDone=Boolean(state.unlocked[d.id]||d.met);
         const pct=Math.min(100,Math.round((d.current/Math.max(1,d.target))*100));
         const progLabel=d.unit==='%'?`${d.current}% / ${d.target}%`:`${d.current} / ${d.target}`;
-        return `<div class="mg-ach-card ${isDone?'is-unlocked':'is-locked'}">
+        return `<div class="mg-ach-card ${isDone?'is-unlocked':'is-locked'} is-${d.rarity||'common'}">
           <div class="mg-ach-icon" aria-hidden="true">${d.icon}</div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-1.5">
@@ -9874,13 +9982,16 @@ html.dark .mg-banner-frame {
                 ?'<span class="px-1.5 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-300 font-mono font-bold text-[10px] shrink-0">✓</span>'
                 :`<span class="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 shrink-0">${progLabel}</span>`}
             </div>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="mg-ach-rarity">${rarityLabel[d.rarity]||'Обычная'}</span>
+            </div>
             <div class="mg-ach-desc">${esc(d.desc)}</div>
             ${!isDone&&d.target>1?`<div class="mg-ach-bar"><span style="width:${pct}%"></span></div>`:''}
           </div>
         </div>`;
       }).join('');
 
-      box.innerHTML=banner+`<div class="mg-ach-grid">${cards}</div>`;
+      box.innerHTML=banner+filters+`<div class="mg-ach-grid">${cards}</div>`;
     };
 
     window.mgSyncGamification=({silent=true}={})=>{
@@ -9918,14 +10029,55 @@ html.dark .mg-banner-frame {
 
     window.mgRecordActivity=(meta={})=>{
       backfillFromAnalyticsIfNeeded();
-      const todayKey=localDateKey(new Date());
+      const now=new Date();
+      const todayKey=localDateKey(now);
       if(!state.activeDays.includes(todayKey)){
+        const prevDays=state.activeDays.filter(d=>d<todayKey);
+        if(prevDays.length>0){
+          const lastD=new Date(prevDays[prevDays.length-1]+'T00:00:00');
+          const diffDays=(new Date(todayKey+'T00:00:00')-lastD)/(1000*60*60*24);
+          if(diffDays>=3)state.flags.comeback3d=true;
+        }
         state.activeDays.push(todayKey);
         state.activeDays.sort();
       }
+      const h=now.getHours();
+      const dow=now.getDay();
+      if(h<5)state.flags.nightOwl=true;
+      if(h>=5&&h<9)state.flags.morningCoffee=true;
+      if(dow===0||dow===6)state.flags.weekendRun=true;
+      if(document.documentElement.classList.contains('dark'))state.flags.darkThemeRun=true;
+
+      if(meta.type==='question'){
+        state.dailyCounts[todayKey]=(Number(state.dailyCounts[todayKey])||0)+1;
+        if(h>=12&&h<14&&state.dailyCounts[todayKey]>=10)state.flags.teaBreak10=true;
+        if(meta.correct){
+          state.questionStreak=(Number(state.questionStreak)||0)+1;
+          if(state.questionStreak>state.bestQuestionStreak)state.bestQuestionStreak=state.questionStreak;
+        }else{
+          state.questionStreak=0;
+        }
+      }
       if(meta.cleanExam)state.flags.cleanExam=true;
-      if(meta.cleanCoupling)state.flags.cleanCoupling=true;
+      if(meta.type==='exam'){
+        if(Number(meta.percent)>=90)state.exam90Streak=(Number(state.exam90Streak)||0)+1;
+        else state.exam90Streak=0;
+        if((pteSection==='isi'||pteSection==='signals')&&Number(meta.wrong)===0)state.flags.isiClean=true;
+        if(isEquipmentSection(pteSection)&&Number(meta.percent)>=90)state.flags.eq90=true;
+      }
+      if(meta.type==='mistakes'&&Number(meta.fixedCount||0)>=10)state.flags.antiMistake10=true;
+      if(meta.cleanCoupling){state.flags.cleanCoupling=true;state.flags.parkClean=true;}
       if(meta.shiftPassed)state.flags.shiftPassed=true;
+      if(meta.type==='scenario'){
+        const idStr=String(currentScenarioId||'');
+        if(Number(meta.errors||0)===0){
+          const techBody=document.getElementById('scenarioTechNoteBody');
+          if(!techBody||techBody.classList.contains('hidden'))state.flags.noTechNoteScenario=true;
+          if(/пожар|прик\.\s*643|23\./i.test(idStr))state.flags.safetyClean=true;
+        }
+      }
+      if(pteSection==='lna'&&lnaDocFilter==='all'&&meta.type==='training')state.flags.lnaFullDone=true;
+
       saveState();
       window.mgSyncGamification({silent:false});
     };
@@ -9938,8 +10090,9 @@ html.dark .mg-banner-frame {
     };
 
     window.mgResetGamification=()=>{
-      state={activeDays:[],bestStreak:0,unlocked:{},flags:{cleanExam:false,cleanCoupling:false,shiftPassed:false},backfilled:true};
-      try{localStorage.removeItem(GKEY);}catch(_){}
+      state=defaultState();
+      state.backfilled=true;
+      try{localStorage.removeItem(GKEY);localStorage.removeItem(LEGACY_KEY);}catch(_){}
       window.mgSyncGamification({silent:true});
     };
 
