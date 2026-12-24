@@ -1,9 +1,10 @@
-const CACHE_NAME = 'metro-girl-v8.1';
+const CACHE_NAME = 'metro-girl-v8.2';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
   './apple-touch-icon.png',
   './img/hero-home.png',
   './img/hero-training.png',
@@ -65,6 +66,8 @@ self.addEventListener('fetch', (event) => {
 
   // Для иконок и манифеста — тоже Network First, чтобы новая иконка подхватывалась сразу
   if (
+    url.pathname.endsWith('icon-192.png') ||
+    url.pathname.endsWith('icon-512.png') ||
     url.pathname.endsWith('apple-touch-icon.png') ||
     url.pathname.endsWith('icon.svg') ||
     url.pathname.endsWith('manifest.json')
