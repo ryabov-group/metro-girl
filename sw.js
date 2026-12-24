@@ -1,17 +1,25 @@
-const CACHE_NAME = 'metro-trainer-v6.2';
+const CACHE_NAME = 'metro-girl-v8.1';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './icon.svg',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './img/hero-home.png',
+  './img/hero-training.png',
+  './img/hero-reference.png',
+  './img/hero-exam.png',
+  './img/hero-emergency.png',
+  './img/hero-achievements.png',
+  './img/splash-metro-girl.png',
+  './img/splash-metro-girl-mobile.jpg'
 ];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url))))
       .catch(() => {})
   );
 });
@@ -44,8 +52,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
           return res;
         })
         .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
@@ -53,7 +63,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Для статики (иконки, картинки, manifest) — Stale-While-Revalidate
+  // Для иконок и манифеста — тоже Network First, чтобы новая иконка подхватывалась сразу
+  if (
+    url.pathname.endsWith('apple-touch-icon.png') ||
+    url.pathname.endsWith('icon.svg') ||
+    url.pathname.endsWith('manifest.json')
+  ) {
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' })
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Для остальной статики (картинки, баннеры) — Stale-While-Revalidate
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
