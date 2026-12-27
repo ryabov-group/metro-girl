@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-27-v8.4-general-tickets-selector -->
+<!-- build: 2026-12-27-v8.5-header-sync -->
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -3298,6 +3298,11 @@ html.dark .mg-banner-frame {
           <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="5" rx=".5"/><rect x="13" y="7" width="3" height="9" rx=".5"/><rect x="19" y="3" width="2" height="13" rx=".5"/></svg>
         </button>
 
+        <!-- Обновить базу из Google Таблицы -->
+        <button id="headerSyncBtn" type="button" onclick="triggerHeaderSync()" class="mg-header-icon-btn pressable" title="Обновить базу из Google Таблицы" aria-label="Обновить базу из Google Таблицы">
+          <svg id="headerSyncIcon" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+
         <!-- Переключатель тем -->
         <button id="themeToggleBtn" type="button" onclick="toggleTheme()" class="mg-header-icon-btn pressable" title="Переключить тему" aria-label="Переключить тему">
           <svg id="iconSun" class="w-[18px] h-[18px] hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -4612,8 +4617,7 @@ html.dark .mg-banner-frame {
             <span>К списку билетов</span>
           </button>
           <div class="flex items-center gap-2">
-            <select id="ticketRunnerSelect" onchange="if(this.value) openClassTicket(this.value)" aria-label="Перейти к билету" class="surface-inset border rounded-full py-1 pl-3 pr-7 text-xs font-mono font-bold text-pink-700 dark:text-pink-300 focus:outline-none focus:border-pink-400"></select>
-            <span id="ticketActiveBadge" class="hidden"></span>
+            <span id="ticketActiveBadge" class="text-[11px] font-mono font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-pink-500/15 text-pink-700 dark:text-pink-300 border border-pink-500/25">Билет № 1</span>
             <button type="button" onclick="openRandomClassTicket()" class="px-2.5 py-1 rounded-lg surface-elevated border text-[11px] font-semibold pressable" title="Другой случайный билет">🎲</button>
           </div>
         </div>
@@ -5534,7 +5538,7 @@ html.dark .mg-banner-frame {
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-27-v8.4-general-tickets-selector';
+    const APP_BUILD = '2026-12-27-v8.5-header-sync';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -8798,6 +8802,20 @@ html.dark .mg-banner-frame {
     }
 
     // ==================== СИНХРОНИЗАЦИЯ С GOOGLE ТАБЛИЦЕЙ ====================
+    async function triggerHeaderSync() {
+      const btn = document.getElementById('headerSyncBtn');
+      const icon = document.getElementById('headerSyncIcon');
+      if (btn && btn.disabled) return;
+      if (btn) btn.disabled = true;
+      if (icon) icon.classList.add('animate-spin');
+      try {
+        await syncFromGoogleSheets({ silent: false });
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+        if (btn) btn.disabled = false;
+      }
+    }
+
     async function syncFromGoogleSheets({ silent = false } = {}) {
       const syncBtn = document.getElementById('syncBtn');
       const originalHTML = syncBtn ? syncBtn.innerHTML : '';
@@ -10317,7 +10335,7 @@ html.dark .mg-banner-frame {
       const grid = document.getElementById('classTicketsGrid');
       if (!grid) return;
       const tickets = getTicketsBySection(activeClassFilter);
-      populateTicketSelects(tickets);
+      const tb = document.getElementById('ticketActiveBadge'); if (tb) tb.textContent = `Билет № ${currentTicketNum}`;
       if (tickets.length === 0) {
         grid.innerHTML = `<div class="col-span-full surface-inset border rounded-2xl p-6 text-center text-xs text-neutral-500">Билеты не загружены ♡</div>`;
         return;
@@ -10348,7 +10366,7 @@ html.dark .mg-banner-frame {
       const tickets = getTicketsBySection(activeClassFilter);
       const found = tickets.find(([n]) => n === currentTicketNum);
       if (!found) return;
-      populateTicketSelects(tickets);
+      const tb = document.getElementById('ticketActiveBadge'); if (tb) tb.textContent = `Билет № ${currentTicketNum}`;
       const items = found[1];
       document.getElementById('ticketsListView').classList.add('hidden');
       document.getElementById('ticketRunnerView').classList.remove('hidden');
